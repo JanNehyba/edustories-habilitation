@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="EduStories / habilitace-2">
-<meta name="dcterms.date" content="2026-07-17">
+<meta name="dcterms.date" content="2026-07-27">
 
 <title>E2 — LLM as Annotator + K1 Inter-annotator Agreement (Study 2)</title>
 <style>
@@ -2239,7 +2239,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">July 17, 2026</p>
+      <p class="date">July 27, 2026</p>
     </div>
   </div>
   
@@ -2584,41 +2584,57 @@ vertical-align: -.125em;
 <p>From the tidy table (primary category per case × annotator × dimension); units rated by ≥2 of the 5 annotators. Krippendorff’s alpha (nominal) with cluster bootstrap over cases; multi-label Jaccard over all assigned categories.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>LONG_SHA <span class="ot">&lt;-</span> <span class="fu">sha256</span>(LONG)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>k1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(LONG, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(case_uid), case_uid <span class="sc">!=</span> <span class="st">&quot;&quot;</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>prim <span class="ot">&lt;-</span> k1 <span class="sc">|&gt;</span> <span class="fu">filter</span>(poradi <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(case_uid, anotator, dimenze, hodnota)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>alpha_nom <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">distinct</span>(anotator, case_uid, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> case_uid, <span class="at">values_from =</span> hodnota,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">id_cols =</span> anotator)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(w[, <span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> m[, <span class="fu">colSums</span>(<span class="sc">!</span><span class="fu">is.na</span>(m)) <span class="sc">&gt;=</span> <span class="dv">2</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">ncol</span>(m) <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="fu">return</span>(<span class="fu">c</span>(<span class="at">a =</span> <span class="cn">NA</span>, <span class="at">n =</span> <span class="fu">ncol</span>(m)))</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">a =</span> <span class="fu">suppressWarnings</span>(irr<span class="sc">::</span><span class="fu">kripp.alpha</span>(m, <span class="at">method =</span> <span class="st">&quot;nominal&quot;</span>)<span class="sc">$</span>value), <span class="at">n =</span> <span class="fu">ncol</span>(m))</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(SEED)   <span class="co"># přeseedovat: bootstrap nesmí záviset na spotřebě RNG dřívějšími</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># (podmíněnými) bloky — jinak se CI liší mezi během autora a Binderem</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>k1_rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">unique</span>(prim<span class="sc">$</span>dimenze), <span class="cf">function</span>(dm) {</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> prim <span class="sc">|&gt;</span> <span class="fu">filter</span>(dimenze <span class="sc">==</span> dm)</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">alpha_nom</span>(d)</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>  cases <span class="ot">&lt;-</span> <span class="fu">unique</span>(d<span class="sc">$</span>case_uid)</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  boots <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(B), <span class="cf">function</span>(b) {</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    samp <span class="ot">&lt;-</span> <span class="fu">sample</span>(cases, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    db <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">seq_along</span>(samp), <span class="cf">function</span>(i) {</span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>      x <span class="ot">&lt;-</span> d[d<span class="sc">$</span>case_uid <span class="sc">==</span> samp[i], ]; x<span class="sc">$</span>case_uid <span class="ot">&lt;-</span> <span class="fu">paste0</span>(x<span class="sc">$</span>case_uid, <span class="st">&quot;_&quot;</span>, i); x</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">alpha_nom</span>(db)[<span class="st">&quot;a&quot;</span>]</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  }, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> <span class="fu">quantile</span>(boots, <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_nom_&quot;</span>, dm), base[<span class="st">&quot;a&quot;</span>], LONG_SHA)</span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_ci_lo_&quot;</span>, dm), ci[<span class="dv">1</span>], LONG_SHA)</span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_ci_hi_&quot;</span>, dm), ci[<span class="dv">2</span>], LONG_SHA)</span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_n_prekryv_&quot;</span>, dm), base[<span class="st">&quot;n&quot;</span>], LONG_SHA)</span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">dimenze =</span> dm, <span class="at">alpha =</span> base[<span class="st">&quot;a&quot;</span>], <span class="at">ci_lo =</span> ci[<span class="dv">1</span>], <span class="at">ci_hi =</span> ci[<span class="dv">2</span>],</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>             <span class="at">n_jednotek =</span> base[<span class="st">&quot;n&quot;</span>])</span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">bind_rows</span>(k1_rows), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>k1 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(LONG, <span class="at">encoding =</span> <span class="st">&quot;UTF-8&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(case_uid), case_uid <span class="sc">!=</span> <span class="st">&quot;&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># „Diagnóza&quot; byla položkou stromu V2, ale nepopisuje chování; shodu</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># dimenze proto počítáme nad stejnými 13 behaviorálními kategoriemi jako</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># deskriptivu Studie 1. Po vyřazení případně povýšíme další přiřazený</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="co"># behaviorální kód na primární, místo abychom celou anotaci zahodili.</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>(dimenze <span class="sc">==</span> <span class="st">&quot;chovani&quot;</span> <span class="sc">&amp;</span> hodnota <span class="sc">==</span> <span class="st">&quot;Diagnóza&quot;</span>))</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>K1_DIMS <span class="ot">&lt;-</span> <span class="fu">unique</span>(k1<span class="sc">$</span>dimenze)  <span class="co"># zachovat původní pořadí i proud RNG bootstrapu</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>prim <span class="ot">&lt;-</span> k1 <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(case_uid, anotator, dimenze) <span class="sc">|&gt;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="co"># `filter()` zachová původní pořadí řádků, a tím i přesně stejný</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># bootstrapový proud pro nezměněné dimenze řešení a dopadu.</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(poradi <span class="sc">==</span> <span class="fu">min</span>(poradi)) <span class="sc">|&gt;</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(case_uid, anotator, dimenze, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(case_uid, anotator, dimenze, hodnota)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>alpha_nom <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  w <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">distinct</span>(anotator, case_uid, <span class="at">.keep_all =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> case_uid, <span class="at">values_from =</span> hodnota,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>                <span class="at">id_cols =</span> anotator)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(w[, <span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> m[, <span class="fu">colSums</span>(<span class="sc">!</span><span class="fu">is.na</span>(m)) <span class="sc">&gt;=</span> <span class="dv">2</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">ncol</span>(m) <span class="sc">&lt;</span> <span class="dv">2</span>) <span class="fu">return</span>(<span class="fu">c</span>(<span class="at">a =</span> <span class="cn">NA</span>, <span class="at">n =</span> <span class="fu">ncol</span>(m)))</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">a =</span> <span class="fu">suppressWarnings</span>(irr<span class="sc">::</span><span class="fu">kripp.alpha</span>(m, <span class="at">method =</span> <span class="st">&quot;nominal&quot;</span>)<span class="sc">$</span>value), <span class="at">n =</span> <span class="fu">ncol</span>(m))</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(SEED)   <span class="co"># přeseedovat: bootstrap nesmí záviset na spotřebě RNG dřívějšími</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>                 <span class="co"># (podmíněnými) bloky — jinak se CI liší mezi během autora a Binderem</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>k1_rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(K1_DIMS, <span class="cf">function</span>(dm) {</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> prim <span class="sc">|&gt;</span> <span class="fu">filter</span>(dimenze <span class="sc">==</span> dm)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>  base <span class="ot">&lt;-</span> <span class="fu">alpha_nom</span>(d)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stabilní pořadí jednotek + vlastní seed pro každou dimenzi: změna jedné</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># dimenze nesmí posunout bootstrapové intervaly ostatních dimenzí.</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>  cases <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(d<span class="sc">$</span>case_uid))</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(SEED <span class="sc">+</span> <span class="fu">match</span>(dm, K1_DIMS))</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  boots <span class="ot">&lt;-</span> <span class="fu">vapply</span>(<span class="fu">seq_len</span>(B), <span class="cf">function</span>(b) {</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    samp <span class="ot">&lt;-</span> <span class="fu">sample</span>(cases, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>    db <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(<span class="fu">seq_along</span>(samp), <span class="cf">function</span>(i) {</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>      x <span class="ot">&lt;-</span> d[d<span class="sc">$</span>case_uid <span class="sc">==</span> samp[i], ]; x<span class="sc">$</span>case_uid <span class="ot">&lt;-</span> <span class="fu">paste0</span>(x<span class="sc">$</span>case_uid, <span class="st">&quot;_&quot;</span>, i); x</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">alpha_nom</span>(db)[<span class="st">&quot;a&quot;</span>]</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>  }, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>  ci <span class="ot">&lt;-</span> <span class="fu">quantile</span>(boots, <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">975</span>), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_nom_&quot;</span>, dm), base[<span class="st">&quot;a&quot;</span>], LONG_SHA)</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_ci_lo_&quot;</span>, dm), ci[<span class="dv">1</span>], LONG_SHA)</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_alpha_ci_hi_&quot;</span>, dm), ci[<span class="dv">2</span>], LONG_SHA)</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">put</span>(<span class="fu">paste0</span>(<span class="st">&quot;k1_n_prekryv_&quot;</span>, dm), base[<span class="st">&quot;n&quot;</span>], LONG_SHA)</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">dimenze =</span> dm, <span class="at">alpha =</span> base[<span class="st">&quot;a&quot;</span>], <span class="at">ci_lo =</span> ci[<span class="dv">1</span>], <span class="at">ci_hi =</span> ci[<span class="dv">2</span>],</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>             <span class="at">n_jednotek =</span> base[<span class="st">&quot;n&quot;</span>])</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">bind_rows</span>(k1_rows), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <thead>
@@ -2633,30 +2649,30 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">chovani</td>
-<td style="text-align: right;">0.459</td>
-<td style="text-align: right;">0.375</td>
-<td style="text-align: right;">0.535</td>
-<td style="text-align: right;">87</td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: right;">0.414</td>
+<td style="text-align: right;">0.578</td>
+<td style="text-align: right;">85</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">reseni</td>
 <td style="text-align: right;">0.287</td>
-<td style="text-align: right;">0.188</td>
-<td style="text-align: right;">0.382</td>
+<td style="text-align: right;">0.191</td>
+<td style="text-align: right;">0.376</td>
 <td style="text-align: right;">89</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">dopad</td>
 <td style="text-align: right;">0.725</td>
-<td style="text-align: right;">0.627</td>
-<td style="text-align: right;">0.810</td>
+<td style="text-align: right;">0.626</td>
+<td style="text-align: right;">0.811</td>
 <td style="text-align: right;">85</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># multi-label Jaccard (všechny přiřazené kategorie)</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>jac_rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">unique</span>(k1<span class="sc">$</span>dimenze), <span class="cf">function</span>(dm) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>jac_rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(K1_DIMS, <span class="cf">function</span>(dm) {</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> k1 <span class="sc">|&gt;</span> <span class="fu">filter</span>(dimenze <span class="sc">==</span> dm) <span class="sc">|&gt;</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(case_uid, anotator) <span class="sc">|&gt;</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">s =</span> <span class="fu">list</span>(<span class="fu">unique</span>(hodnota)), <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span>)</span>
@@ -2686,8 +2702,8 @@ vertical-align: -.125em;
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">chovani</td>
-<td style="text-align: right;">0.586</td>
-<td style="text-align: right;">479</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">469</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">reseni</td>
