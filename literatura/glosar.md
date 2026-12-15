@@ -7,12 +7,13 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 
 | CZ (závazné) | EN (repozitář/abstrakt) | Vymezení | Zavedeno |
 |---|---|---|---|
-| kazuistika | case study (case report) | autentická případová studie náročného chování psaná studujícími učitelství a učiteli z vlastní zkušenosti | kap. 1, 3 |
+| studenti učitelství | student teachers | pisatelé většiny kazuistik; NE „studující (učitelství)“ v žádném pádě (rozhodnutí autora 15. 12. 2026, H2-B1-002) | kap. 1–3, 5, 7, 9, 10, příloha D |
+| kazuistika | case study (case report) | popis skutečné situace náročného chování ze školy, kterou učitel nebo student učitelství zažil či viděl a sám sepsal: co se stalo, jak se situace řešila a jak dopadla | kap. 1, 3 |
 | náročné chování | challenging behaviour | chování žáků narušující výuku či vztahy, předmět kazuistik (NE „problémové chování“ v prozaickém textu; v citacích předloh ponechat originál) | kap. 1, 2 |
-| repertoár (řešení) | repertoire (of responses) | soubor osvojených postupů učitele, z něhož v situaci vybírá; definován v 2.3 (zdroje pojmu: Swidler, 1986; Payne a Hustler, 1980); četnosti kategorií řešení v korpusu jsou jeho přibližnou operacionalizací | kap. 2 |
-| učňovství pozorováním | apprenticeship of observation | Lortieho teze: repertoár se formuje dlouhou zkušeností žáka z pozorování učitelů | kap. 2 |
-| pojmenované rámce (řešení náročného chování) | named frameworks | souhrnné označení čtyř rámců PBIS, SEL, NVC a restorativní praxe; při prvním výskytu v kapitole „pojmenované rámce řešení náročného chování“; tyto čtyři jsou v knize vždy „rámce“, NE „čtyři přístupy“ (sjednoceno 14. 11. 2026, rozhodnutí autora); „přístup“ jen obecně (behavioristické a humanistické přístupy, trauma-informovaný přístup) a v definici v 2.2; NE „rámce/přístupy opřené o důkazy“ (evidence NVC je v kap. 2 hodnocena jako slabá, restorativní praxe jako smíšená); neplést se šesti přístupy platformy (viz níže); doslovné citace kódovacího manuálu se nemění | kap. 2, 3, 7, 9, 10, příloha A |
-| šest přístupů platformy | six platform approaches | šest variant řešení, které ke kazuistice generuje platforma Edustories: proaktivní a reaktivní přístup a čtyři pojmenované rámce; v próze „šest přístupů“ (kap. 2, 3, 9), v kap. 7 „šest variant řešení“; NE „šest rámců platformy“ (proaktivní a reaktivní přístup nejsou rámce; sjednoceno 14. 11. 2026, rozhodnutí autora); Studie 3 žádný z nich neověřuje (jediná instrukce bez předepsaného rámce, příloha B.5) | kap. 2, 3, 7, 9, příloha B |
+| repertoár (řešení) | repertoire (of responses) | zásoba osvojených postupů, které má učitel v situaci k dispozici a z nichž pod časovým tlakem vybírá; plně definován v 2.3 (zdroje pojmu: Swidler, 1986; Payne a Hustler, 1980; novější: Vaisey, 2009; Wolff et al., 2021), při prvním výskytu v kap. 1 a 2 krátce „zásoba postupů, z nichž učitel v situaci vybírá“; četnosti kategorií řešení v korpusu jsou jeho přibližnou operacionalizací (sjednoceno 15. 12. 2026, H2-B1-009) | kap. 1, 2, 9 |
+| učňovství pozorováním | apprenticeship of observation | pojem ze sociologické studie učitelství (Lortie, 1975) jako zakládajícího textu: repertoár se formuje dlouhou zkušeností žáka z pozorování učitelů; současný stav zjemňuje Crowe a McGarr (2022) | kap. 2 |
+| pojmenované rámce (řešení náročného chování) | named frameworks | souhrnné označení čtyř rámců PBIS, SEL, NVC a restorativní praxe; při prvním výskytu v kapitole „pojmenované rámce řešení náročného chování“; tyto čtyři jsou v knize vždy „rámce“, NE „čtyři přístupy“ (sjednoceno 14. 11. 2026, rozhodnutí autora); „přístup“ jen obecně (behavioristické a humanistické přístupy, trauma-informovaný přístup); nadpis 2.2 „Pojmenované rámce řešení náročného chování“ a sloupec tab. 2.1 „Rámec“; rámce jsou různé perspektivy na tentýž jev a čtveřice není vyčerpávající; jejich role v knize je „srovnávací horizont“, NE „normativní horizont“ (rozhodnutí autora 15. 12. 2026, H2-B1-011); NE „rámce/přístupy opřené o důkazy“ (evidence NVC je v kap. 2 hodnocena jako slabá, restorativní praxe jako smíšená); neplést s generovanými řešeními platformy (viz níže); doslovné citace kódovacího manuálu se nemění | kap. 2, 3, 7, 9, 10, příloha A |
+| generovaná řešení platformy | platform-generated solutions | řešení, která ke kazuistice generuje platforma Edustories: v próze vždy „dvě obecná řešení (proaktivní a reaktivní) a čtyři řešení v pojmenovaných rámcích“ (kap. 2, 3, 7, 9, příloha B.5); NE „šest přístupů“, „šest variant“, „šest rámců platformy“ ani „rámcovaná řešení“ (rozhodnutí autora 15. 12. 2026, H2-B1-022; v oddílu 2.3 se nabídka platformy jen zmiňuje bez výčtu); Studie 3 žádný z nich neověřuje (jediná instrukce bez předepsaného rámce, příloha B.5) | kap. 2, 3, 7, 9, příloha B |
 | krycí instrukce | cover story | instrukce anotátorkám bez zmínky o AI (zaslepení druhé etapy) | kap. 3, 7 |
 | repertoár nejmenšího odporu | path-of-least-resistance repertoire | autorský pojem knihy (zaveden v 2.3, bez citace): převaha snadno dostupných postupů; Studie 1 mu dává obsah, kapitola 9 jej rozvíjí | kap. 2, 5, 9 |
 | anotační etapa (K1, K2, K3) | annotation campaign | ucelený blok anotování s vlastním schématem a zácvikem; v knize právě tři; plně vymezena v 4.2, v kap. 3 jen zmínka | kap. 3, 4 |
@@ -57,11 +58,12 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | pozitivní behaviorální intervence a podpora (PBIS) | Positive Behavioral Interventions and Supports | v projektu zkráceně „pozitivní behaviorální podpora“ | kap. 2 |
 | sociálně-emoční učení (SEL) | social and emotional learning | rozvoj emočních a vztahových dovedností | kap. 2 |
 | nenásilná komunikace (NVC) | Nonviolent Communication | respektující dialog (pozorování–pocity–potřeby–prosby) | kap. 2 |
-| restorativní praxe | restorative practices (restorative justice) | náprava škody a obnova vztahů namísto trestu | kap. 2 |
+| restorativní praxe | restorative practices (restorative justice) | náprava újmy a obnova vztahů namísto trestu; škála postupů od restorativního dotazování (restorative inquiry) a rozhovoru přes mediaci po konference a kruhy (Fronius et al., 2019); NE zužovat na kruhy (H2-B1-020) | kap. 2 |
 | věrnost zavedení | implementation fidelity | nakolik škola rámec uplatňuje tak, jak byl navržen | kap. 2 |
-| aplikovaná behaviorální analýza | applied behaviour analysis (ABA) | zkoumá, jak chování ovlivňují jeho podmínky a důsledky, a poznatky prakticky využívá; východisko PBIS | kap. 2 |
-| funkcionální analýza chování | functional behavioral assessment (FBA) | individuální posouzení, jakou funkci chování u konkrétního žáka plní; NE *functional analysis* (experimentální ověření funkce chování) | kap. 2 |
-| trauma-informovaný přístup | trauma-informed approach | přístup, který počítá s možnými dopady traumatických zkušeností žáka; stojí mimo čtyři pojmenované rámce | kap. 2 |
+| aplikovaná behaviorální analýza | applied behaviour analysis (ABA) | zkoumá, jak chování ovlivňují jeho podmínky a důsledky, a poznatky prakticky využívá; jedno z východisek PBIS vedle hnutí za normalizaci a inkluzi a hodnot zaměřených na člověka (Carr et al., 2002); PBIS s ní NE ztotožňovat (Loukus, 2015; H2-B1-013) | kap. 2 |
+| funkcionální analýza chování | functional behavioral assessment (FBA) | individuální posouzení, jakou funkci chování u konkrétního žáka plní; NE *functional analysis* (experimentální ověření funkce chování); součást PBIS na úrovni intenzivní individuální podpory (Crone et al., 2015), NE „mimo čtyři rámce“ (H2-B1-010) | kap. 2 |
+| trauma-informovaný přístup | trauma-informed approach | přístup, který počítá s možnými dopady traumatických zkušeností žáka; stojí mimo čtyři pojmenované rámce; v české literatuře také „trauma respektující přístup“ (Kubíčková a Felcmanová, 2021); empirická opora ve školách slabá (Maynard et al., 2019) | kap. 2 |
+| nepříznivé zkušenosti v dětství | adverse childhood experiences (ACE) | pojem z výzkumu, který zahájila studie Felitti et al. (1998); NE „nepříznivé zkušenosti z dětství“ | kap. 2 |
 | bipolární dimenze | bipolar dimension | škála se dvěma protikladnými póly (reaktivní–proaktivní, humanistická–behaviorální, systémová–situační); ve druhé etapě uložena od −2 do +2 | kap. 7, příloha A |
 | obrázek | figure | grafické znázornění v knize (graf, diagram); NE „figura“ (kalk z angl. figure; rozhodnutí autora 8. 11. 2026) | kap. 5–8 |
 | osa reaktivní–proaktivní | reactive–proactive dimension | zásah po incidentu vs. utváření podmínek předem | kap. 2, 7 |
@@ -96,8 +98,7 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | VO (výzkumná otázka) | RQ (research question) | v knize VŽDY zkratka „VO“, nikdy „RQ“ | kap. 1 |
 | Studie 1–4 | Study 1–4 | empirické kapitoly 5–8 | kap. 1 |
 | řízení třídy | classroom management | zastřešující výzkumné pole reakcí na náročné chování; v části české literatury „vedení třídy“ (kniha užívá „řízení třídy“, i v klíčových slovech) | kap. 2 |
-| osobnostní a sociální výchova (OSV) | personal and social education (PSE) | průřezové téma RVP ZV; nejbližší domácí příbuzný SEL, bez programové podoby a metaanalytické evidence | kap. 2 |
-| SOFA (Society for All) | SOFA (Society for All) | organizace zavádějící PBIS do českých škol (pozitivní podpora chování) | kap. 2 |
+| osobnostní a sociální výchova (OSV) | personal and social education (PSE) | název vznikl překladem britského označení personal and social education (Valenta, 2006); průřezové téma RVP ZV, od revize 2025 vzdělávací obor; nejbližší domácí příbuzný SEL, bez programové podoby a metaanalytické evidence | kap. 2 |
 | TA ČR | Technology Agency of the Czech Republic | Technologická agentura ČR; projekt TQ01000030, jehož výstupem je platforma a databáze Edustories | kap. 3, příloha D |
 | TALIS | TALIS (OECD Teaching and Learning International Survey) | mezinárodní šetření o vyučování a učení; zdroj čísel o čase věnovaném udržování pořádku a o připravenosti učitelů na řízení třídy | kap. 3 |
 | řez ze září 2026 (uzavřený řez třetí etapy) | K3 freeze slice (K3_freeze_2026-09-08) | finální řez třetí etapy (stop-rozhodnutí 8. 9. 2026); technický název K3_freeze_2026-09-08 jen v repozitáři, v próze „řez ze září 2026“: obě finální tabulky s otiskem sha256, 1 947 + 1 938 řádků, překryv 693; 3 185 doložených jedinečných ID a sedm řádků bez ID (horní mez 3 192) | kap. 4, 8 |
@@ -117,6 +118,12 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | predikce úspěchu řešení | prediction of solution success | úloha modelu odhadnout dopad řešení z popisu, anamnézy a řešení bez výstupu | kap. 8 |
 
 ## Poznámky ke sporným volbám
+
+- **Autorská osoba (rozhodnutí autora 15. 12. 2026, H2-B1-007, G-H2-B1-01):** rozhodnutí
+  a interpretace v autorském plurálu („chápeme, zjistili jsme, porovnáváme“); „kniha“
+  a „kapitola“ jen tam, kde jde o stavbu knihy („kapitola 5 popisuje“); NE „je nám
+  známo“, „pokud je nám známo“, „podle našich znalostí“, „podle našeho soudu“ ani věty
+  o tom, co jsme nenašli.
 
 - **„náročné chování“ vs. „problémové chování“:** kniha píše „náročné chování“;
   předlohy (kódovací kniha, prompty) často užívají „problémové/nevhodné chování“
