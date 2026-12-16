@@ -57,6 +57,7 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | parita (délky/rodu/času) | parity (length/gender/tense) | vyrovnání délky, gramatického rodu a času generovaného řešení s učitelským, které instrukce pro generování požadovala; její dodržení se neověřovalo (kap. 7); psát „instrukce požadovala paritu…“, NE „vynucená parita“ ani „anotátorky nevěděly“ | kap. 4, 7, 9, příloha B |
 | pozitivní behaviorální intervence a podpora (PBIS) | Positive Behavioral Interventions and Supports | v projektu zkráceně „pozitivní behaviorální podpora“ | kap. 2 |
 | sociálně-emoční učení (SEL) | social and emotional learning | rozvoj emočních a vztahových dovedností | kap. 2 |
+| sebeposuzování (sebeposuzovaná empatie) | self-report (self-reported empathy) | údaj, který o sobě podává sám účastník (dotazník, škála); NE „sebehodnocení“ (= self-assessment, hodnocení vlastního výkonu) ani „sebevýpověď“; sjednoceno podle stávajícího textu kap. 2 (16. 12. 2026, bod 2 stránky voleb, čeká na potvrzení autora) | kap. 2 |
 | nenásilná komunikace (NVC) | Nonviolent Communication | respektující dialog (pozorování–pocity–potřeby–prosby) | kap. 2 |
 | restorativní praxe | restorative practices (restorative justice) | náprava újmy a obnova vztahů namísto trestu; škála postupů od restorativního dotazování (restorative inquiry) a rozhovoru přes mediaci po konference a kruhy (Fronius et al., 2019); NE zužovat na kruhy (H2-B1-020) | kap. 2 |
 | věrnost zavedení | implementation fidelity | nakolik škola rámec uplatňuje tak, jak byl navržen | kap. 2 |
