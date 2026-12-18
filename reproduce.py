@@ -68,6 +68,7 @@ def main() -> None:
         if not report.is_file():
             raise SystemExit(f"Chybí očekávaný vytvořený report: {report}")
         shutil.copy2(report, reports / report.name)
+    run([sys.executable, "analyzy/scripts/32_ramce_podily.py"])
     scripts = root / "analyzy/scripts"
     for script in sorted(scripts.glob("fig_*.R")):
         run([rscript, "--encoding=UTF-8", script.name], scripts)

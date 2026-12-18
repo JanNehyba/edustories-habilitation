@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="EduStories / habilitace-2">
-<meta name="dcterms.date" content="2026-09-10">
+<meta name="dcterms.date" content="2026-12-18">
 
 <title>E4 — Quality of case studies, reliability and K1 × K3 (Study 4, K3 campaign)</title>
 <style>
@@ -2243,7 +2243,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 10, 2026</p>
+      <p class="date">December 18, 2026</p>
     </div>
   </div>
   
@@ -2255,7 +2255,7 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Frozen analysis of the third annotation campaign (K3) on the slice <code>K3_freeze_2026-09-08</code> (PLAN.md §5 E4). Inputs are derived tables <strong>without case texts</strong> (<code>data/processed/</code>): <code>k3_wide.csv</code> (one row = case × annotator, A12 / A2), <code>k1_k3_pary.csv</code> (cases coded in K1 (2024) and K3 (2026)), <code>anotace_pokryti.csv</code>, the July monitoring point (<code>k3_monitoring_log.csv</code>), historical July and adjudication summaries (<code>k3_cervenec_souhrn.csv</code>, <code>k3_adjudikace_souhrn.csv</code>) and reconstructed segments (<code>k3_segmenty.csv</code>). These historical summaries are supplied inputs, not a newly repeated annotation or source-text audit. Pre-specified protocol: Gwet AC1 next to κ/α; <strong>primary reliability excludes adjudicated cases</strong> (cases listed in the July recalibration briefing), the full overlap is reported as sensitivity; appropriateness K2 (1–5) and K3 (1–4) are never merged. Writes <code>vystupy/tabulky/kap8_kvalita_cisla.csv</code> (+ <code>kap8_matice_zamen.csv</code>, <code>kap8_reseni_dopad.csv</code>, <code>kap8_kvartily.csv</code>, <code>kap8_segmenty.csv</code>).</p>
+<p>Analysis of the third annotation campaign (K3) on the slice <code>K3_freeze_2026-09-08</code>. Inputs are derived tables <strong>without case texts</strong> (<code>data/processed/</code>): <code>k3_wide.csv</code> (one row = case × annotator, A12 / A2), <code>k1_k3_pary.csv</code> (cases coded in K1 (2024) and K3 (2026)), <code>anotace_pokryti.csv</code>, the July monitoring point (<code>k3_monitoring_log.csv</code>), historical July and adjudication summaries (<code>k3_cervenec_souhrn.csv</code>, <code>k3_adjudikace_souhrn.csv</code>) and reconstructed segments (<code>k3_segmenty.csv</code>). These historical summaries are supplied inputs, not a newly repeated annotation or source-text audit. Protocol: Gwet AC1 next to κ/α; <strong>primary reliability excludes adjudicated cases</strong> (cases listed in the July recalibration briefing), the full overlap is reported as sensitivity; appropriateness K2 (1–5) and K3 (1–4) are never merged. Writes <code>vystupy/tabulky/kap8_kvalita_cisla.csv</code> (+ <code>kap8_matice_zamen.csv</code>, <code>kap8_reseni_dopad.csv</code>, <code>kap8_kvartily.csv</code>, <code>kap8_segmenty.csv</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>({</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(dplyr); <span class="fu">library</span>(tidyr); <span class="fu">library</span>(irr); <span class="fu">library</span>(irrCAC); <span class="fu">library</span>(digest)</span>

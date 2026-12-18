@@ -11,15 +11,15 @@ execute:
   message: false
 ---
 
-Frozen analysis of the third annotation campaign (K3) on the slice
-`K3_freeze_2026-09-08` (PLAN.md §5 E4). Inputs are derived tables **without
+Analysis of the third annotation campaign (K3) on the slice
+`K3_freeze_2026-09-08`. Inputs are derived tables **without
 case texts** (`data/processed/`): `k3_wide.csv` (one row = case × annotator,
 A12 / A2), `k1_k3_pary.csv` (cases coded in K1 (2024) and K3 (2026)),
 `anotace_pokryti.csv`, the July monitoring point
 (`k3_monitoring_log.csv`), historical July and adjudication summaries
 (`k3_cervenec_souhrn.csv`, `k3_adjudikace_souhrn.csv`) and reconstructed
 segments (`k3_segmenty.csv`). These historical summaries are supplied inputs,
-not a newly repeated annotation or source-text audit. Pre-specified protocol: Gwet AC1
+not a newly repeated annotation or source-text audit. Protocol: Gwet AC1
 next to κ/α; **primary reliability excludes adjudicated cases** (cases listed in
 the July recalibration briefing), the full overlap is reported as sensitivity;
 appropriateness K2 (1–5) and K3 (1–4) are never merged. Writes

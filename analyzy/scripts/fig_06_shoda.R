@@ -66,7 +66,7 @@ p3 <- ggplot(fr, aes(est, co, color = skupina, shape = skupina)) +
                                 "člověk × model" = PED_ORANGE), name = NULL) +
   scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2),
                      labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "koeficient shody (95% CI); odlišné metriky a vzorky", y = NULL) +
+  labs(x = "koeficient shody (95% IS); odlišné metriky a vzorky", y = NULL) +
   facet_grid(skupina ~ ., scales = "free_y", space = "free_y") +
   theme_book_h() + theme(legend.position = "none")
 save_book_fig(file.path(FIG, "kap6_forest.png"), p3, width = 7.5, height = 4)

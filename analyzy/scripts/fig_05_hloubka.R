@@ -57,7 +57,7 @@ p4 <- ggplot(dop, aes(pripadu, kategorie)) +
   labs(x = "počet kazuistik s kategorií", y = NULL) + theme_book_h()
 save_book_fig(file.path(FIG, "kap5_k1_dopady.png"), p4, width = 7, height = 2.4)
 
-# ── Obrázek: ko-výskyt P(řešení | chování) — heatmapa ──
+# ── Obrázek: ko-výskyt, řádkové podíly řešení podle chování — heatmapa ──
 kv <- read.csv(file.path(TAB, "kap5_kovyskyt.csv"), encoding = "UTF-8")
 ZKRAT <- c("Nevěnování se výuce/Nepozornost při výuce" = "Nepozornost při výuce",
            "Neplnění školních povinností/nepřipravenost na výuku" = "Neplnění povinností",
@@ -73,7 +73,7 @@ p5 <- ggplot(kv, aes(reseni, chovani, fill = podil)) +
             size = 2.6, family = "Helvetica",
             color = ifelse(kv$podil > 0.45, "white", "black")) +
   scale_fill_gradient(low = "#EEF0F8", high = MUNI_BLUE, limits = c(0, NA),
-                      name = "P(řešení | chování)") +
+                      name = "Řádkový podíl") +
   labs(x = NULL, y = NULL) + theme_book() +
   theme(axis.text.x = element_text(angle = 35, hjust = 1),
         panel.grid = element_blank(), legend.position = "right")

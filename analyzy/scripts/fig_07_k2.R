@@ -47,7 +47,7 @@ p2 <- ggplot(ef, aes(b, dim)) +
                  color = MUNI_BLUE, linewidth = 0.8) +
   geom_point(color = MUNI_BLUE, size = 3) +
   scale_x_continuous(labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "rozdíl učitel − AI v bodech škály (LMM, 95% CI)",
+  labs(x = "rozdíl učitel − AI v bodech škály (LMM, 95% IS)",
        y = NULL) +
   theme_book_h()
 save_book_fig(file.path(FIG, "kap7_lmm_efekty.png"), p2, width = 7.5, height = 3.2)

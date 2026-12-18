@@ -64,7 +64,7 @@ SOFT_CONTEXT = re.compile(
     r"K[123]\b|S[1-7]\b|A\d{1,2}\b|F[0-9]\b|J[0-9]\b|P[0-9]\b|E[0-9]\b|D[0-9]\b)",
 )
 RANGE_RE = re.compile(r"[−\-]?\d+\s*[–\-\.]{1,2}\s*[−\-+]?\d+")  # 1–4, −2..+2
-CI_BOILER = re.compile(r"95\s?%\s?(?:CI|interval)")  # „95% CI" = statistická vata, ne údaj
+CI_BOILER = re.compile(r"95\s?%\s?(?:CI|IS|interval)")  # „95% CI" = statistická vata, ne údaj
 
 
 def to_float(tok: str) -> float | None:

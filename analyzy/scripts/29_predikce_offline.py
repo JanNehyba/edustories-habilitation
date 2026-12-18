@@ -55,6 +55,17 @@ def main():
     put("predikce_majorita_podil", unique_cases.dopad_A12.eq(majority).mean())
     put("predikce_n_eval", len(unique_cases))
     put("predikce_majorita_bal_acc", prediction_metrics(unique_cases.dopad_A12, [majority] * len(unique_cases))["bal_acc"])
+    # Tipování nejčastějšího výsledku na téže množině, na níž kniha vykazuje hlavní výsledek
+    # (kazuistiky se shodou obou anotátorek; stejné vymezení jako reference "konsenzus" níž).
+    majority_a2 = unique_cases.dopad_A2.value_counts().index[0]
+    put("predikce_majorita_a2_podil", unique_cases.dopad_A2.eq(majority_a2).mean())
+    consensus_cases = unique_cases.loc[unique_cases.dopad_A12.eq(unique_cases.dopad_A2)
+                                       & unique_cases.dopad_A12.isin(LABELS)]
+    consensus_majority = consensus_cases.dopad_A12.value_counts().index[0]
+    put("predikce_majorita_konsenzus_n", len(consensus_cases))
+    put("predikce_majorita_konsenzus_podil", consensus_cases.dopad_A12.eq(consensus_majority).mean())
+    put("predikce_majorita_konsenzus_bal_acc",
+        prediction_metrics(consensus_cases.dopad_A12, [consensus_majority] * len(consensus_cases))["bal_acc"])
     put("predikce_seed", SEED)
     put("predikce_bootstrap_n", args.bootstrap)
     protocol = json.loads((processed / "k3_predikce_protocol.json").read_text(encoding="utf-8"))

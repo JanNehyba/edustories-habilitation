@@ -11,10 +11,10 @@ execute:
   message: false
 ---
 
-Study 1 (PLAN.md §5 E1): descriptive profile of the full corpus snapshot S6
+Study 1: descriptive profile of the full corpus snapshot S6
 (May 2026), corpus growth across named snapshots, publication drift (S6b),
 and the human-coded K1 descriptives (behaviours / solutions / outcomes) on the
-reproducible `K1_rez` slice — with the pre-specified DUAL counts (cases with
+reproducible `K1_rez` slice — with DUAL counts (cases with
 category vs total assignments). Text-length statistics conservatively exclude
 all 52 cases ever affected by extraction truncation (8 of them were later
 repaired but stay excluded; D4). Writes `vystupy/tabulky/kap5_korpus_cisla.csv`.
@@ -132,7 +132,7 @@ cat("S6b:", length(s6b_ids), "případů; z nich", drift, "už není v S6 (odpub
 ## K1 human coding on the `K1_rez` slice — DUAL counts
 
 Multi-label: a case may carry several categories. We therefore report BOTH
-„cases with category" and „assignments" (PLAN §5 ⊕); their ratio explains why
+„cases with category" and „assignments"; their ratio explains why
 assignment totals exceed the number of cases.
 
 ```{r k1rez}

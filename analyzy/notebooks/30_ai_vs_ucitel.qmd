@@ -11,10 +11,10 @@ execute:
   message: false
 ---
 
-Formalises the completed E3 analysis (PLAN.md §5, frozen v1.0). Authoritative
+Formalises the completed E3 analysis. Authoritative
 data = OSF package of the AIED manuscript (`data/externi/osf-aied-ndtkz/`),
 column `Reseni_gen_AI`: 0 = AI, 1 = teacher. This notebook (a) reproduces the
-manuscript's LMMs (Table 3), (b) runs the pre-specified CLMM sensitivity,
+manuscript's LMMs (Table 3), (b) runs the CLMM sensitivity,
 (c) computes inter-rater agreement with cluster-bootstrap 95% CIs, and
 (d) writes the numbers manifest `vystupy/tabulky/kap7_k2_shoda_cisla.csv`.
 
@@ -91,7 +91,7 @@ knitr::kable(bind_rows(lmm_rows), digits = 3)
 Expected (AIED Table 3): appropriateness −0.85; reactive −1.01; humanistic +0.77;
 systemic −0.17 — reproduced exactly.
 
-## Sensitivity: CLMM (pre-specified)
+## Sensitivity: CLMM
 
 ```{r clmm}
 clmm_rows <- lapply(names(dims), function(nm) {

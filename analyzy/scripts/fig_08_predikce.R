@@ -2,16 +2,18 @@
 # Hodnoty VÝHRADNĚ z manifestu kap8_predikce_cisla.csv (zapisuje ho skript
 # 29_predikce_offline.py z odpovědí modelů v data/processed/k3_predikce_raw.csv,
 # které pořídil běh 26_k3_predikce_llm.py). Výstup (vystupy/obrazky/): kap8_predikce {png,pdf}.
-# Barvy: lidé = MUNI modrá (odstíny K3), model = PdF oranžová (GRAFICKY-MANUAL: AI = oranžová).
+# Barvy: model = PdF oranžová (GRAFICKY-MANUAL: AI = oranžová), tipování = šedá.
+#
+# Obrázek srovnává model s tipováním nejčastějšího výsledku VŽDY NA TÉŽE MNOŽINĚ kazuistik,
+# a to ve dvou mírách: prostá přesnost a vyvážená přesnost (shodně s tabulkou 8.4).
 
 # ── Parametry ────────────────────────────────────────────────────────────────
 # Primární model (v grafu nahoře). Manifest kap8_predikce_cisla.csv pro něj klíč nemá,
-# proto je zapsán zde. Plyne z výběru modelu na vývojové množině (kritérium: nejvyšší
-# vyvážená přesnost; výsledky v analyzy/vystupy/predikce/vysledky_dev_zero_shot.csv,
-# záznam v PLAN.md z 9. 9. 2026; popis v oddílu 8.6). Při jiném výběru změnit zde.
+# proto je zapsán zde. Plyne z výběru modelu na validační množině (kritérium: nejvyšší
+# vyvážená přesnost; popis v oddílu 8.6). Při jiném výběru změnit zde.
 PRIMARNI_MODEL <- "kimi_k3"
 # Názvy modelů v grafu: klíče manifestu nesou slug (tečka → podtržítko), proto se
-# mapují výslovně, shodně s Tabulkou 8.4 (glm-5.3, ne glm-5-3). Neznámý model = chyba.
+# mapují výslovně, shodně s tabulkou 8.4 (glm-5.3, ne glm-5-3). Neznámý model = chyba.
 JMENA <- c(kimi_k3 = "kimi-k3", glm_5_3 = "glm-5.3")
 
 SCR <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) getwd())
@@ -19,11 +21,13 @@ source(file.path(SCR, "theme_book.R"))
 FIG <- normalizePath(file.path(SCR, "..", "..", "vystupy", "obrazky"), mustWork = FALSE)
 TAB <- normalizePath(file.path(SCR, "..", "..", "vystupy", "tabulky"), mustWork = FALSE)
 man <- read.csv(file.path(TAB, "kap8_predikce_cisla.csv"), encoding = "UTF-8")
-val <- function(k) { v <- man$value[man$metric == k]; if (length(v) != 1) NA_real_ else v }
+val <- function(k) {
+  v <- man$value[man$metric == k]
+  if (length(v) != 1) stop("V manifestu chybí klíč: ", k)
+  v
+}
 cz <- function(x) format(x, decimal.mark = ",")
 
-# modely = všechny, které mají v manifestu klíče predikce_<model>_zero_shot_*;
-# který z nich je primární, určuje parametr PRIMARNI_MODEL výše (ne pořadí klíčů)
 modely <- unique(sub("^predikce_(.+)_zero_shot_.*$", "\\1",
                      grep("_zero_shot_a12_bal_acc$", man$metric, value = TRUE)))
 stopifnot(length(modely) >= 1)
@@ -31,51 +35,47 @@ chybi <- setdiff(modely, names(JMENA))
 if (length(chybi) > 0) stop("Model bez názvu pro graf (doplň JMENA): ", paste(chybi, collapse = ", "))
 prim <- PRIMARNI_MODEL
 stopifnot(prim %in% modely)
-# výchozí srovnání (hádání většinové třídy): odsud začínají vodorovné úsečky
-baze <- val("predikce_majorita_bal_acc")
-stopifnot(!is.na(baze))
 
-# ── panel A: vyvážená přesnost modelu proti majoritě a lidskému stropu ─────────
-poradi <- c(prim, setdiff(modely, prim))   # primární model nahoře
-radky <- do.call(rbind, lapply(poradi, function(m) {
-  nm <- JMENA[[m]]
-  r <- data.frame(
-    co = paste0("model ", nm),
-    ref = c("vůči A12", "vůči A2", "vůči shodě obou"),
-    bal = c(val(paste0("predikce_", m, "_zero_shot_a12_bal_acc")),
-            val(paste0("predikce_", m, "_zero_shot_a2_bal_acc")),
-            val(paste0("predikce_", m, "_zero_shot_konsenzus_bal_acc"))),
-    typ = "model")
-  fs <- val(paste0("predikce_", m, "_few_shot_konsenzus_bal_acc"))
-  if (!is.na(fs)) r <- rbind(r, data.frame(
-    co = paste0("model ", nm, " s příklady"), ref = "vůči shodě obou", bal = fs, typ = "model"))
-  r
+# srovnání v pořadí řádků tabulky 8.4: primární model vůči oběma anotátorkám a vůči
+# jejich shodě, ostatní modely jen vůči shodě; ke každému tipování na téže množině
+TIP <- c(a12 = "predikce_majorita_podil", a2 = "predikce_majorita_a2_podil",
+         konsenzus = "predikce_majorita_konsenzus_podil")
+POPIS <- c(a12 = "vůči A12", a2 = "vůči A2", konsenzus = "vůči shodě obou")
+srov <- c(lapply(c("a12", "a2", "konsenzus"), function(r) list(m = prim, ref = r)),
+          lapply(setdiff(modely, prim), function(m) list(m = m, ref = "konsenzus")))
+radky <- do.call(rbind, lapply(srov, function(s) {
+  pre <- paste0("predikce_", s$m, "_zero_shot_", s$ref)
+  lab <- paste0(JMENA[[s$m]], " (", POPIS[[s$ref]], ")")
+  rbind(
+    data.frame(lab = lab, metrika = "prostá přesnost", kdo = c("model", "tipování"),
+               hodnota = c(val(paste0(pre, "_acc")), val(TIP[[s$ref]]))),
+    data.frame(lab = lab, metrika = "vyvážená přesnost", kdo = c("model", "tipování"),
+               hodnota = c(val(paste0(pre, "_bal_acc")),
+                           val("predikce_majorita_konsenzus_bal_acc"))))
 }))
-radky <- rbind(radky,
-  data.frame(co = "shoda dvou anotátorek", ref = "A12 vůči A2",
-             bal = val("predikce_clovek_clovek_bal_acc"), typ = "lidé"),
-  # vyvážená přesnost konstantní předpovědi nezávisí na referenci; počítá se vůči A12
-  # (29_predikce_offline.py). „Báze“ je kalk z baseline, v knize „výchozí srovnání“ (G6-023).
-  data.frame(co = "hádání většinové třídy", ref = "vůči A12",
-             bal = baze, typ = "výchozí srovnání"))
-radky <- radky[!is.na(radky$bal), ]
-radky$typ <- factor(radky$typ, levels = c("výchozí srovnání", "lidé", "model"))  # pořadí panelů
-radky$lab <- factor(paste0(radky$co, " (", radky$ref, ")"),
-                    levels = rev(paste0(radky$co, " (", radky$ref, ")")))
-pA <- ggplot(radky, aes(100 * bal, lab, color = typ, shape = typ)) +
-  geom_segment(aes(xend = 100 * bal, yend = lab), x = 100 * baze, linewidth = 0.7,
-               color = GREY_LINE) +
-  geom_point(size = 3.4) +
-  scale_color_manual(values = c(model = PED_ORANGE, `lidé` = MUNI_BLUE,
-                                `výchozí srovnání` = GREY_TEXT), guide = "none") +
-  scale_x_continuous(limits = c(0, 100), labels = function(x) paste0(cz(x), " %")) +
-  scale_shape_manual(values = c(model = 16, `lidé` = 17, `výchozí srovnání` = 15),
-                     guide = "none") +
-  labs(x = "vyvážená přesnost / shoda (odlišné úlohy)", y = NULL) +
-  facet_grid(typ ~ ., scales = "free_y", space = "free_y",
-             labeller = labeller(typ = c(`výchozí srovnání` = "výchozí\nsrovnání",
-                                         `lidé` = "lidé", model = "model"))) +
+radky$lab <- factor(radky$lab, levels = rev(unique(radky$lab)))
+radky$kdo <- factor(radky$kdo, levels = c("model", "tipování"))
+LEG <- c(model = "jazykový model", `tipování` = "tipování nejčastějšího výsledku")
+# Značky modelu a tipování leží v prosté přesnosti těsně u sebe, proto jsou svisle
+# rozsazené (model výš, tipování níž) a každá nese svou hodnotu v procentech.
+radky$y0 <- as.integer(radky$lab)
+radky$yy <- radky$y0 + ifelse(radky$kdo == "model", 0.17, -0.17)
+radky$popisek <- paste0(cz(round(100 * radky$hodnota)), " %")
+pA <- ggplot(radky, aes(100 * hodnota, yy)) +
+  geom_point(aes(color = kdo, shape = kdo), size = 3.2) +
+  geom_text(aes(label = popisek, color = kdo), hjust = 0, nudge_x = 3.5, size = 2.9,
+            show.legend = FALSE) +
+  scale_y_continuous(breaks = seq_along(levels(radky$lab)), labels = levels(radky$lab),
+                     expand = expansion(add = 0.5)) +
+  scale_color_manual(values = c(model = PED_ORANGE, `tipování` = GREY_TEXT),
+                     labels = LEG, name = NULL) +
+  scale_shape_manual(values = c(model = 16, `tipování` = 15), labels = LEG, name = NULL) +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25),
+                     labels = function(x) paste0(cz(x), " %")) +
+  labs(x = NULL, y = NULL) +
+  facet_wrap(~ metrika, nrow = 1) +
   theme_book_h() +
-  theme(strip.text.y = element_text(angle = 0, hjust = 0))   # vodorovně: delší popis se vejde
-save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, width = 8, height = 5)
+  theme(legend.position = "top", strip.text = element_text(color = "black", face = "bold"),
+        panel.spacing.x = grid::unit(2.2, "lines"))
+save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, width = 8, height = 3.6)
 cat("OK: kap8_predikce →", FIG, "\n")

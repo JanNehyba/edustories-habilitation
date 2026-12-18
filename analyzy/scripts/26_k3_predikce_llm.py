@@ -12,7 +12,7 @@ a modely jsou s otevřenými vahami, takže běh je opakovatelný i mimo tento p
 e-INFRA negarantuje, že nasazená verze modelu zůstane stejná, proto skript ukládá
 kontrolní otisk odpovědi a datum běhu. Otisk není důkazem identity nasazení.
 
-Uspořádání (pre-spec, PLAN §5):
+Uspořádání:
   * vývojová množina  = kazuistiky mimo překryv (výběr modelu, ladění promptu)
   * hodnoticí množina = dvojitě kódovaný překryv BEZ kazuistik projednaných na
     rekalibrační schůzce; predikce se srovnává zvlášť s A12, s A2 a s podmnožinou,

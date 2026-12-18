@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""K1_rez — reprodukovatelný analytický řez pro Studie 1–2 (PLAN.md §5 D5).
+"""K1_rez — reprodukovatelný analytický řez pro Studie 1–2.
 
 Definice (freeze 15. 7. 2026): řádky snapshotu S4 (matrix-annotated-22-08-2024)
 po deduplikaci textovým otiskem popisu (description_cs, NFC, lowercase,

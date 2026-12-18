@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="EduStories / habilitace-2">
-<meta name="dcterms.date" content="2026-10-13">
+<meta name="dcterms.date" content="2026-12-18">
 
 <title>E3 — AI vs Teacher Solutions (Study 3, K2 campaign)</title>
 <style>
@@ -2214,7 +2214,7 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#descriptives-by-source" id="toc-descriptives-by-source" class="nav-link active" data-scroll-target="#descriptives-by-source">Descriptives by source</a></li>
   <li><a href="#primary-models-lmm-manuscript-reproduction" id="toc-primary-models-lmm-manuscript-reproduction" class="nav-link" data-scroll-target="#primary-models-lmm-manuscript-reproduction">Primary models: LMM (manuscript reproduction)</a></li>
-  <li><a href="#sensitivity-clmm-pre-specified" id="toc-sensitivity-clmm-pre-specified" class="nav-link" data-scroll-target="#sensitivity-clmm-pre-specified">Sensitivity: CLMM (pre-specified)</a></li>
+  <li><a href="#sensitivity-clmm" id="toc-sensitivity-clmm" class="nav-link" data-scroll-target="#sensitivity-clmm">Sensitivity: CLMM</a></li>
   <li><a href="#sensitivity-lmm-with-a-random-slope-for-source-by-case" id="toc-sensitivity-lmm-with-a-random-slope-for-source-by-case" class="nav-link" data-scroll-target="#sensitivity-lmm-with-a-random-slope-for-source-by-case">Sensitivity: LMM with a random slope for source by case</a></li>
   <li><a href="#sensitivity-source-effect-varying-across-annotators" id="toc-sensitivity-source-effect-varying-across-annotators" class="nav-link" data-scroll-target="#sensitivity-source-effect-varying-across-annotators">Sensitivity: source effect varying across annotators</a></li>
   <li><a href="#missingness-by-source-including-structurally-absent-rows" id="toc-missingness-by-source-including-structurally-absent-rows" class="nav-link" data-scroll-target="#missingness-by-source-including-structurally-absent-rows">Missingness by source, including structurally absent rows</a></li>
@@ -2247,7 +2247,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 13, 2026</p>
+      <p class="date">December 18, 2026</p>
     </div>
   </div>
   
@@ -2259,7 +2259,7 @@ vertical-align: -.125em;
 </header>
 
 
-<p>Formalises the completed E3 analysis (PLAN.md §5, frozen v1.0). Authoritative data = OSF package of the AIED manuscript (<code>data/externi/osf-aied-ndtkz/</code>), column <code>Reseni_gen_AI</code>: 0 = AI, 1 = teacher. This notebook (a) reproduces the manuscript’s LMMs (Table 3), (b) runs the pre-specified CLMM sensitivity, (c) computes inter-rater agreement with cluster-bootstrap 95% CIs, and (d) writes the numbers manifest <code>vystupy/tabulky/kap7_k2_shoda_cisla.csv</code>.</p>
+<p>Formalises the completed E3 analysis. Authoritative data = OSF package of the AIED manuscript (<code>data/externi/osf-aied-ndtkz/</code>), column <code>Reseni_gen_AI</code>: 0 = AI, 1 = teacher. This notebook (a) reproduces the manuscript’s LMMs (Table 3), (b) runs the CLMM sensitivity, (c) computes inter-rater agreement with cluster-bootstrap 95% CIs, and (d) writes the numbers manifest <code>vystupy/tabulky/kap7_k2_shoda_cisla.csv</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>({</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(dplyr); <span class="fu">library</span>(tidyr); <span class="fu">library</span>(lmerTest); <span class="fu">library</span>(ordinal); <span class="fu">library</span>(irr); <span class="fu">library</span>(digest)</span>
@@ -2454,8 +2454,8 @@ vertical-align: -.125em;
 </div>
 <p>Expected (AIED Table 3): appropriateness −0.85; reactive −1.01; humanistic +0.77; systemic −0.17 — reproduced exactly.</p>
 </section>
-<section id="sensitivity-clmm-pre-specified" class="level2">
-<h2 class="anchored" data-anchor-id="sensitivity-clmm-pre-specified">Sensitivity: CLMM (pre-specified)</h2>
+<section id="sensitivity-clmm" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-clmm">Sensitivity: CLMM</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>clmm_rows <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">names</span>(dims), <span class="cf">function</span>(nm) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> df[df<span class="sc">$</span>Otazka <span class="sc">==</span> dims[[nm]] <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(df<span class="sc">$</span>Hodnoceni), ]</span>

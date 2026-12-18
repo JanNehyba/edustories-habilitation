@@ -2,7 +2,7 @@
 """Generátor přílohy C (doplňkové tabulky) — NEEDITOVAT výstup ručně.
 
 Generuje `kapitoly/cs/appendix-C-supplementary-tables.md` z matice pokrytí
-(data/processed/anotace_pokryti.csv) a existujících manifestů (kap4 až kap8).
+(data/processed/anotace_pokryti.csv) a existujících manifestů (kap4, kap5, kap7).
 Vlastní spočítané hodnoty ukládá do `vystupy/tabulky/priloha_c_cisla.csv`;
 hodnoty převzaté z jiných manifestů kotví přímo na ně (jediný zdroj pravdy).
 
@@ -23,8 +23,8 @@ SRC = ROOT / "data" / "processed" / "anotace_pokryti.csv"
 TAB = ROOT / "vystupy" / "tabulky"
 OUT_MD = ROOT / "kapitoly" / "cs" / "appendix-C-supplementary-tables.md"
 OUT_MAN = TAB / "priloha_c_cisla.csv"
-# Technické podrobnosti přesunuté z kapitol při úpravě čitelnosti (oddíly C.4 a dále); statický
-# text s kotvami čísel, připojí se za C.3 beze změny.
+# Technické podrobnosti ke Studiím 2 až 4 (oddíly C.2 až C.4); statický text s kotvami
+# čísel a výslovně zapsanými kotvami nadpisů, připojí se za C.1 beze změny.
 VLOZKA = ROOT / "kapitoly" / "vlozky" / "priloha-c-technicke.md"
 SKRIPT = "analyzy/scripts/17_priloha_c.py"
 
@@ -47,21 +47,21 @@ REGISTR = [
      "kvalitativní kódy bez matice; kódovací kniha, strom V1→V2"),
     ("k1_test_03_24", "K1 test 1", "březen 2024", "pět souborů", ""),
     ("k1_test_04_24", "K1 test 2", "duben 2024", "A1–A4, A7", ""),
-    ("k1_naostro_05_24", "K1 finál", "od května 2024", "A1–A4, A7",
-     "dělba práce s vestavěným překryvem"),
+    ("k1_naostro_05_24", "K1 finální kolo", "od května 2024", "A1–A4, A7",
+     "dělba práce se záměrným překryvem"),
     ("llm_anotace_matice_08_24", "K1 sloučení do matice", "srpen 2024", "–",
      "lidské kódy K1 sloučené do matice korpusu"),
     ("k2_setkani10_04_25", "K2 zácvik 1", "duben 2025", "A1, A2, A8–A11", ""),
     ("k2_anotace40_04_25", "K2 zácvik 2", "duben 2025", "A1, A2, A8–A12", ""),
     (None, "K2 příprava", "červen 2025", "gpt-4o (strojově)",
-     "generace srovnávacích řešení, ne anotace"),
-    ("k2_final351_06_25", "K2 finál", "červen 2025", "A1, A2, A8, A9, A10, A12",
+     "generování srovnávacích řešení, ne anotace"),
+    ("k2_final351_06_25", "K2 finální kolo", "červen 2025", "A1, A2, A8, A9, A10, A12",
      "zaslepené hodnocení dvojic řešení (kapitola 7)"),
     ("k3_zacvik_26", "K3 zácvik", "2026", "A2, A12", ""),
     ("k3_pilot1_26", "K3 pilot 1", "2026", "A2, A12", ""),
     ("k3_pilot2_26", "K3 pilot 2", "2026", "A2, A12", ""),
-    ("k3_final_26", "K3 finál", "březen až září 2026", "A2, A12",
-     "dělba práce s vestavěným překryvem; uzavřeno řezem ze září 2026"
+    ("k3_final_26", "K3 finální kolo", "březen až září 2026", "A2, A12",
+     "dělba práce se záměrným překryvem; uzavřeno řezem ze září 2026"
      " (kapitola 8)"),
     ("hf_publikovano_en", "zveřejnění datové sady (ne anotace)", "podzim 2024", "–",
      "veřejná datová sada, výběr z řezu ze srpna 2024"),
@@ -91,7 +91,6 @@ def main() -> None:
     sha = hashlib.sha256(SRC.read_bytes()).hexdigest()
     kap4 = load_manifest("kap4_metodologie_cisla")
     kap5 = load_manifest("kap5_korpus_cisla")
-    kap6 = load_manifest("kap6_kodovani_cisla")
     kap7 = load_manifest("kap7_k2_shoda_cisla")
 
     def val(v) -> int:
@@ -141,16 +140,16 @@ def main() -> None:
     md.append("> Jazyk souboru: CZ (autoritativní; habilitace-2 nemá EN zrcadlo)")
     md.append("> Typ kapitoly: příloha (doplňkové tabulky)")
     md.append(f"> Podkladová data a analýzy: {SKRIPT} ← data/processed/anotace_pokryti.csv"
-              " + manifesty kap4/kap5/kap6/kap7/kap8")
+              " + manifesty kap4/kap5/kap7")
     md.append(f"> GENEROVÁNO SKRIPTEM {date.today().isoformat()} – NEEDITOVAT RUČNĚ,"
               " regenerovat skriptem 17")
     md.append("")
-    md.append("Příloha uvádí registr anotačních událostí, přehled velikostí datových")
-    md.append("řezů a přehled měr shody. Počty kazuistik se vztahují k záznamům")
-    md.append("spárovaným na jednotný identifikátor; úplná tabulka pokrytí")
+    md.append("Příloha uvádí registr anotačních událostí a technické podrobnosti ke")
+    md.append("Studiím 2 až 4. Anotační událostí rozumíme jedno kolo anotování uvnitř")
+    md.append("etapy, například zácvik, pilot nebo finální kolo. Úplná tabulka pokrytí")
     md.append("(kazuistika × událost) je v doprovodném repozitáři (Nehyba, 2026).")
     if VLOZKA.exists():
-        md.append("Oddíly C.4 až C.7 uvádějí technické podrobnosti ke kapitolám 4, 6, 7 a 8.")
+        md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíl C.4 kapitolu 8.")
     md.append("")
     md.append("## C.1 Registr anotačních událostí")
     md.append("")
@@ -180,88 +179,21 @@ def main() -> None:
               " lidským kódem v anotační matici. Údaj „pět souborů“ u prvního testu znamená pět"
               " pracovních souborů zkušebního kola, které nejsou vedeny pod pseudonymy.")
     md.append("")
-    md.append("## C.2 Přehled velikostí datových řezů")
-    md.append("")
-    md.append("**Tabulka C.2.** Velikosti datových řezů a vzorků užívaných v knize.")
-    md.append("")
-    md.append("| Číslo | Co označuje | Zdroj |")
-    md.append("|---|---|---|")
-    md.append(f"| {a('kap5_korpus_cisla', 'n_korpus_s6', tis(3202), '3202')} | zveřejněné kazuistiky, řez z května 2026 | kapitola 5 |")
-    md.append(f"| {a('kap5_korpus_cisla', 'rust_S4082024', tis(1695), '1695')} | záznamy řezu ze srpna 2024, některé kazuistiky v něm mají více záznamů (prostor identifikátorů druhé etapy) | kapitola 5 |")
-    md.append(f"| {a('kap5_korpus_cisla', 'rust_S5HFrelease', tis(1492), '1492')} | veřejná datová sada (kurátorovaný výběr z řezu ze srpna 2024); záznamy výběru odpovídají {a_c('c1_hf_publikovano_en', pocty['hf_publikovano_en'])} unikátním kazuistikám (tabulka C.1) | kapitola 5, příloha C |")
-    md.append(f"| {a('kap5_korpus_cisla', 'n_k1_rez', tis(1359), '1359')} | reprodukovatelný řez K1 (deduplikované kazuistiky s lidskou anotací v matici) | kapitoly 4 a 5 |")
-    md.append(f"| {a('kap7_k2_shoda_cisla', 'n_kazuistik', tis(324), '324')} | vzorek druhé etapy (zaslepené dvojice) | kapitola 7 |")
-    md.append("")
-    md.append("*Poznámka. Hodnoty z tabulek výsledných hodnot analýz v uvedených kapitolách.*")
-    md.append("")
-    md.append("## C.3 Přehled měr shody")
-    md.append("")
-    md.append("**Tabulka C.3.** Shrnutí spolehlivosti napříč etapami (podrobnosti a intervaly spolehlivosti v kapitolách 6, 7 a 8).")
-    md.append("")
-    md.append("| Etapa | Veličina | Hodnota |")
-    md.append("|---|---|---|")
-
-    def r6(key: str) -> str:
-        return a("kap6_kodovani_cisla", key, dc(float(kap6[key])), kap6[key])
-
-    def r7(key: str) -> str:
-        return a("kap7_k2_shoda_cisla", key, dc(float(kap7[key])), kap7[key])
-
-    md.append(f"| K1 (lidé) | α typ chování | {r6('k1_alpha_nom_chovani')} |")
-    md.append(f"| K1 (lidé) | α typ řešení | {r6('k1_alpha_nom_reseni')} |")
-    md.append(f"| K1 (lidé) | α dopad | {r6('k1_alpha_nom_dopad')} |")
-    md.append(f"| K1 (model × člověk) | přesná shoda | {r6('shoda_presna_llm')} |")
-    md.append(f"| K1 (model × člověk) | rozšířená shoda | {r6('shoda_rozsirena_llm')} |")
-    md.append(f"| K1 (model × člověk) | Cohenovo κ | {r6('kappa_llm_clovek')} |")
-    md.append(f"| K1 (model × člověk), bez kazuistik z příkladů instrukce | Cohenovo κ | {r6('bez_prekryvu_kappa')} |")
-    md.append(f"| K2 | α vhodnost | {r7('alpha_ord_final_vhodnost')} |")
-    md.append(f"| K2 | α reaktivní–proaktivní | {r7('alpha_ord_final_reaktivni')} |")
-    md.append(f"| K2 | α humanistická–behaviorální | {r7('alpha_ord_final_humanisticke')} |")
-    md.append(f"| K2 | α systémová–situační | {r7('alpha_ord_final_systemove')} |")
-    md.append(f"| K2 | Jaccard rámce | {r7('jaccard_pristupy_obe_prazdne_shoda')} |")
-    kap8_path = TAB / "kap8_kvalita_cisla.csv"
-    if kap8_path.exists():
-        kap8 = load_manifest("kap8_kvalita_cisla")
-
-        def r8(key: str) -> str:
-            return a("kap8_kvalita_cisla", key, dc(float(kap8[key])), kap8[key])
-
-        md.append(f"| K3 | κ kvalita (bez sporných kazuistik) | {r8('shoda_kvalita_kappa')} |")
-        if "plny_kvalita_kappa" in kap8:
-            md.append(f"| K3 | κ kvalita (plný překryv) | {r8('plny_kvalita_kappa')} |")
-        md.append(f"| K3 | AC1 kvalita | {r8('shoda_kvalita_ac1')} |")
-        md.append(f"| K3 | κ dopad | {r8('shoda_dopad_kappa')} |")
-        md.append(f"| K3 | vážené κ vhodnost | {r8('shoda_vhodnost_wkappa')} |")
-        md.append(f"| K1 × K3 | κ dopad mezi etapami | {r8('k1k3_dopad_kappa')} |")
-    else:
-        md.append("| K3 | shoda | viz kapitola 8 <!-- necislo: bez hodnoty --> |")
-
-    # predikční experiment (oddíl 8.6): model proti konsenzuálnímu štítku a lidský strop
-    pred_path = TAB / "kap8_predikce_cisla.csv"
-    if pred_path.exists():
-        pred = load_manifest("kap8_predikce_cisla")
-
-        def rp(key: str) -> str:
-            return a("kap8_predikce_cisla", key, dc(float(pred[key])), pred[key])
-
-        modely = sorted({k.split("_zero_shot_")[0][len("predikce_"):]
-                         for k in pred if "_zero_shot_konsenzus_bal_acc" in k})
-        nezname = [m for m in modely if m not in MODELY]
-        if nezname:
-            raise KeyError(f"Model bez názvu pro prózu (doplň MODELY): {nezname}")
-        for m in modely:
-            popis = MODELY[m]
-            md.append(f"| K3 predikce | vyvážená přesnost modelu {popis} vůči shodě "
-                      f"anotátorek | {rp(f'predikce_{m}_zero_shot_konsenzus_bal_acc')} |")
-        if "predikce_clovek_clovek_bal_acc" in pred:
-            md.append("| K3 čtení výstupu | vyvážená shoda A2 vůči A12 (jiná úloha než predikce) | "
-                      f"{rp('predikce_clovek_clovek_bal_acc')} |")
-        if "predikce_majorita_bal_acc" in pred:
-            md.append("| K3 predikce | vyvážená přesnost hádání většinové třídy | "
-                      f"{rp('predikce_majorita_bal_acc')} |")
-    md.append("")
-    md.append("*Poznámka.* Vlastní analýza; tabulky výsledných hodnot Studií 2 až 4"
-              " v doprovodném repozitáři (Nehyba, 2026; kapitoly 6 až 8).")
+    md.append("Počty v registru udávají kazuistiky spárované na jednotný identifikátor"
+              " korpusu, a proto se místy liší od počtů v kapitolách. V první etapě prošlo"
+              f" finálním kolem {a_c('c1_k1_naostro_05_24', pocty['k1_naostro_05_24'])}"
+              " takových kazuistik a aspoň jeden lidský kód nese v anotační matici"
+              f" {a_c('c1_llm_anotace_matice_08_24', pocty['llm_anotace_matice_08_24'])}"
+              " kazuistik. Studie 1 a 2 pracují s řezem"
+              f" {a('kap5_korpus_cisla', 'n_k1_rez', tis(int(kap5['n_k1_rez'])), kap5['n_k1_rez'])}"
+              " kazuistik: tvoří jej kazuistiky z tabulky korpusu ze srpna 2024 s lidským"
+              " kódem chování po odstranění duplicitních záznamů (kapitola 4). Ve druhé etapě"
+              f" uvádí registr {a_c('c1_k2_final351_06_25', pocty['k2_final351_06_25'])}"
+              " kazuistik s jednotným identifikátorem ze všech souborů finálního kola."
+              " Kapitola 7 počítá"
+              f" {a('kap7_k2_shoda_cisla', 'n_kazuistik', tis(int(kap7['n_kazuistik'])), kap7['n_kazuistik'])}"
+              " dvojic řešení v analyzovaném souboru; část z nich jednotný identifikátor"
+              " nemá.")
     md.append("")
     if VLOZKA.exists():
         md.extend(VLOZKA.read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n").split("\n"))
@@ -271,11 +203,10 @@ def main() -> None:
     md.append("### Kontrolní seznam před finalizací (build tento blok stripuje)")
     md.append("")
     md.append("- [x] Každé tvrdé číslo má kotvu na manifest nebo `<!-- necislo -->` (generováno skriptem)")
-    md.append("- [x] Tabulky číslované C.1–C.5, s uvedeným zdrojem")
+    md.append("- [x] Tabulky číslované C.1–C.3, s uvedeným zdrojem")
     md.append("- [x] Anonymizace: pouze pseudonymy A1–A12")
     md.append("- [x] Žádný em-dash; en-dash jen v rozsazích")
-    md.append("- [x] Po přepočtu matice pokrytí s finální třetí etapou regenerováno skriptem 17 (řádek K3 finál, C.3 z manifestu kap8; 8. 9. 2026)")
-    md.append("- [ ] Zápis freeze přílohy do PLAN.md §1 log")
+    md.append("- [x] Po přepočtu matice pokrytí s finální třetí etapou regenerováno skriptem 17 (řádek K3 finál; 8. 9. 2026)")
     md.append("")
 
     md = [line[:-1].replace("*Poznámka. ", "*Poznámka.* ", 1)
