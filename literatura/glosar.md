@@ -49,7 +49,7 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | trénovací data | training data | texty, na nichž se modely učily | kap. 2 |
 | nedeterministické výstupy | non-deterministic outputs | stejné zadání může vést k různým výstupům modelu | kap. 2 |
 | reliabilita (spolehlivost) | reliability | spolehlivost měření; u lidského kódování shoda lidských anotátorů mezi sebou; v próze převážně „spolehlivost“; jako statistický pojem (reliabilita kódování, napříč etapami) ponechat „reliabilita“, NE sjednocovat na „spolehlivost“ (rozhodnutí autora 8. 11. 2026) | kap. 2, 4 |
-| strop shody (lidský strop) | (human) agreement ceiling | shoda mezi lidmi jako horní mez pro shodu modelu; kniha ho ze svých dat nestanovuje (lidské α a κ modelu pocházejí z různých uspořádání) | kap. 2, 3, 6, 10 |
+| strop shody (lidský strop) | (human) agreement ceiling | shoda mezi lidmi jako orientační horní mez pro shodu modelu; kniha ho ze svých dat nestanovuje (lidské α a κ modelu pocházejí z různých uspořádání) | kap. 2, 3, 6, 10 |
 | model v roli anotátora | LLM-as-annotator | jazykový model provádějící deduktivní klasifikaci podle lidského schématu (v próze „jazykový model“, ne „LLM“) | kap. 2, 6 |
 | model v roli posuzovatele | LLM-as-judge | jazykový model posuzující kvalitu textových výstupů (v próze též „posuzovatel“); kniha tuto roli samostatně neověřuje | kap. 2 |
 | instrukce pro model (prompt) | prompt | zadání, které jazykový model dostává ke klasifikaci, generování nebo predikci; v próze „instrukce pro model“, dovětek „(anglicky prompt)“ jen jednou v knize, při prvním výskytu v próze (1.4, u přílohy B); „prompt“ jen v názvu přílohy B a v technických popisech; NE „few-shot“ (psát „s příklady v instrukci“) | kap. 1, 2, 6, 7, 8, příloha B |
