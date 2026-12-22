@@ -61,7 +61,7 @@ REGISTR = [
     ("k3_pilot1_26", "K3 zkušební kódování 1", "2026", "A2, A12", ""),
     ("k3_pilot2_26", "K3 zkušební kódování 2", "2026", "A2, A12", ""),
     ("k3_final_26", "K3 finální kolo", "březen až září 2026", "A2, A12",
-     "dělba práce se záměrným překryvem; uzavřeno řezem ze září 2026"),
+     "dělba práce se záměrným překryvem; uzavřeno 8. září 2026"),
     ("hf_publikovano_en", "zveřejnění datové sady (ne anotace)", "podzim 2024", "–",
      "veřejná datová sada, výběr z řezu ze srpna 2024"),
 ]
@@ -155,10 +155,6 @@ def main() -> None:
     md.append("**Tabulka C.1.** Anotační události tří etap (anotátorky pod"
               " projektovými pseudonymy A1–A12).")
     md.append("")
-    md.append("Číslo pseudonymu je projektové: táž osoba vystupuje pod týmž"
-              " pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3 označuje anotátorky vlastními kódy A1–A6, které"
-              " projektovým pseudonymům neodpovídají.")
-    md.append("")
     md.append("```{=latex}")
     md.append("\\footnotesize")
     md.append("```")
@@ -173,26 +169,25 @@ def main() -> None:
     md.append("\\normalsize")
     md.append("```")
     md.append("")
-    md.append("*Poznámka.* Vlastní výpočet z tabulky pokrytí (Nehyba, 2026). Počet u finálního kola první etapy udává kazuistiky"
-              " z anotačních listů tohoto kola, počet u sloučení do matice kazuistiky s aspoň jedním"
-              " lidským kódem v anotační matici. Údaj „pět souborů“ u prvního testu znamená pět"
+    md.append("*Poznámka.* Vlastní výpočet z tabulky pokrytí (Nehyba, 2026). Číslo pseudonymu je projektové: táž osoba"
+              " vystupuje pod týmž pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3"
+              " označuje anotátorky vlastními kódy A1–A6, které projektovým pseudonymům neodpovídají."
+              " Údaj „pět souborů“ u prvního testu znamená pět"
               " pracovních souborů zkušebního kola, které nejsou vedeny pod pseudonymy.")
     md.append("")
-    md.append("Počty v registru udávají kazuistiky spárované na jednotný identifikátor"
-              " korpusu, a proto se místy liší od počtů v kapitolách. V první etapě prošlo"
-              f" finálním kolem {a_c('c1_k1_naostro_05_24', pocty['k1_naostro_05_24'])}"
-              " takových kazuistik a aspoň jeden lidský kód nese v anotační matici"
-              f" {a_c('c1_llm_anotace_matice_08_24', pocty['llm_anotace_matice_08_24'])}"
-              " kazuistik. Studie 1 pracuje s řezem"
+    md.append("Počty v registru udávají kazuistiky, které se podařilo spárovat s jednotným identifikátorem"
+              " korpusu, a proto se místy liší od počtů v kapitolách. Ve finálním kole první etapy jde"
+              f" o {a_c('c1_k1_naostro_05_24', pocty['k1_naostro_05_24'])}"
+              " kazuistik z anotačních listů, v souhrnné tabulce lidských kódů (anotační matici korpusu)"
+              f" o {a_c('c1_llm_anotace_matice_08_24', pocty['llm_anotace_matice_08_24'])}"
+              " kazuistik. Studie 1 pracuje s"
               f" {a('kap5_korpus_cisla', 'n_k1_rez', tis(int(kap5['n_k1_rez'])), kap5['n_k1_rez'])}"
-              " kazuistik: tvoří jej kazuistiky z tabulky korpusu ze srpna 2024, kterým byla"
-              " přiřazena lidská anotace, po odstranění duplicitních záznamů. Ve druhé etapě"
+              " kazuistikami z téže tabulky, bez duplicitních záznamů. Ve druhé etapě"
               f" uvádí registr {a_c('c1_k2_final351_06_25', pocty['k2_final351_06_25'])}"
               " kazuistik s jednotným identifikátorem ze všech souborů finálního kola."
               " Kapitola 7 počítá"
               f" {a('kap7_k2_shoda_cisla', 'n_kazuistik', tis(int(kap7['n_kazuistik'])), kap7['n_kazuistik'])}"
-              " dvojic řešení v analyzovaném souboru; část z nich jednotný identifikátor"
-              " nemá.")
+              " dvojic řešení, část z nich jednotný identifikátor nemá.")
     md.append("")
     if VLOZKA.exists():
         md.extend(VLOZKA.read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n").split("\n"))
