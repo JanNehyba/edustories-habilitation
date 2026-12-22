@@ -71,9 +71,10 @@ v6 <- function(k) k6$value[k6$metric == k]; v7 <- function(k) k7$value[k7$metric
 et <- data.frame(
   label = c("K1 · dopad (α)", "K1 · typ řešení (α)",
             "K2 · vhodnost (α)", "K2 · reaktivní–proaktivní (α)",
-            "K3 · kvalita (κ)", "K3 · dopad (κ)", "K3 · vhodnost (vážená κ)",
+            "K3 · kvalita (κ)", "K3 · dopad (κ)", "K3 · vhodnost (vážené κ)",
             "K1 × K3 · dopad (κ)"),
-  etapa = c("K1", "K1", "K2", "K2", "K3", "K3", "K3", "K3"),
+  etapa = factor(c("K1", "K1", "K2", "K2", "K3", "K3", "K3", "K1 × K3"),
+                 levels = c("K1", "K2", "K3", "K1 × K3")),
   est = c(v6("k1_alpha_nom_dopad"), v6("k1_alpha_nom_reseni"),
           v7("alpha_ord_final_vhodnost"), v7("alpha_ord_final_reaktivni"),
           val("shoda_kvalita_kappa"), val("shoda_dopad_kappa"), val("shoda_vhodnost_wkappa"),
@@ -91,7 +92,7 @@ p3 <- ggplot(et, aes(est, label, color = etapa)) +
   geom_vline(xintercept = c(0.667, 0.8), linetype = "dashed", color = GREY_TEXT) +
   geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.18, linewidth = 0.8) +
   geom_point(size = 3) +
-  scale_color_manual(values = PAL_KAMPANE, name = NULL) +
+  scale_color_manual(values = c(PAL_KAMPANE, "K1 × K3" = GREY_TEXT), name = NULL) +
   scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2), labels = cz) +
   labs(x = "koeficient shody (95% interval spolehlivosti)", y = NULL) +
   theme_book_h() + theme(legend.position = "top")

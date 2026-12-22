@@ -89,7 +89,7 @@ def check(root: Path) -> None:
         assert session.post.call_count == 5
     expected = {
         "kap6_kodovani_cisla": {"n_paru_llm_clovek": 333, "bez_prekryvu_n": 297},
-        "kap7_k2_shoda_cisla": {"n_chybejicich_bunek_celkem": 1676, "n_chybejicich_radku": 76},
+        "kap7_k2_shoda_cisla": {"n_chybejicich_bunek_celkem": 1620, "n_chybejicich_radku": 0},
         "kap8_kvalita_cisla": {"k1k3_dopad_n": 885, "obe_plne_dopad_n": 593},
         "kap8_predikce_cisla": {"predikce_n_eval": 601,
                                "predikce_kimi_k3_zero_shot_a12_n_invalid": 13,

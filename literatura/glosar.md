@@ -19,7 +19,7 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | anotační etapa (K1, K2, K3) | annotation campaign | ucelený blok anotování s vlastním schématem a zácvikem; v knize právě tři; plně vymezena v 4.2, v kap. 3 jen zmínka | kap. 3, 4 |
 | anotační událost | annotation event | konkrétní kolo anotování uvnitř etapy (zácvik, pilot, finál…); jednotka registru v příloze C | kap. 4, příloha C |
 | kalibrační kolo | calibration round | malé kolo anotování se společným rozborem sporných případů mezi zácvikem a finálním kolem (druhá etapa měla dvě); shoda se z něj nevykazuje | kap. 4, 7, 9, příloha A |
-| pilot | pilot (round) | zkušební kolo anotování před finálním kolem (třetí etapa: první pilot na 19, druhý na 49 kazuistikách); přídavné jméno „pilotní“ (pilotní shoda, pilotní hodnoty); NE „pilotáž“ | kap. 4, 8, 9, 10, přílohy A, C |
+| zkušební kódování | pilot coding (round) | zkušební kolo anotování před finálním kolem (třetí etapa: první na 19, druhé na 49 kazuistikách); při první zmínce „(pilotáž)“; NE „pilot“ ani „pilotní shoda“ (Jan 22. 12. 2026 nechal volbu na odborném úzu) | kap. 8, 9, 10, přílohy A, C |
 | řez (korpusu) | snapshot | pojmenovaný časový stav rostoucí databáze (např. srpen 2024, květen 2026), „stav databáze k určitému datu“; NE „verze“ ani „export“ v próze; v textu „řez ze srpna 2024“ (NE „řez srpen 2024“; rozhodnutí autora 8. 11. 2026); plně vymezen v 4.1, v kap. 1 a 5 krátká připomínka | kap. 1, 4, 5 |
 | K1_rez | K1 slice | reprodukovatelný řez 1 359 kazuistik pro deskriptivu Studie 1 | kap. 4 |
 | dělba práce (v anotování) | split-annotation design | každá anotátorka kóduje jiné kazuistiky, se záměrným (předem naplánovaným) překryvem pro shodu; NE „vestavěný překryv“ (oprava 17. 12. 2026) | kap. 4, 6 |
@@ -104,7 +104,7 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 | TA ČR | Technology Agency of the Czech Republic | Technologická agentura ČR; projekt TQ01000030, jehož výstupem je platforma a databáze Edustories | kap. 3, příloha D |
 | TALIS | TALIS (OECD Teaching and Learning International Survey) | mezinárodní šetření o vyučování a učení; zdroj čísel o čase věnovaném udržování pořádku a o připravenosti učitelů na řízení třídy | kap. 3 |
 | řez ze září 2026 (uzavřený řez třetí etapy) | K3 freeze slice (K3_freeze_2026-09-08) | finální řez třetí etapy (stop-rozhodnutí 8. 9. 2026); technický název K3_freeze_2026-09-08 jen v repozitáři, v próze „řez ze září 2026“: obě finální tabulky s otiskem sha256, 1 947 + 1 938 řádků, překryv 693; 3 185 doložených jedinečných ID a sedm řádků bez ID (horní mez 3 192) | kap. 4, 8 |
-| adjudikace | adjudication | společné rozhodnutí sporných případů anotátorkami s dohodnutou známkou; adjudikované případy nevstupují do reliability | kap. 8 |
+| adjudikace | adjudication | společné rozhodnutí sporných případů anotátorkami s dohodnutým hodnocením; adjudikované případy nevstupují do reliability | kap. 8 |
 | rekalibrace | recalibration | sjednocení výkladu škály uprostřed etapy (K3 vhodnost, červenec 2026) = přiznaná změna protokolu; shoda se uvádí zvlášť před a po | kap. 4, 8, příloha C |
 | kotvicí kazuistiky | anchor cases | krátké -icí (účelové přídavné jméno, IJP „Přídavná jména zakončená na -icí, -ící“); vzorové kazuistiky pro jednotlivé stupně škály v rekalibračním podkladu, na nichž se anotátorky shodly; při prvním výskytu „kotvicí (vzorové) kazuistiky“; NE „kotevní“ | kap. 4, 8 |
 | část etapy před rekalibrací / po ní | pre-/post-recalibration part (of the campaign) | část překryvu, kterou obě anotátorky ohodnotily před rekalibrací, a část, kterou A12 dokódovala až po ní, vždy vůči hodnocením A2 z doby před rekalibrací; srovnání částí je deskriptivní, rozdíl není kauzální účinek rekalibrace; NE „segment“ | kap. 4, 8, příloha C |
@@ -145,8 +145,8 @@ průběžně; při přidání pojmu zkontrolovat konzistenci napříč kapitolam
 - **Rod u κ (sjednoceno 15. 10. 2026):** κ je středního rodu jako „Cohenovo κ“:
   „vážené κ“, „κ leželo“, „κ je srovnatelné“; i v tabulkách a jejich popiscích
   (Tabulka 8.2, C.3) a v generátoru přílohy C (skript 17).
-- **„pilot“ vs. „pilotáž“ (sjednoceno 15. 10. 2026):** jen „pilot“ (první, druhý
-  pilot); přídavné jméno „pilotní“.
+- **„zkušební kódování“ (změněno 22. 12. 2026):** dřívější „pilot“ se v českých pedagogických časopisech v tomto
+  významu nedoložil; doložené je „zkušební kódování“ a „pilotáž“.
 - **„(anglicky prompt)“ (sjednoceno 15. 10. 2026):** dovětek jen jednou v knize,
   v 1.4 u přílohy B; abstrakt má jen „instrukce pro model“ (beze změny, R15).
 - **Pojem vysvětlit jednou:** plné vysvětlení teoretických pojmů v kap. 2,

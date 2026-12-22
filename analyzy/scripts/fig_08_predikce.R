@@ -4,17 +4,11 @@
 # které pořídil běh 26_k3_predikce_llm.py). Výstup (vystupy/obrazky/): kap8_predikce {png,pdf}.
 # Barvy: model = PdF oranžová (GRAFICKY-MANUAL: AI = oranžová), tipování = šedá.
 #
-# Obrázek srovnává model s tipováním nejčastějšího výsledku VŽDY NA TÉŽE MNOŽINĚ kazuistik,
-# a to ve dvou mírách: prostá přesnost a vyvážená přesnost (shodně s tabulkou 8.4).
+# Obrázek ukazuje, jaký podíl skutečných výsledků (konsenzus obou anotátorek) poznal hlavní
+# model a jaký by poznalo tipování nejčastějšího výsledku (dlouhodobý úspěch: 0, 0, 100 %).
 
-# ── Parametry ────────────────────────────────────────────────────────────────
-# Primární model (v grafu nahoře). Manifest kap8_predikce_cisla.csv pro něj klíč nemá,
-# proto je zapsán zde. Plyne z výběru modelu na validační množině (kritérium: nejvyšší
-# vyvážená přesnost; popis v oddílu 8.6). Při jiném výběru změnit zde.
+# Hlavní model; plyne z výběru na validační množině (příloha C.5).
 PRIMARNI_MODEL <- "kimi_k3"
-# Názvy modelů v grafu: klíče manifestu nesou slug (tečka → podtržítko), proto se
-# mapují výslovně, shodně s tabulkou 8.4 (glm-5.3, ne glm-5-3). Neznámý model = chyba.
-JMENA <- c(kimi_k3 = "kimi-k3", glm_5_3 = "glm-5.3")
 
 SCR <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) getwd())
 source(file.path(SCR, "theme_book.R"))
@@ -26,56 +20,31 @@ val <- function(k) {
   if (length(v) != 1) stop("V manifestu chybí klíč: ", k)
   v
 }
-cz <- function(x) format(x, decimal.mark = ",")
+cz <- function(x, ...) format(x, decimal.mark = ",", ...)
 
-modely <- unique(sub("^predikce_(.+)_zero_shot_.*$", "\\1",
-                     grep("_zero_shot_a12_bal_acc$", man$metric, value = TRUE)))
-stopifnot(length(modely) >= 1)
-chybi <- setdiff(modely, names(JMENA))
-if (length(chybi) > 0) stop("Model bez názvu pro graf (doplň JMENA): ", paste(chybi, collapse = ", "))
-prim <- PRIMARNI_MODEL
-stopifnot(prim %in% modely)
-
-# srovnání v pořadí řádků tabulky 8.4: primární model vůči oběma anotátorkám a vůči
-# jejich shodě, ostatní modely jen vůči shodě; ke každému tipování na téže množině
-TIP <- c(a12 = "predikce_majorita_podil", a2 = "predikce_majorita_a2_podil",
-         konsenzus = "predikce_majorita_konsenzus_podil")
-POPIS <- c(a12 = "vůči A12", a2 = "vůči A2", konsenzus = "vůči shodě obou")
-srov <- c(lapply(c("a12", "a2", "konsenzus"), function(r) list(m = prim, ref = r)),
-          lapply(setdiff(modely, prim), function(m) list(m = m, ref = "konsenzus")))
-radky <- do.call(rbind, lapply(srov, function(s) {
-  pre <- paste0("predikce_", s$m, "_zero_shot_", s$ref)
-  lab <- paste0(JMENA[[s$m]], " (", POPIS[[s$ref]], ")")
-  rbind(
-    data.frame(lab = lab, metrika = "prostá přesnost", kdo = c("model", "tipování"),
-               hodnota = c(val(paste0(pre, "_acc")), val(TIP[[s$ref]]))),
-    data.frame(lab = lab, metrika = "vyvážená přesnost", kdo = c("model", "tipování"),
-               hodnota = c(val(paste0(pre, "_bal_acc")),
-                           val("predikce_majorita_konsenzus_bal_acc"))))
-}))
-radky$lab <- factor(radky$lab, levels = rev(unique(radky$lab)))
-radky$kdo <- factor(radky$kdo, levels = c("model", "tipování"))
+KAT <- c(neu = "neúspěch", ku = "krátkodobý nebo\nčástečný úspěch", du = "dlouhodobý úspěch")
+model <- sapply(names(KAT), function(k)
+  val(paste0("predikce_", PRIMARNI_MODEL, "_zero_shot_konsenzus_recall_", k)))
+# Kontrola: tipování určuje vždy dlouhodobý úspěch, průměr jeho tří podílů je jedna třetina.
+stopifnot(abs(val("predikce_majorita_konsenzus_bal_acc") - 1/3) < 1e-3)
+d <- rbind(data.frame(kat = KAT, kdo = "model", hodnota = 100 * model),
+           data.frame(kat = KAT, kdo = "tipování", hodnota = c(0, 0, 100)))
+d$kat <- factor(d$kat, levels = rev(KAT))
+d$kdo <- factor(d$kdo, levels = c("tipování", "model"))
+# 62,5 % se nezaokrouhluje, aby popisek souhlasil s textem oddílu 8.6
+d$popisek <- paste0(cz(ifelse(abs(d$hodnota %% 1 - 0.5) < 1e-6, d$hodnota, round(d$hodnota)),
+                       trim = TRUE, drop0trailing = TRUE), " %")
 LEG <- c(model = "jazykový model", `tipování` = "tipování nejčastějšího výsledku")
-# Značky modelu a tipování leží v prosté přesnosti těsně u sebe, proto jsou svisle
-# rozsazené (model výš, tipování níž) a každá nese svou hodnotu v procentech.
-radky$y0 <- as.integer(radky$lab)
-radky$yy <- radky$y0 + ifelse(radky$kdo == "model", 0.17, -0.17)
-radky$popisek <- paste0(cz(round(100 * radky$hodnota)), " %")
-pA <- ggplot(radky, aes(100 * hodnota, yy)) +
-  geom_point(aes(color = kdo, shape = kdo), size = 3.2) +
-  geom_text(aes(label = popisek, color = kdo), hjust = 0, nudge_x = 3.5, size = 2.9,
-            show.legend = FALSE) +
-  scale_y_continuous(breaks = seq_along(levels(radky$lab)), labels = levels(radky$lab),
-                     expand = expansion(add = 0.5)) +
-  scale_color_manual(values = c(model = PED_ORANGE, `tipování` = GREY_TEXT),
-                     labels = LEG, name = NULL) +
-  scale_shape_manual(values = c(model = 16, `tipování` = 15), labels = LEG, name = NULL) +
-  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25),
-                     labels = function(x) paste0(cz(x), " %")) +
-  labs(x = NULL, y = NULL) +
-  facet_wrap(~ metrika, nrow = 1) +
+pA <- ggplot(d, aes(hodnota, kat, fill = kdo)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.65) +
+  geom_text(aes(label = popisek), position = position_dodge(width = 0.75), hjust = -0.15,
+            size = 3.1, color = "black") +
+  scale_fill_manual(values = c(model = PED_ORANGE, `tipování` = GREY_TEXT), labels = LEG,
+                    breaks = c("model", "tipování"), name = NULL) +
+  scale_x_continuous(limits = c(0, 110), breaks = seq(0, 100, 25),
+                     labels = function(x) paste0(cz(x), " %"), expand = expansion(mult = c(0, 0))) +
+  labs(x = "podíl správně poznaných výsledků", y = NULL) +
   theme_book_h() +
-  theme(legend.position = "top", strip.text = element_text(color = "black", face = "bold"),
-        panel.spacing.x = grid::unit(2.2, "lines"))
-save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, width = 8, height = 3.6)
+  theme(legend.position = "top")
+save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, width = 7, height = 3.2)
 cat("OK: kap8_predikce →", FIG, "\n")

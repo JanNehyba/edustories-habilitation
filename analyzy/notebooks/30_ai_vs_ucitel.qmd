@@ -88,8 +88,10 @@ lmm_rows <- lapply(names(dims), function(nm) {
 knitr::kable(bind_rows(lmm_rows), digits = 3)
 ```
 
-Expected (AIED Table 3): appropriateness −0.85; reactive −1.01; humanistic +0.77;
-systemic −0.17 — reproduced exactly.
+On the uncorrected OSF file these models reproduce the manuscript exactly (AIED Table 3:
+appropriateness −0.85; reactive −1.01; humanistic +0.77; systemic −0.17). Since 2026-12-22
+the input has the source labels of 19 cases of one annotator corrected
+(`scripts/34_oprava_stitku_k2.py`), which moves the estimates by at most 0.01.
 
 ## Sensitivity: CLMM
 

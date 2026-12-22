@@ -4,6 +4,8 @@
 Doplňuje logistický model rámců z notebooku 30_ai_vs_ucitel.qmd o prosté podíly,
 na nichž kniha v oddílu 7.2 vysvětluje, co je šance. Jednotkou je hodnocení jednoho
 řešení jednou anotátorkou (stejná jednotka jako v logistickém modelu).
+Základ zahrnuje i kombinace, v nichž anotátorka nevyplnila žádnou škálu; vedle toho skript
+uvádí podíly jen mezi ohodnocenými řešeními (aspoň jedna vyplněná škála).
 
 Vstup:  data/processed/kap7_hodnoceni_pseudo.csv (jen čtení; bez textů kazuistik)
 Výstup: vystupy/tabulky/kap7_ramce_podily_cisla.csv
@@ -38,17 +40,27 @@ def main() -> None:
 
     # jedno hodnocení = (kazuistika, anotátorka, zdroj); rámce se v řádcích dimenzí opakují
     hodn: dict[tuple[str, str, str], set[tuple[str, ...]]] = {}
+    ohodnoceno: set[tuple[str, str, str]] = set()  # aspoň jedna vyplněná škála
     for r in rows:
         klic = (r["Id"], r["anotator_name"], r["Reseni_gen_AI"])
         labely = tuple("" if r[c] in PRAZDNE else r[c] for c in RAMCE)
         hodn.setdefault(klic, set()).add(labely)
+        if r["Hodnoceni"] not in PRAZDNE:
+            ohodnoceno.add(klic)
 
     # notebook 30 počítá označení z unikátních řádků (Id, anotátorka, zdroj, tři pole rámců)
     n_label = {"0": 0, "1": 0}
     n_hodn = {"0": 0, "1": 0}
     n_s_ramcem = {"0": 0, "1": 0}
-    for (_, _, zdroj), varianty in hodn.items():
+    n_ohodn = {"0": 0, "1": 0}
+    n_ramec_bez_hodnoceni = 0
+    for klic, varianty in hodn.items():
+        zdroj = klic[2]
         n_hodn[zdroj] += 1
+        if klic in ohodnoceno:
+            n_ohodn[zdroj] += 1
+        elif any(x for labely in varianty for x in labely):
+            n_ramec_bez_hodnoceni += 1
         nejvic = 0
         for labely in varianty:
             pocet = sum(1 for x in labely if x)
@@ -65,6 +77,8 @@ def main() -> None:
     assert celkem == int(ref["ramce_n_labelu_celkem"]), (celkem, ref["ramce_n_labelu_celkem"])
     assert abs(podil_ai - ref["ramce_podil_labelu_AI"]) < 5e-5, (podil_ai, ref["ramce_podil_labelu_AI"])
 
+    # rámec bez jediné vyplněné škály se v datech nevyskytuje; jinak by podíl mezi ohodnocenými neplatil
+    assert n_ramec_bez_hodnoceni == 0, n_ramec_bez_hodnoceni
     p_ai = n_s_ramcem["0"] / n_hodn["0"]
     p_uc = n_s_ramcem["1"] / n_hodn["1"]
     metriky = [
@@ -77,6 +91,10 @@ def main() -> None:
         ("ramce_sance_AI", round(p_ai / (1 - p_ai), 4)),
         ("ramce_sance_ucitel", round(p_uc / (1 - p_uc), 4)),
         ("ramce_pomer_sanci_hruby", round((p_uc / (1 - p_uc)) / (p_ai / (1 - p_ai)), 4)),
+        ("ramce_n_ohodnocenych_AI", n_ohodn["0"]),
+        ("ramce_n_ohodnocenych_ucitel", n_ohodn["1"]),
+        ("ramce_podil_s_ramcem_hodnocene_AI", round(n_s_ramcem["0"] / n_ohodn["0"], 4)),
+        ("ramce_podil_s_ramcem_hodnocene_ucitel", round(n_s_ramcem["1"] / n_ohodn["1"], 4)),
     ]
     with OUT.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")

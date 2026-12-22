@@ -5,7 +5,8 @@
 #   data/processed/srovnani_k1_llm.csv      Studie 2: id + kód člověka a modelu (bez textů)
 #   data/processed/kap7_hodnoceni_pseudo.csv Studie 3: hodnocení s pseudonymy anotátorek A1–A6
 #
-# Vstupy (jen čtení): data/raw/.../srovnani.csv, data/externi/osf-aied-ndtkz/... .
+# Vstupy (jen čtení): data/raw/.../srovnani.csv, data/externi/osf-aied-ndtkz/...,
+# data/processed/kap7_oprava_stitku.csv (vytváří 34_oprava_stitku_k2.py).
 # Skript nevypisuje žádné hodnoty ani jména. Pseudonymy se přidělují podle abecedního
 # pořadí jmen v řazení nezávislém na locale (method = "radix").
 #
@@ -34,6 +35,19 @@ jmena <- sort(unique(df$anotator_name), method = "radix")
 pseudo <- setNames(sprintf("A%d", seq_along(jmena)), jmena)
 df$anotator_name <- unname(pseudo[df$anotator_name])
 df <- df[, KEEP]
+# Oprava 22. 12. 2026: u 19 případů jedné anotátorky byl zdroj řešení chybně označen nebo jedno
+# hodnocení chybělo (viz 34_oprava_stitku_k2.py). Řádky se nahradí na původním místě, aby se
+# nezměnilo pořadí případů, na němž závisí bootstrap.
+opr <- read.csv(file.path("data", "processed", "kap7_oprava_stitku.csv"), encoding = "UTF-8")[, KEEP]
+opr$Pristup.III <- NA
+klic <- function(x) paste(x$Id, x$anotator_name)
+misto <- match(klic(opr), klic(df))
+stopifnot(!anyNA(misto), nrow(opr) == 152)
+ven <- klic(df) %in% klic(opr)
+stopifnot(sum(ven) == 76)
+df <- rbind(cbind(df[!ven, ], .m = which(!ven)), cbind(opr, .m = misto))
+df <- df[order(df$.m), KEEP]
+stopifnot(nrow(df) == 324 * 6 * 4 * 2, !anyDuplicated(df[c("Id", "anotator_name", "Otazka", "Reseni_gen_AI")]))
 zapis(df, "kap7_hodnoceni_pseudo.csv")
 
 cat("31_verejne_vstupy: zapsáno", nrow(srov), "+", nrow(df), "řádků do", OUT, "\n")

@@ -1,6 +1,6 @@
 # Edustories: doprovodný repozitář habilitační monografie
 
-Pracovní verze monografie Jana Nehyby *Náročné chování žáků v době AI*.
+Pracovní verze monografie Jana Nehyby *Náročné chování žáků v kazuistikách z praxe*.
 Nejde o oficiální podání ani o stanovisko habilitační komise.
 
 ## Obsah

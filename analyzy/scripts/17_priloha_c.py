@@ -23,7 +23,7 @@ SRC = ROOT / "data" / "processed" / "anotace_pokryti.csv"
 TAB = ROOT / "vystupy" / "tabulky"
 OUT_MD = ROOT / "kapitoly" / "cs" / "appendix-C-supplementary-tables.md"
 OUT_MAN = TAB / "priloha_c_cisla.csv"
-# Technické podrobnosti ke Studiím 2 až 4 (oddíly C.2 až C.4); statický text s kotvami
+# Technické podrobnosti ke Studiím 2 až 4 (oddíly C.2 až C.6); statický text s kotvami
 # čísel a výslovně zapsanými kotvami nadpisů, připojí se za C.1 beze změny.
 VLOZKA = ROOT / "kapitoly" / "vlozky" / "priloha-c-technicke.md"
 SKRIPT = "analyzy/scripts/17_priloha_c.py"
@@ -56,13 +56,12 @@ REGISTR = [
     (None, "K2 příprava", "červen 2025", "gpt-4o (strojově)",
      "generování srovnávacích řešení, ne anotace"),
     ("k2_final351_06_25", "K2 finální kolo", "červen 2025", "A1, A2, A8, A9, A10, A12",
-     "zaslepené hodnocení dvojic řešení (kapitola 7)"),
+     "zaslepené hodnocení dvojic řešení"),
     ("k3_zacvik_26", "K3 zácvik", "2026", "A2, A12", ""),
-    ("k3_pilot1_26", "K3 pilot 1", "2026", "A2, A12", ""),
-    ("k3_pilot2_26", "K3 pilot 2", "2026", "A2, A12", ""),
+    ("k3_pilot1_26", "K3 zkušební kódování 1", "2026", "A2, A12", ""),
+    ("k3_pilot2_26", "K3 zkušební kódování 2", "2026", "A2, A12", ""),
     ("k3_final_26", "K3 finální kolo", "březen až září 2026", "A2, A12",
-     "dělba práce se záměrným překryvem; uzavřeno řezem ze září 2026"
-     " (kapitola 8)"),
+     "dělba práce se záměrným překryvem; uzavřeno řezem ze září 2026"),
     ("hf_publikovano_en", "zveřejnění datové sady (ne anotace)", "podzim 2024", "–",
      "veřejná datová sada, výběr z řezu ze srpna 2024"),
 ]
@@ -146,10 +145,10 @@ def main() -> None:
     md.append("")
     md.append("Příloha uvádí registr anotačních událostí a technické podrobnosti ke")
     md.append("Studiím 2 až 4. Anotační událostí rozumíme jedno kolo anotování uvnitř")
-    md.append("etapy, například zácvik, pilot nebo finální kolo. Úplná tabulka pokrytí")
-    md.append("(kazuistika × událost) je v doprovodném repozitáři (Nehyba, 2026).")
+    md.append("etapy, například zácvik, zkušební kódování nebo finální kolo. Úplná tabulka pokrytí")
+    md.append("([kazuistika × událost](https://github.com/JanNehyba/edustories-habilitation/blob/main/data/processed/anotace_pokryti.csv)) je veřejná (Nehyba, 2026).")
     if VLOZKA.exists():
-        md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíl C.4 kapitolu 8.")
+        md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíly C.4 a C.5 kapitolu 8. Oddíl C.6 patří ke kapitole 4.")
     md.append("")
     md.append("## C.1 Registr anotačních událostí")
     md.append("")
@@ -157,7 +156,8 @@ def main() -> None:
               " projektovými pseudonymy A1–A12).")
     md.append("")
     md.append("Číslo pseudonymu je projektové: táž osoba vystupuje pod týmž"
-              " pseudonymem ve všech etapách a kapitolách.")
+              " pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3 označuje anotátorky vlastními kódy A1–A6, které"
+              " projektovým pseudonymům neodpovídají.")
     md.append("")
     md.append("```{=latex}")
     md.append("\\footnotesize")
@@ -173,8 +173,7 @@ def main() -> None:
     md.append("\\normalsize")
     md.append("```")
     md.append("")
-    md.append("*Poznámka.* Vlastní výpočet z tabulky pokrytí; kód a data v doprovodném"
-              " repozitáři (Nehyba, 2026). Počet u finálního kola první etapy udává kazuistiky"
+    md.append("*Poznámka.* Vlastní výpočet z tabulky pokrytí (Nehyba, 2026). Počet u finálního kola první etapy udává kazuistiky"
               " z anotačních listů tohoto kola, počet u sloučení do matice kazuistiky s aspoň jedním"
               " lidským kódem v anotační matici. Údaj „pět souborů“ u prvního testu znamená pět"
               " pracovních souborů zkušebního kola, které nejsou vedeny pod pseudonymy.")
@@ -184,10 +183,10 @@ def main() -> None:
               f" finálním kolem {a_c('c1_k1_naostro_05_24', pocty['k1_naostro_05_24'])}"
               " takových kazuistik a aspoň jeden lidský kód nese v anotační matici"
               f" {a_c('c1_llm_anotace_matice_08_24', pocty['llm_anotace_matice_08_24'])}"
-              " kazuistik. Studie 1 a 2 pracují s řezem"
+              " kazuistik. Studie 1 pracuje s řezem"
               f" {a('kap5_korpus_cisla', 'n_k1_rez', tis(int(kap5['n_k1_rez'])), kap5['n_k1_rez'])}"
-              " kazuistik: tvoří jej kazuistiky z tabulky korpusu ze srpna 2024 s lidským"
-              " kódem chování po odstranění duplicitních záznamů (kapitola 4). Ve druhé etapě"
+              " kazuistik: tvoří jej kazuistiky z tabulky korpusu ze srpna 2024, kterým byla"
+              " přiřazena lidská anotace, po odstranění duplicitních záznamů. Ve druhé etapě"
               f" uvádí registr {a_c('c1_k2_final351_06_25', pocty['k2_final351_06_25'])}"
               " kazuistik s jednotným identifikátorem ze všech souborů finálního kola."
               " Kapitola 7 počítá"
