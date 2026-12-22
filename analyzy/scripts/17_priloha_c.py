@@ -51,8 +51,8 @@ REGISTR = [
      "dělba práce se záměrným překryvem"),
     ("llm_anotace_matice_08_24", "K1 souhrnná tabulka kódů", "srpen 2024", "–",
      "lidské kódy sloučené do jedné tabulky"),
-    ("k2_setkani10_04_25", "K2 zácvik 1", "duben 2025", "A1, A2, A8–A11", ""),
-    ("k2_anotace40_04_25", "K2 zácvik 2", "duben 2025", "A1, A2, A8–A12", ""),
+    ("k2_setkani10_04_25", "K2 zkušební kódování 1", "duben 2025", "A1, A2, A8–A11", ""),
+    ("k2_anotace40_04_25", "K2 zkušební kódování 2", "duben 2025", "A1, A2, A8–A12", ""),
     (None, "K2 příprava", "červen 2025", "gpt-4o (strojově)",
      "generování srovnávacích řešení, ne anotace"),
     ("k2_final351_06_25", "K2 finální kolo", "červen 2025", "A1, A2, A8, A9, A10, A12",
@@ -182,7 +182,8 @@ def main() -> None:
               f" o {a_c('c1_llm_anotace_matice_08_24', pocty['llm_anotace_matice_08_24'])}"
               " kazuistik. Studie 1 pracuje s"
               f" {a('kap5_korpus_cisla', 'n_k1_rez', tis(int(kap5['n_k1_rez'])), kap5['n_k1_rez'])}"
-              " kazuistikami z téže tabulky, bez duplicitních záznamů. Ve druhé etapě"
+              " kazuistikami z téže tabulky. Ze záznamů se shodným začátkem popisu ponechává jen první a vynechává"
+              " záznamy, u nichž zůstalo pole pro typ chování prázdné. Ve druhé etapě"
               f" uvádí registr {a_c('c1_k2_final351_06_25', pocty['k2_final351_06_25'])}"
               " kazuistik s jednotným identifikátorem ze všech souborů finálního kola."
               " Kapitola 7 počítá"
