@@ -69,11 +69,12 @@ kv$chovani <- factor(kv$chovani, levels = ord_b$chovani)
 kv$reseni <- factor(kv$reseni, levels = ord_r$reseni)
 p5 <- ggplot(kv, aes(reseni, chovani, fill = podil)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = sub("^0", "", sprintf("%.2f", podil))),
+  geom_text(aes(label = sub(".", ",", sprintf("%.2f", podil), fixed = TRUE)),
             size = 2.6, family = "Helvetica",
             color = ifelse(kv$podil > 0.45, "white", "black")) +
   scale_fill_gradient(low = "#EEF0F8", high = MUNI_BLUE, limits = c(0, NA),
-                      name = "Řádkový podíl") +
+                      name = "Řádkový podíl",
+                      labels = function(x) format(x, decimal.mark = ",")) +
   labs(x = NULL, y = NULL) + theme_book() +
   theme(axis.text.x = element_text(angle = 35, hjust = 1),
         panel.grid = element_blank(), legend.position = "right")
