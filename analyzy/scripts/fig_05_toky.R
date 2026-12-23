@@ -45,6 +45,9 @@ pas <- function(x0, x1, ya, yb, id) {
 }
 pasy <- rbind(pas(1 + SIRKA, 2 - SIRKA, yL, yMl, "a"), pas(2 + SIRKA, 3 - SIRKA, yMr, yR, "b"))
 pasy$dopad <- factor(pasy$dopad, levels = DOPAD)
+# Průhledné pásy se kreslí po dopadech (neúspěch dole, dlouhodobý úspěch nahoře). Kdyby se pořadí
+# barev střídalo, měla by křížení pásů pokaždé jiný odstín a vypadala by jako skvrny.
+pasy$id <- factor(pasy$id, levels = unique(pasy$id[order(-as.integer(pasy$dopad))]))
 uzly$popis <- paste0(sub("^(.)", "\\U\\1", uzly$kat, perl = TRUE), " (", uzly$n, ")")
 zlom <- c("Porušování pravidel a absence" = "Porušování\npravidel\na absence", "Nepozornost a neplnění povinností" = "Nepozornost\na neplnění\npovinností",
           "Emoční výbuchy a sebepoškozování" = "Emoční výbuchy a\nsebepoškozování", "Nerespektující komunikace" = "Nerespektující\nkomunikace")
