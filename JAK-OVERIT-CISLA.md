@@ -10,6 +10,34 @@ zdrojový skript a otisk vstupu spojují číslo s výpočtem. Při přepočtu s
 porovnávají hodnoty; otisk vstupního souboru se může lišit i u obsahově
 shodného souboru (například podle konců řádků).
 
+## Která tabulka a obrázek knihy je v kterém souboru
+
+Tabulky s čísly leží ve `vystupy/tabulky/`, kód obrázků v `analyzy/scripts/`.
+
+| V knize | Přesná čísla | Kód obrázku |
+|---|---|---|
+| tabulky 5.1 a 5.2 | `kap5_korpus_cisla.csv` | |
+| obrázek 5.1 | `kap5_vek_rozdeleni.csv` | `fig_05_hloubka.R` |
+| obrázek 5.2 | `kap5_k1_kategorie.csv` | `fig_05_hloubka.R` |
+| obrázek 5.3 | `kap5_k1_kategorie.csv` | `fig_05_korpus.R` |
+| obrázek 5.4 | `kap5_kovyskyt.csv` | `fig_05_hloubka.R` |
+| obrázek 5.5 | `kap5_dopad_podle_reseni.csv` | `fig_05_hloubka.R` |
+| obrázek 5.6 | `kap5_toky.csv` (výpočet `36_toky_k1.py`) | `fig_05_toky.R` |
+| tabulky 6.1 a 6.2 | `kap6_kodovani_cisla.csv` | |
+| obrázek 6.1 | `kap6_shoda_kategorie.csv` | `fig_06_shoda.R` |
+| tabulka 7.1, obrázky 7.1 a 7.2 | `kap7_k2_shoda_cisla.csv` | `fig_07_hloubka.R`, `fig_07_k2.R` |
+| tabulky 8.1 a 8.2 | `kap8_kvalita_cisla.csv` | |
+| obrázek 8.1 | `kap8_matice_zamen.csv` | `fig_08_kvalita.R` |
+| tabulka 8.3 | `kap8_reseni_dopad.csv` | |
+| tabulka 8.4, obrázek 8.2 | `kap8_predikce_cisla.csv` | `fig_08_predikce.R` |
+| obrázek C.1 | `kap6_konfuzni_matice.csv` | `fig_06_shoda.R` |
+| tabulka C.2 | `kap7_k2_shoda_cisla.csv` | |
+| tabulka C.3 | `kap8_kvalita_cisla.csv`, `kap8_segmenty.csv` | |
+| tabulka C.4 | `kap8_predikce_vysledky.csv` | |
+
+Obrázek 2.1 (`fig_02_prostor.R`) je výklad, ne výpočet. Obrázek 4.1
+(`fig_04_casova_osa.R`) vychází z období v tabulce C.1.
+
 ## Vlastní přepočet
 
 Postup a závislosti uvádí [README.md](README.md). Spusťte `python reproduce.py`.

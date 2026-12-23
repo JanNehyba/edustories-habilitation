@@ -169,7 +169,7 @@ def main() -> None:
     md.append("\\normalsize")
     md.append("```")
     md.append("")
-    md.append("*Poznámka.* Vlastní výpočet z tabulky pokrytí (Nehyba, 2026). Číslo pseudonymu je projektové: táž osoba"
+    md.append("*Poznámka.* Číslo pseudonymu je projektové: táž osoba"
               " vystupuje pod týmž pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3"
               " označuje anotátorky vlastními kódy A1–A6, které projektovým pseudonymům neodpovídají."
               " Údaj „pět souborů“ u prvního zkušebního kódování znamená pět"

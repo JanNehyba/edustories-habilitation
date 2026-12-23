@@ -122,6 +122,22 @@ def main():
     for reference in ("A12", "A2"):
         for label in LABELS:
             put(f"predikce_podil_{reference.lower()}_{label.lower()}", unique_cases[f"dopad_{reference}"].eq(label).mean())
+    # Výběr hlavního modelu (tabulka 8.4): výsledky všech zkoušených modelů na validační množině.
+    # Každou kazuistiku v ní hodnotila jen jedna anotátorka, její kód je tu referencí.
+    validation = predictions.loc[predictions.mnozina.eq("dev") & predictions.varianta.eq("zero_shot")].copy()
+    validation["reference"] = validation.dopad_A12.where(validation.dopad_A12.isin(LABELS), validation.dopad_A2)
+    if (validation.dopad_A12.isin(LABELS) & validation.dopad_A2.isin(LABELS)).any() or not validation.reference.isin(LABELS).all():
+        raise ValueError("Validační kazuistika nemá právě jedno lidské hodnocení.")
+    validation_ids = {model: set(group.case_uid) for model, group in validation.groupby("model")}
+    if len({frozenset(ids) for ids in validation_ids.values()}) != 1:
+        raise ValueError("Modely nepokrývají stejné validační případy.")
+    for model, group in validation.groupby("model"):
+        scores = prediction_metrics(group.reference, group.predikce)
+        for metric in ("n", "acc", "bal_acc"):
+            put(f"predikce_validace_{slug(model)}_{metric}", scores[metric])
+        put(f"predikce_validace_{slug(model)}_neplatne", (~group.predikce.isin(LABELS)).sum())
+    validation_cases = validation.drop_duplicates("case_uid")
+    put("predikce_validace_majorita_podil", validation_cases.reference.value_counts(normalize=True).iloc[0])
     input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
     pd.DataFrame([{"metric": metric, "value": value, "skript": "analyzy/scripts/29_predikce_offline.py",
                    "data_sha": input_sha, "seed": SEED, "datum": date.today().isoformat()}
