@@ -145,8 +145,8 @@ def main() -> None:
     md.append("")
     md.append("Příloha uvádí registr anotačních událostí a technické podrobnosti ke")
     md.append("Studiím 2 až 4. Anotační událostí rozumíme jedno kolo anotování uvnitř")
-    md.append("etapy, například zácvik, zkušební kódování nebo finální kolo. Úplná tabulka pokrytí")
-    md.append("([kazuistika × událost](https://github.com/JanNehyba/edustories-habilitation/blob/main/data/processed/anotace_pokryti.csv)) je veřejná (Nehyba, 2026).")
+    md.append("etapy, například zácvik, zkušební kódování nebo finální kolo. Veřejná je i")
+    md.append("[úplná tabulka](https://github.com/JanNehyba/edustories-habilitation/blob/main/data/processed/anotace_pokryti.csv), která u každé kazuistiky ukazuje, kterými koly anotování prošla (Nehyba, 2026).")
     if VLOZKA.exists():
         md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíly C.4 a C.5 kapitolu 8. Oddíl C.6 patří ke kapitole 4.")
     md.append("")
