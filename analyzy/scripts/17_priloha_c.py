@@ -23,7 +23,7 @@ SRC = ROOT / "data" / "processed" / "anotace_pokryti.csv"
 TAB = ROOT / "vystupy" / "tabulky"
 OUT_MD = ROOT / "kapitoly" / "cs" / "appendix-C-supplementary-tables.md"
 OUT_MAN = TAB / "priloha_c_cisla.csv"
-# Technické podrobnosti ke Studiím 2 až 4 (oddíly C.2 až C.6); statický text s kotvami
+# Technické podrobnosti ke Studiím 2 až 4 (párování kazuistik na konci C.1 a oddíly C.2 až C.5); statický text s kotvami
 # čísel a výslovně zapsanými kotvami nadpisů, připojí se za C.1 beze změny.
 VLOZKA = ROOT / "kapitoly" / "vlozky" / "priloha-c-technicke.md"
 SKRIPT = "analyzy/scripts/17_priloha_c.py"
@@ -152,7 +152,7 @@ def main() -> None:
     md.append("etapy, například zácvik, zkušební kódování nebo finální kolo. Veřejná je i")
     md.append("[úplná tabulka](https://github.com/JanNehyba/edustories-habilitation/blob/main/data/processed/anotace_pokryti.csv), která u každé kazuistiky ukazuje, kterými koly anotování prošla (Nehyba, 2026).")
     if VLOZKA.exists():
-        md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíly C.4 a C.5 kapitolu 8. Oddíl C.6 patří ke kapitole 4.")
+        md.append("Oddíl C.2 doplňuje kapitolu 6, oddíl C.3 kapitolu 7 a oddíly C.4 a C.5 kapitolu 8.")
     md.append("")
     md.append("## C.1 Registr anotačních událostí")
     md.append("")
