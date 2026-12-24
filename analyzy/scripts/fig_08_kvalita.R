@@ -55,14 +55,14 @@ mz <- do.call(rbind, lapply(names(lev), function(d) {
 mz$dimenze <- factor(mz$dimenze, levels = c("Dopad řešení", "Vhodnost řešení"))
 p2 <- ggplot(mz, aes(A2, A12, fill = n)) +
   geom_tile(color = "white") +
-  geom_text(aes(label = n, color = n > max(n) * 0.55), size = 3.4) +
+  geom_text(aes(label = n, color = n > max(n) * 0.70), size = BOD(9)) +
   scale_color_manual(values = c(`FALSE` = "black", `TRUE` = "white"), guide = "none") +
-  scale_fill_gradient(low = "#F2F5FC", high = "#003366", name = "počet") +
+  modra_stupnice() +
   facet_wrap(~dimenze, scales = "free") +
-  labs(x = "anotátorka A2", y = "anotátorka A12") +
+  labs(x = "Anotátorka A2", y = "Anotátorka A12") +
   theme_book() + theme(panel.grid.major.y = element_blank(),
                        strip.text = element_text(color = "black"))
-save_book_fig(file.path(FIG, "kap8_matice_zamen.png"), p2, width = 8.5, height = 3.8)
+save_book_fig(file.path(FIG, "kap8_matice_zamen.png"), p2, height = 2.9)
 
 # ── Obrázek 8.3: shoda napříč etapami (forest) ──────────────────────────────
 k6 <- read.csv(file.path(TAB, "kap6_kodovani_cisla.csv"), encoding = "UTF-8")

@@ -16,12 +16,12 @@ pk <- pk[order(pk$shoda), ]
 pk$kategorie <- factor(pk$kategorie, levels = pk$kategorie)
 p1 <- ggplot(pk, aes(shoda, kategorie)) +
   geom_col(fill = MUNI_BLUE, width = 0.7) +
-  geom_text(aes(label = paste0(sprintf("%.0f", 100 * shoda), " % (n=", n_clovek, ")")),
-            hjust = -0.06, size = 2.9, family = "Helvetica") +
-  scale_x_continuous(labels = function(x) paste0(100 * x, " %"), limits = c(0, 1.25),
+  geom_text(aes(label = podil_n(shoda, n_clovek)), parse = TRUE,
+            hjust = -0.06, size = BOD(8.5), family = "Helvetica") +
+  scale_x_continuous(labels = function(x) paste0(100 * x, " %"), limits = c(0, 1.32),
                      breaks = seq(0, 1, 0.25), expand = expansion(mult = c(0, 0))) +
-  labs(x = "shoda modelu s lidským kódem", y = NULL) + theme_book_h()
-save_book_fig(file.path(FIG, "kap6_shoda_kategorie.png"), p1, width = 7.5, height = 3.9)
+  labs(x = "Shoda modelu s lidským kódem", y = NULL) + theme_book_h()
+save_book_fig(file.path(FIG, "kap6_shoda_kategorie.png"), p1, height = 3.4)
 
 # ── Obrázek: konfuzní matice (řádky = člověk, sloupce = model; řádkově norm.) ──
 kf <- read.csv(file.path(TAB, "kap6_konfuzni_matice.csv"), encoding = "UTF-8")
@@ -32,14 +32,12 @@ p2 <- ggplot(kf, aes(model, clovek, fill = podil)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_text(aes(label = ifelse(podil < 0.005, "",
                                sub(".", ",", sprintf("%.2f", podil), fixed = TRUE))),
-            size = 2.4, family = "Helvetica",
-            color = ifelse(kf$podil > 0.45, "white", "black")) +
-  scale_fill_gradient(low = "#EEF0F8", high = MUNI_BLUE, limits = c(0, 1),
-                      name = "podíl řádku",
-                      labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "kód modelu", y = "kód člověka") + theme_book() +
-  theme(axis.text.x = element_text(angle = 35, hjust = 1),
-        panel.grid = element_blank(), legend.position = "right")
-save_book_fig(file.path(FIG, "kap6_konfuzni.png"), p2, width = 8.5, height = 5.2)
+            size = BOD(8), family = "Helvetica",
+            color = ifelse(kf$podil > 0.70, "white", "black")) +
+  modra_stupnice(c(0, 1)) +
+  labs(x = "Kód modelu", y = "Lidský kód") + theme_book() +
+  theme(axis.text.x = element_text(angle = 40, hjust = 1, size = 8.5),
+        panel.grid = element_blank(), panel.grid.major.y = element_blank())
+save_book_fig(file.path(FIG, "kap6_konfuzni.png"), p2, height = 4.3)
 
 cat("OK: kap6_shoda_kategorie, kap6_konfuzni →", FIG, "\n")

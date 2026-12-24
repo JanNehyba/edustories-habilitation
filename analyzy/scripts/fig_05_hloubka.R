@@ -34,8 +34,8 @@ v <- v[v$n > 0 & v$vek >= 4 & v$vek <= 20, ]
 p2 <- ggplot(v, aes(vek, n)) +
   geom_col(fill = MUNI_BLUE, width = 0.8) +
   scale_x_continuous(breaks = seq(4, 20, 2)) +
-  labs(x = "věk žáka (roky)", y = "počet kazuistik") + theme_book()
-save_book_fig(file.path(FIG, "kap5_vek.png"), p2, width = 7, height = 3.2)
+  labs(x = "Věk žáka (roky)", y = "Počet kazuistik") + theme_book()
+save_book_fig(file.path(FIG, "kap5_vek.png"), p2, height = 2.7)
 
 # ── Obrázky: všechny kategorie chování a dopadů (řešení už má vlastní graf) ──
 k <- read.csv(file.path(TAB, "kap5_k1_kategorie.csv"), encoding = "UTF-8")
@@ -43,18 +43,18 @@ beh <- k |> filter(dimenze == "chovani") |> arrange(pripadu)
 beh$kategorie <- factor(beh$kategorie, levels = beh$kategorie)
 p3 <- ggplot(beh, aes(pripadu, kategorie)) +
   geom_col(fill = MUNI_BLUE, width = 0.7) +
-  geom_text(aes(label = pripadu), hjust = -0.15, size = 3, family = "Helvetica") +
+  geom_text(aes(label = pripadu), hjust = -0.2, size = BOD(8.5), family = "Helvetica") +
   scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
-  labs(x = "počet kazuistik s kategorií", y = NULL) + theme_book_h()
-save_book_fig(file.path(FIG, "kap5_k1_chovani.png"), p3, width = 7.5, height = 4.6)
+  labs(x = "Počet kazuistik", y = NULL) + theme_book_h()
+save_book_fig(file.path(FIG, "kap5_k1_chovani.png"), p3, height = 3.7)
 
 dop <- k |> filter(dimenze == "dopad") |> arrange(pripadu)
 dop$kategorie <- factor(dop$kategorie, levels = dop$kategorie)
 p4 <- ggplot(dop, aes(pripadu, kategorie)) +
   geom_col(fill = MUNI_BLUE, width = 0.6) +
-  geom_text(aes(label = pripadu), hjust = -0.15, size = 3.2, family = "Helvetica") +
+  geom_text(aes(label = pripadu), hjust = -0.2, size = BOD(8.5), family = "Helvetica") +
   scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
-  labs(x = "počet kazuistik s kategorií", y = NULL) + theme_book_h()
+  labs(x = "Počet kazuistik", y = NULL) + theme_book_h()
 save_book_fig(file.path(FIG, "kap5_k1_dopady.png"), p4, width = 7, height = 2.4)
 
 # ── Obrázek: ko-výskyt, řádkové podíly řešení podle chování — heatmapa ──
@@ -70,15 +70,13 @@ kv$reseni <- factor(kv$reseni, levels = ord_r$reseni)
 p5 <- ggplot(kv, aes(reseni, chovani, fill = podil)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_text(aes(label = sub(".", ",", sprintf("%.2f", podil), fixed = TRUE)),
-            size = 2.6, family = "Helvetica",
-            color = ifelse(kv$podil > 0.45, "white", "black")) +
-  scale_fill_gradient(low = "#EEF0F8", high = MUNI_BLUE, limits = c(0, NA),
-                      name = "Řádkový podíl",
-                      labels = function(x) format(x, decimal.mark = ",")) +
+            size = BOD(8), family = "Helvetica",
+            color = ifelse(kv$podil > 0.57, "white", "black")) +
+  modra_stupnice() +
   labs(x = NULL, y = NULL) + theme_book() +
-  theme(axis.text.x = element_text(angle = 35, hjust = 1),
-        panel.grid = element_blank(), legend.position = "right")
-save_book_fig(file.path(FIG, "kap5_kovyskyt.png"), p5, width = 9, height = 4.6)
+  theme(axis.text.x = element_text(angle = 40, hjust = 1, size = 8.5),
+        panel.grid = element_blank(), panel.grid.major.y = element_blank())
+save_book_fig(file.path(FIG, "kap5_kovyskyt.png"), p5, height = 4)
 
 # ── Obrázek: podíl dlouhodobého úspěchu podle typu řešení ──
 du <- read.csv(file.path(TAB, "kap5_dopad_podle_reseni.csv"), encoding = "UTF-8") |>
@@ -86,11 +84,11 @@ du <- read.csv(file.path(TAB, "kap5_dopad_podle_reseni.csv"), encoding = "UTF-8"
 du$reseni <- factor(du$reseni, levels = du$reseni)
 p6 <- ggplot(du, aes(podil_DU, reseni)) +
   geom_col(fill = MUNI_BLUE, width = 0.68) +
-  geom_text(aes(label = paste0(sprintf("%.0f", 100 * podil_DU), " % (n=", n, ")")),
-            hjust = -0.06, size = 2.9, family = "Helvetica") +
+  geom_text(aes(label = podil_n(podil_DU, n)), parse = TRUE,
+            hjust = -0.06, size = BOD(8.5), family = "Helvetica") +
   scale_x_continuous(labels = function(x) paste0(100 * x, " %"),
-                     expand = expansion(mult = c(0, 0.22))) +
-  labs(x = "podíl kazuistik s dlouhodobým úspěchem", y = NULL) + theme_book_h()
-save_book_fig(file.path(FIG, "kap5_dopad_reseni.png"), p6, width = 7.5, height = 3.8)
+                     expand = expansion(mult = c(0, 0.3))) +
+  labs(x = "Podíl kazuistik s dlouhodobým úspěchem", y = NULL) + theme_book_h()
+save_book_fig(file.path(FIG, "kap5_dopad_reseni.png"), p6, height = 3.2)
 
 cat("OK: kap5_delky, kap5_vek, kap5_k1_chovani, kap5_k1_dopady, kap5_kovyskyt, kap5_dopad_reseni →", FIG, "\n")

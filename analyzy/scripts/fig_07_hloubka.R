@@ -11,10 +11,10 @@ man <- read.csv(file.path(SCR, "..", "..", "vystupy", "tabulky", "kap7_k2_shoda_
                 encoding = "UTF-8")
 val <- function(k) man$value[man$metric == k]
 
-DIMY <- c(vhodnost = "vhodnost",
-          reaktivni = "reaktivní–proaktivní",
-          humanisticke = "humanistická–behaviorální",
-          systemove = "systémová–situační")
+DIMY <- c(vhodnost = "Vhodnost",
+          reaktivni = "Reaktivní–proaktivní",
+          humanisticke = "Humanistická–behaviorální",
+          systemove = "Systémová–situační")
 
 # ── Obrázek: reliabilita hodnocení — ordinální α podle dimenzí (95% CI) ──
 al <- do.call(rbind, lapply(names(DIMY), function(d) {
@@ -27,12 +27,11 @@ al$dim <- factor(al$dim, levels = rev(unname(DIMY)))
 p1 <- ggplot(al, aes(a, dim)) +
   geom_vline(xintercept = c(0.667, 0.8), linetype = c("dashed", "dotted"),
              color = GREY_TEXT, linewidth = 0.35) +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.15,
-                 color = MUNI_BLUE, linewidth = 0.7) +
-  geom_point(color = MUNI_BLUE, size = 3) +
+  geom_segment(aes(x = lo, xend = hi, yend = dim), color = MUNI_BLUE, alpha = 0.26, linewidth = 4.4, lineend = "butt") +
+  geom_point(color = MUNI_BLUE, size = 2.1) +
   scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.2),
-                     labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "Krippendorffovo ordinální α (95% IS)", y = NULL) + theme_book_h()
-save_book_fig(file.path(FIG, "kap7_alpha.png"), p1, width = 7.5, height = 2.8)
+                     labels = cz_cislo) +
+  labs(x = "Krippendorffovo ordinální α", y = NULL) + theme_book_h()
+save_book_fig(file.path(FIG, "kap7_alpha.png"), p1, height = 2)
 
 cat("OK: kap7_alpha →", FIG, "\n")

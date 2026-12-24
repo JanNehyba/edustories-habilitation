@@ -22,7 +22,7 @@ val <- function(k) {
 }
 cz <- function(x, ...) format(x, decimal.mark = ",", ...)
 
-KAT <- c(neu = "neúspěch", ku = "krátkodobý nebo\nčástečný úspěch", du = "dlouhodobý úspěch")
+KAT <- c(neu = "Neúspěch", ku = "Krátkodobý nebo\nčástečný úspěch", du = "Dlouhodobý úspěch")
 model <- sapply(names(KAT), function(k)
   val(paste0("predikce_", PRIMARNI_MODEL, "_zero_shot_konsenzus_recall_", k)))
 # Kontrola: tipování určuje vždy dlouhodobý úspěch, průměr jeho tří podílů je jedna třetina.
@@ -34,17 +34,17 @@ d$kdo <- factor(d$kdo, levels = c("tipování", "model"))
 # 62,5 % se nezaokrouhluje, aby popisek souhlasil s textem oddílu 8.6
 d$popisek <- paste0(cz(ifelse(abs(d$hodnota %% 1 - 0.5) < 1e-6, d$hodnota, round(d$hodnota)),
                        trim = TRUE, drop0trailing = TRUE), " %")
-LEG <- c(model = "jazykový model", `tipování` = "tipování nejčastějšího výsledku")
+LEG <- c(model = "Jazykový model", `tipování` = "Tipování nejčastějšího výsledku")
 pA <- ggplot(d, aes(hodnota, kat, fill = kdo)) +
   geom_col(position = position_dodge(width = 0.75), width = 0.65) +
   geom_text(aes(label = popisek), position = position_dodge(width = 0.75), hjust = -0.15,
-            size = 3.1, color = "black") +
+            size = BOD(8.5), color = "black") +
   scale_fill_manual(values = c(model = PED_ORANGE, `tipování` = GREY_TEXT), labels = LEG,
                     breaks = c("model", "tipování"), name = NULL) +
-  scale_x_continuous(limits = c(0, 110), breaks = seq(0, 100, 25),
+  scale_x_continuous(limits = c(0, 114), breaks = seq(0, 100, 25),
                      labels = function(x) paste0(cz(x), " %"), expand = expansion(mult = c(0, 0))) +
-  labs(x = "podíl správně poznaných výsledků", y = NULL) +
+  labs(x = "Podíl správně poznaných výsledků", y = NULL) +
   theme_book_h() +
   theme(legend.position = "top")
-save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, width = 7, height = 3.2)
+save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, height = 2.7)
 cat("OK: kap8_predikce →", FIG, "\n")

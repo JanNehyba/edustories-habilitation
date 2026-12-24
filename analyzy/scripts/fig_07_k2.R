@@ -10,10 +10,10 @@ man <- read.csv(file.path(SCR, "..", "..", "vystupy", "tabulky", "kap7_k2_shoda_
                 encoding = "UTF-8")
 val <- function(k) man$value[man$metric == k]
 
-DIMY <- c(vhodnost = "vhodnost",
-          reaktivni = "reaktivní–proaktivní",
-          humanisticke = "humanistická–behaviorální",
-          systemove = "systémová–situační")
+DIMY <- c(vhodnost = "Vhodnost",
+          reaktivni = "Reaktivní–proaktivní",
+          humanisticke = "Humanistická–behaviorální",
+          systemove = "Systémová–situační")
 
 # ── Obrázek 7.1: průměrná hodnocení podle zdroje (dumbbell, učitel vs AI) ──
 prum <- do.call(rbind, lapply(names(DIMY), function(d) {
@@ -22,16 +22,18 @@ prum <- do.call(rbind, lapply(names(DIMY), function(d) {
              m = c(val(paste0("mean_AI_", d)), val(paste0("mean_teacher_", d))))
 }))
 prum$dim <- factor(prum$dim, levels = rev(unname(DIMY)))
+LEG <- c("AI" = "Řešení umělé inteligence", "Učitel" = "Řešení učitelů")
 p1 <- ggplot(prum, aes(m, dim)) +
   geom_line(aes(group = dim), color = GREY_LINE, linewidth = 1.1) +
   geom_vline(xintercept = 0, linetype = "dashed", color = GREY_TEXT) +
-  geom_point(aes(color = zdroj), size = 3.4) +
-  scale_color_manual(values = PAL_ZDROJ, name = NULL) +
-  scale_x_continuous(limits = c(-2, 2), breaks = -2:2,
-                     labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "průměrné hodnocení (−2 až +2)", y = NULL) +
+  geom_point(aes(color = zdroj, shape = zdroj, size = zdroj)) +
+  scale_size_manual(values = c("Učitel" = 3, "AI" = 4.2), labels = LEG, name = NULL) +
+  scale_color_manual(values = PAL_ZDROJ, labels = LEG, name = NULL) +
+  scale_shape_manual(values = c("Učitel" = 16, "AI" = 18), labels = LEG, name = NULL) +
+  scale_x_continuous(limits = c(-2, 2), breaks = -2:2, labels = cz_cislo) +
+  labs(x = "Průměrné hodnocení (−2 až +2)", y = NULL) +
   theme_book_h() + theme(legend.position = "top")
-save_book_fig(file.path(FIG, "kap7_prumery.png"), p1, width = 7.5, height = 3.4)
+save_book_fig(file.path(FIG, "kap7_prumery.png"), p1, height = 2.5)
 
 # ── Obrázek 7.2: efekty LMM (rozdíl učitel − AI, 95% CI) ──
 ef <- do.call(rbind, lapply(names(DIMY), function(d) {
@@ -47,7 +49,7 @@ p2 <- ggplot(ef, aes(b, dim)) +
                  color = MUNI_BLUE, linewidth = 0.8) +
   geom_point(color = MUNI_BLUE, size = 3) +
   scale_x_continuous(labels = function(x) format(x, decimal.mark = ",")) +
-  labs(x = "rozdíl učitel − AI v bodech škály (LMM, 95% IS)",
+  labs(x = "Rozdíl učitel − AI v bodech škály (LMM, 95% IS)",
        y = NULL) +
   theme_book_h()
 save_book_fig(file.path(FIG, "kap7_lmm_efekty.png"), p2, width = 7.5, height = 3.2)

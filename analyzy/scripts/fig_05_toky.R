@@ -37,13 +37,15 @@ umisti <- function(sl, klic) {
 yL <- umisti(1, list(f[[2]], f[[3]]))
 yMl <- umisti(2, list(f[[1]], f[[3]])); yMr <- umisti(2, list(f[[3]], f[[1]]))
 yR <- umisti(3, list(f[[2]], f[[1]]))
-pas <- function(x0, x1, ya, yb, id) {
+pas <- function(x0, x1, ya, yb, id, n = d$n, dopad = d$dopad) {
   t <- seq(0, 1, length.out = 40); s <- t^2 * (3 - 2 * t); do.call(rbind, lapply(seq_along(ya), function(i) {
     h <- ya[i] + (yb[i] - ya[i]) * s
-    data.frame(x = c(x0 + (x1 - x0) * t, rev(x0 + (x1 - x0) * t)), y = c(h, rev(h - d$n[i])),
-               id = paste(id, i), dopad = d$dopad[i]) }))
+    data.frame(x = c(x0 + (x1 - x0) * t, rev(x0 + (x1 - x0) * t)), y = c(h, rev(h - n[i])),
+               id = paste(id, i), dopad = dopad[i]) }))
 }
-pasy <- rbind(pas(1 + SIRKA, 2 - SIRKA, yL, yMl, "a"), pas(2 + SIRKA, 3 - SIRKA, yMr, yR, "b"))
+# vpravo tvoří pásy téhož řešení a dopadu jeden celek, aby mezi nimi ve vektorové kresbě nebyly švy
+g <- interaction(d$reseni, d$dopad, drop = TRUE); prvni <- function(v) as.numeric(tapply(v, g, max))
+pasy <- rbind(pas(1 + SIRKA, 2 - SIRKA, yL, yMl, "a"), pas(2 + SIRKA, 3 - SIRKA, prvni(yMr), prvni(yR), "b", as.numeric(tapply(d$n, g, sum)), as.character(tapply(d$dopad, g, `[`, 1))))
 pasy$dopad <- factor(pasy$dopad, levels = DOPAD)
 # Průhledné pásy se kreslí po dopadech (neúspěch dole, dlouhodobý úspěch nahoře). Kdyby se pořadí
 # barev střídalo, měla by křížení pásů pokaždé jiný odstín a vypadala by jako skvrny.
@@ -57,12 +59,12 @@ p <- ggplot() +
   geom_polygon(data = pasy, aes(x, y, group = id, fill = dopad), alpha = 0.55) +
   geom_rect(data = uzly, aes(xmin = sloupec - SIRKA, xmax = sloupec + SIRKA, ymin = y0, ymax = y1), fill = ifelse(uzly$sloupec == 3, BARVY[uzly$kat], "#222222")) +
   geom_text(data = subset(uzly, sloupec == 1), aes(1 - SIRKA - 0.03, (y0 + y1) / 2, label = popis), hjust = 1, size = 3.7, lineheight = 0.95) +
-  geom_label(data = subset(uzly, sloupec == 2), aes(2 + SIRKA + 0.02, (y0 + y1) / 2, label = popis), hjust = 0, size = 3.4,
+  geom_label(data = subset(uzly, sloupec == 2), aes(2 + SIRKA + 0.02, (y0 + y1) / 2, label = popis), hjust = 0, size = 3.6,
              lineheight = 0.9, fill = "#FFFFFFE6", linewidth = 0, label.padding = unit(0.12, "lines")) +
   geom_text(data = subset(uzly, sloupec == 3), aes(3 + SIRKA + 0.03, (y0 + y1) / 2, label = sub(" (", "\n(", popis, fixed = TRUE)), hjust = 0, size = 3.7, lineheight = 0.95) +
   annotate("text", x = 1:3, y = 0.05 * N, label = c("Chování", "Řešení", "Popsaný dopad"), fontface = "bold", size = 4.1) +
   scale_fill_manual(values = BARVY, guide = "none") +
   scale_x_continuous(limits = c(0.13, 3.78), expand = c(0, 0)) +
   theme_void(base_size = 12) + theme(plot.background = element_rect(fill = "white", color = NA))
-save_book_fig(file.path(FIG, "kap5_toky.png"), p, width = 7.2, height = 4.75)
+save_book_fig(file.path(FIG, "kap5_toky.png"), p, width = 7.2, height = 4.75, tisk = FALSE)
 cat("OK: kap5_toky,", N, "kazuistik\n")
