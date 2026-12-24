@@ -27,7 +27,7 @@ pop <- rbind(
   cbind(P(0, 0, 1.36), t = "Systémová", h = 0.3, v = -0.05), cbind(P(0, 0, -1.36), t = "Situační", h = 1.08, v = 0.75))
 
 # dvouřádkový popisek ve dvou kusech, aby bílý podklad přerušil svislici NVC co nejméně
-rp <- b[grepl("^Rest", b$ramec), ]; pr <- data.frame(X = rp$X - 0.09, Y = rp$Y, t = c("Restorativní", "praxe"), v = c(-0.02, 1.02))
+rp <- b[grepl("^Rest", b$ramec), ]; pr <- data.frame(X = rp$X - 0.09, Y = rp$Y - 0.075, t = c("Restorativní", "praxe"), v = c(-0.02, 1.02))
 
 p <- ggplot() +
   geom_polygon(data = roh(-1), aes(X, Y), fill = "#F3F4FB", color = GREY_LINE, linewidth = 0.35) +
