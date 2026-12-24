@@ -1,21 +1,23 @@
-# Jak ověřit výsledky knihy
+# Jak ověřit čísla v knize
 
-## Bez instalace
+**Najít číslo.** V tabulce dole najděte soubor, otevřete ho ve složce `vystupy/tabulky/` a číslo porovnejte.
 
-Otevřete report podle kapitoly: Studie 1 (`10_korpus.html`), Studie 2
-(`20_kodovani_llm.html`), Studie 3 (`30_ai_vs_ucitel.html`) nebo Studie 4
-(`40_kvalita.html`) ve složce `vystupy/reporty/`.
-Výsledkové tabulky leží ve `vystupy/tabulky/`; název metriky, její hodnota,
-zdrojový skript a otisk vstupu spojují číslo s výpočtem. Při přepočtu se
-porovnávají hodnoty; otisk vstupního souboru se může lišit i u obsahově
-shodného souboru (například podle konců řádků).
+**Přepočítat v prohlížeči.** [Spusťte Binder](https://mybinder.org/v2/gh/JanNehyba/edustories-habilitation/HEAD?urlpath=rstudio). První spuštění trvá asi čtvrt hodiny. V RStudiu otevřete notebook ve složce `analyzy/notebooks/` a klikněte na **Render**.
 
-## Která tabulka a obrázek knihy je v kterém souboru
+| Notebook | Kapitola |
+|---|---|
+| `10_korpus.qmd` | 5 |
+| `20_kodovani_llm.qmd` | 6 |
+| `30_ai_vs_ucitel.qmd` | 7 |
+| `40_kvalita.qmd` | 8 |
 
-Tabulky s čísly leží ve `vystupy/tabulky/`, kód obrázků v `analyzy/scripts/`.
+**Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
+
+## Kde je která tabulka a obrázek
 
 | V knize | Přesná čísla | Kód obrázku |
 |---|---|---|
+| obrázek 2.1 (výklad, ne měření) | `kap2_polohy_ramcu.csv` | `fig_02_prostor.py` |
 | tabulky 5.1 a 5.2 | `kap5_korpus_cisla.csv` | |
 | obrázek 5.1 | `kap5_vek_rozdeleni.csv` | `fig_05_hloubka.R` |
 | obrázek 5.2 | `kap5_k1_kategorie.csv` | `fig_05_hloubka.R` |
@@ -36,26 +38,4 @@ Tabulky s čísly leží ve `vystupy/tabulky/`, kód obrázků v `analyzy/script
 | tabulka C.3 | `kap8_kvalita_cisla.csv`, `kap8_segmenty.csv` | |
 | tabulka C.4 | `kap8_predikce_vysledky.csv` | |
 
-Obrázek 2.1 (`fig_02_prostor.R`) je výklad, ne výpočet. Obrázek 4.1
-(`fig_04_casova_osa.R`) vychází z období v tabulce C.1.
-
-## Vlastní přepočet
-
-Postup a závislosti uvádí [README.md](README.md). Spusťte `python reproduce.py`.
-Verze balíčků R jsou v `analyzy/renv.lock`, verze balíčků Pythonu pro přípravu
-dat v `analyzy/requirements-lock.txt`. Dvě veřejné vstupní tabulky Studií 2 a 3
-vytváří ze syrových dat skript `analyzy/scripts/31_verejne_vstupy.R`.
-Skript nevyžaduje původní texty ani API klíč, kontroluje všechny čtyři studie
-a skončí chybou, pokud výsledky neodpovídají přibaleným manifestům.
-
-## Co srovnávat
-
-- Studie 2: archivní řádky, úplné dvojice a retrospektivní soubor bez překryvů jsou odlišné analýzy.
-- Studie 3: rozlišujte prázdná hodnocení od chybějících řádků exportu; doplňkový model pracuje s úplnými dvojicemi.
-- Studie 4: rozlišujte plný překryv, primární soubor bez projednaných případů a případy oběma označené jako plné.
-- Predikce: neplatná odpověď je selhání, nikoli důvod vyřadit případ. Lidské čtení popsaného výstupu není totožná úloha.
-- Párové intervaly rozdílů modelů zahrnují nulu; to samo nedokazuje ekvivalenci.
-
-Přepočet statistik neověřuje pravdivost vyprávění ani správnost původní
-anotace. Historické kontrolní souhrny jsou dokumentační vstupy. Původní texty,
-interní kontrolní seznamy a klíče k identitám nejsou součástí tohoto balíčku.
+Kód obrázků je ve složce `analyzy/scripts/`. Obrázek 4.1 vychází z tabulky C.1.

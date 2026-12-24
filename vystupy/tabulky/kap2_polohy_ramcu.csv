@@ -1,0 +1,28 @@
+ramec,postup,zdroj,reaktivni_proaktivni_1,reaktivni_proaktivni_2,reaktivni_proaktivni_3,reaktivni_proaktivni_4,humanisticka_behavioralni_1,humanisticka_behavioralni_2,humanisticka_behavioralni_3,humanisticka_behavioralni_4,systemova_situacni_1,systemova_situacni_2,systemova_situacni_3,systemova_situacni_4
+PBIS,"Škola určí tři až pět kladně formulovaných očekávání a v tabulce popíše, jaké konkrétní chování jim odpovídá ve třídě, na chodbě a v jídelně.","pbis.org, school-wide",2,2,2,2,1,1,2,1,-2,-2,-2,-2
+PBIS,Učitelé s žáky očekávané chování ukazují a nacvičují na začátku roku a v průběhu roku nácvik opakují.,"pbis.org, tier-1",2,2,2,2,1,1,1,1,-1,-1,-1,-1
+PBIS,"Všichni pracovníci školy jednotným způsobem oceňují žáky, kteří se chovají podle očekávání, konkrétní pochvalou, body nebo výhodami.","pbis.org, tier-1",1,2,2,2,2,2,2,2,-2,-2,-2,-2
+PBIS,"Na porušení pravidel navazují předem dané odstupňované důsledky: upozornění, znovuvysvětlení a nácvik správného chování, u závažných případů řešení s vedením školy.","pbis.org, tier-1",-1,-1,-1,0,2,1,2,2,-2,-2,-2,-2
+PBIS,Tým školy pravidelně prochází záznamy o kázeňských událostech a podle nich upravuje společná opatření.,"pbis.org, tier-1",1,1,0,1,1,0,0,0,-2,-2,-2,-2
+PBIS,Žák s opakovanými obtížemi se ráno a odpoledne krátce setká s určeným dospělým a celý den sbírá na kartě hodnocení od učitelů.,"pbis.org, tier-2 (CICO)",0,0,0,1,1,2,1,2,-2,-2,-1,-1
+PBIS,"U žáka s trvajícími obtížemi tým zjistí, co chování spouští a co jím žák získává, upraví podmínky, naučí ho náhradní chování a to posiluje, nežádoucí chování přestane odměňovat.","pbis.org, tier-3 (FBA)",0,0,1,1,2,1,2,2,-2,-2,-1,-1
+SEL,"Ve třídě probíhají pravidelné hodiny, v nichž žáci nacvičují pojmenování emocí, seberegulaci a řešení sporů.","casel.org, explicit SEL instruction",2,2,2,2,-1,-1,-1,-1,-1,-1,-1,-2
+SEL,"Učitelé zařazují sociální a emoční dovednosti do běžných předmětů, například skupinovou prací s jasnými rolemi a společnou reflexí.","casel.org, integrated instruction",2,2,2,2,-1,-1,-1,-1,-1,-1,-1,-1
+SEL,Škola soustavně buduje bezpečné a přijímající klima a vztahy mezi učiteli a žáky.,"casel.org, supportive climates",2,2,2,2,-2,-2,-2,-2,-1,-1,-1,-2
+SEL,Žáci se podílejí na rozhodování o třídě a škole a hledají řešení společných problémů.,"casel.org, youth voice",2,2,2,2,-2,-2,-2,-2,-1,-1,-1,-1
+SEL,"Když žák poruší pravidla, škola reaguje tak, aby se z události něco naučil, a pomůže mu získat dovednost, která mu chyběla.","casel.org, supportive discipline",-1,0,0,0,-1,-1,0,-1,-1,-1,-1,-1
+SEL,"Žáci s většími obtížemi docházejí do malé skupiny, kde s odborníkem procvičují zvládání emocí a vztahy s vrstevníky.","casel.org, continuum of supports",1,1,1,1,-1,-1,-1,-1,-2,-2,-2,-2
+SEL,"Škola pravidelně spolupracuje s rodinami, aby se dovednosti rozvíjely i doma.","casel.org, family partnerships",2,2,1,2,-1,-1,-1,-1,-2,-2,-2,-2
+Restorativní praxe,"Třída se pravidelně schází v kruhu, kde se žáci poznávají, sdílejí, jak se mají, a domlouvají se na společném soužití.",Fronius 2019 s. 10; Minnesota DoE s. 5–6,2,2,2,2,-2,-2,-2,-2,-1,-1,-1,-1
+Restorativní praxe,"Učitel při běžném dění říká žákům, jak na něj jejich chování působí, místo aby je napomínal.",IIRP continuum: affective statements,0,-1,1,0,-2,-2,-2,-2,2,2,2,2
+Restorativní praxe,"Po incidentu se učitel žáka v soukromí ptá, co se stalo, koho se to dotklo a co je potřeba udělat, aby se to napravilo.",IIRP: affective questions; Fronius 2019,-2,-1,-1,-1,-2,-2,-2,-2,1,1,1,1
+Restorativní praxe,"Po hádce učitel krátce svolá zúčastněné žáky, každý řekne, jak se ho to dotklo, a dohodnou se, co dál.",IIRP: small impromptu conversations,-2,-1,-1,-1,-2,-2,-2,-2,1,1,1,1
+Restorativní praxe,"Po závažné újmě se sejde poškozený, ten, kdo újmu způsobil, jejich blízcí a škola a společně sepíšou dohodu o nápravě.",IIRP: formal conference; Fronius 2019,-2,-1,-1,-1,-2,-2,-2,-2,-2,-2,0,-1
+Restorativní praxe,"Vyškolený prostředník vede rozhovor dvou žáků ve sporu, dokud nenajdou řešení přijatelné pro oba.",Fronius 2019: mediation,-2,-1,-1,-1,-2,-2,-2,-2,-1,-1,-1,-1
+Restorativní praxe,"Celá škola přijme společné zásady, podle nichž se při porušení soužití místo trestu hledá náprava, a dospělí podle nich jednají i mezi sebou.",Minnesota DoE s. 2,1,1,1,2,-2,-2,-2,-2,-2,-2,-2,-2
+NVC,"Učitel ve vypjaté chvíli žákovi popíše, co vidí, bez hodnocení, řekne, co cítí a co potřebuje, a vysloví konkrétní prosbu, kterou žák může odmítnout.",Rosenberg 2015; BayNVC,-2,-2,-1,-1,-2,-2,-2,-2,2,2,2,2
+NVC,"Učitel při konfliktu nahlas odhaduje, co žák cítí a co potřebuje, a ověřuje si, jestli mu rozumí.","BayNVC, empathy",-2,-2,-1,-1,-2,-2,-2,-2,2,2,2,2
+NVC,"Učitel si v napjaté chvíli nejdřív uvědomí vlastní pocity a potřeby, a teprve potom odpoví.","BayNVC, self-empathy",-2,-2,-1,0,-2,-2,-2,-2,2,2,2,2
+NVC,"Učitel pomáhá dvěma žákům ve sporu, aby každý slyšel potřeby toho druhého a sám navrhl prosbu.","BayNVC, mediation",-2,-2,-1,-1,-2,-2,-2,-2,2,2,1,2
+NVC,"Učitelé nebo žáci si v kurzu dopředu nacvičují, například hraním rolí, jak v konfliktu mluvit o pocitech a potřebách.",Sung & Kweon 2022; Džaferović 2018,2,2,2,2,-2,-2,-2,-2,-1,-1,0,-1
+NVC,"Učitel mluví o pocitech a potřebách, svých i žákovských, při běžné výuce, i když se nic neděje.",Rosenberg 2015; Džaferović 2018,2,2,2,2,-2,-2,-2,-2,2,1,2,1

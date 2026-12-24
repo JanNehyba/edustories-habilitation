@@ -3,6 +3,13 @@
 Pracovní verze monografie Jana Nehyby *Náročné chování žáků v kazuistikách z praxe*.
 Nejde o oficiální podání ani o stanovisko habilitační komise.
 
+## Spuštění v prohlížeči
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/JanNehyba/edustories-habilitation/HEAD?urlpath=rstudio)
+
+Analýzy se otevřou v RStudiu bez instalace. První spuštění trvá asi čtvrt hodiny.
+Postup: [JAK-OVERIT-CISLA.md](JAK-OVERIT-CISLA.md).
+
 ## Obsah
 
 - Čtyři hotové HTML reporty v `vystupy/reporty/`.
@@ -14,7 +21,7 @@ Nejde o oficiální podání ani o stanovisko habilitační komise.
 
 ## Opakování výpočtů
 
-Vyžaduje Python 3.11 nebo novější, R 4.6.1 a Quarto na PATH.
+Na vlastním počítači vyžaduje Python 3.12 nebo novější, R 4.6.1 a Quarto na PATH.
 Ověřená prostředí popisují `requirements.txt`, `analyzy/requirements-lock.txt`
 (příprava dat v Pythonu), `analyzy/renv.lock` a `vystupy/tabulky/R-session-info.txt`.
 
