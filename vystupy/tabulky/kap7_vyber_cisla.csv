@@ -1,0 +1,17 @@
+metric,value
+n_vyber,324
+aspon_castecny_uspech,319
+aspon_castecny_uspech_cela_tabulka,979
+n_cela_tabulka,1695
+kategorie_platformy_agrese,94
+lidske_kody_agrese,137
+jen_kategorie_mimo_seznam,0
+vyber_ze_zacviku,30
+pravidlo_uspech_a_seznam_n,330
+pravidlo_uspech_a_seznam_ve_vyberu,289
+lidske_kody:Verbální narušování výuky,104
+lidske_kody:Fyzická agrese,87
+lidske_kody:Nevěnování se výuce/Nepozornost při výuce,81
+lidske_kody:Verbální agrese,81
+lidske_kody:Neverbální narušování výuky,60
+lidske_kody:Emoční výbuchy,57

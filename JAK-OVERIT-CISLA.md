@@ -13,11 +13,14 @@
 
 **Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
 
+Hranici délky, výběr kazuistik a délky řešení z veřejných dat spočítat nejde, protože texty kazuistik v repozitáři nejsou.
+
 ## Kde je která tabulka a obrázek
 
 | V knize | Přesná čísla | Kód obrázku |
 |---|---|---|
 | obrázek 2.1 (výklad, ne měření) | `kap2_polohy_ramcu.csv` | `fig_02_prostor.py` |
+| hranice délky pro zveřejnění (oddíl 3.3) | `kap3_delka_cisla.csv` | |
 | tabulky 5.1 a 5.2 | `kap5_korpus_cisla.csv` | |
 | obrázek 5.1 | `kap5_vek_rozdeleni.csv` | `fig_05_hloubka.R` |
 | obrázek 5.2 | `kap5_k1_kategorie.csv` | `fig_05_hloubka.R` |
@@ -27,6 +30,7 @@
 | obrázek 5.6 | `kap5_toky.csv` (výpočet `36_toky_k1.py`) | `fig_05_toky.R` |
 | tabulky 6.1 a 6.2 | `kap6_kodovani_cisla.csv` | |
 | obrázek 6.1 | `kap6_shoda_kategorie.csv` | `fig_06_shoda.R` |
+| výběr 324 kazuistik (oddíl 7.2) | `kap7_vyber_cisla.csv` | |
 | tabulka 7.1, obrázky 7.1 a 7.2 | `kap7_k2_shoda_cisla.csv` | `fig_07_hloubka.R`, `fig_07_k2.R` |
 | tabulka 7.2, obrázek 7.3 | `kap7_polohy_ramcu_cisla.csv` (výpočet `37_polohy_ramcu.R`) | `fig_07_polohy.R` |
 | tabulky 8.1 a 8.2 | `kap8_kvalita_cisla.csv` | |
