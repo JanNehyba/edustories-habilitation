@@ -1,45 +1,44 @@
 # Jak ověřit čísla v knize
 
-**Najít číslo.** V tabulce dole najděte soubor, otevřete ho ve složce `vystupy/tabulky/` a číslo porovnejte.
+**1. Najít číslo.** Najděte v tabulce dole řádek, otevřete soubor ve sloupci „Přesná čísla“ a porovnejte.
 
-**Přepočítat v prohlížeči.** [Spusťte Binder](https://mybinder.org/v2/gh/JanNehyba/edustories-habilitation/HEAD?urlpath=rstudio). První spuštění trvá asi čtvrt hodiny. V RStudiu otevřete notebook ve složce `analyzy/notebooks/` a klikněte na **Render**.
+**2. Přepočítat v prohlížeči.** [Spusťte Binder](https://mybinder.org/v2/gh/JanNehyba/edustories-habilitation/HEAD?urlpath=rstudio), první spuštění trvá asi čtvrt hodiny. V RStudiu otevřete soubor ze sloupce „Co je počítá“:
 
-| Notebook | Kapitola |
-|---|---|
-| `10_korpus.qmd` | 5 |
-| `20_kodovani_llm.qmd` | 6 |
-| `30_ai_vs_ucitel.qmd` | 7 (počítá asi čtvrt hodiny) |
-| `40_kvalita.qmd` | 8 |
+- soubor `.qmd` (složka `analyzy/notebooks/`): klikněte na **Render**
+- soubor `.R` (složka `analyzy/scripts/`): klikněte na **Source**
+- soubor `.py` (složka `analyzy/scripts/`): v záložce Terminal napište `python3 analyzy/scripts/` a jméno souboru
 
-**Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
+Nejdéle počítá `30_ai_vs_ucitel.qmd`, asi čtvrt hodiny.
 
-Hranici délky, výběr kazuistik a délky řešení z veřejných dat spočítat nejde, protože texty kazuistik v repozitáři nejsou.
+**3. Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
 
-## Kde je která tabulka a obrázek
+## Co je kde
 
-| V knize | Přesná čísla | Kód obrázku |
-|---|---|---|
-| obrázek 2.1 (výklad, ne měření) | `kap2_polohy_ramcu.csv` | `fig_02_prostor.py` |
-| hranice délky pro zveřejnění (oddíl 3.3) | `kap3_delka_cisla.csv` | |
-| tabulky 5.1 a 5.2 | `kap5_korpus_cisla.csv` | |
-| obrázek 5.1 | `kap5_vek_rozdeleni.csv` | `fig_05_hloubka.R` |
-| obrázek 5.2 | `kap5_k1_kategorie.csv` | `fig_05_hloubka.R` |
-| obrázek 5.3 | `kap5_k1_kategorie.csv` | `fig_05_korpus.R` |
-| obrázek 5.4 | `kap5_kovyskyt.csv` | `fig_05_hloubka.R` |
-| obrázek 5.5 | `kap5_dopad_podle_reseni.csv` | `fig_05_hloubka.R` |
-| obrázek 5.6 | `kap5_toky.csv` (výpočet `36_toky_k1.py`) | `fig_05_toky.R` |
-| tabulky 6.1 a 6.2 | `kap6_kodovani_cisla.csv` | |
-| obrázek 6.1 | `kap6_shoda_kategorie.csv` | `fig_06_shoda.R` |
-| výběr 324 kazuistik (oddíl 7.2) | `kap7_vyber_cisla.csv` | |
-| tabulka 7.1, obrázky 7.1 a 7.2 | `kap7_k2_shoda_cisla.csv` | `fig_07_hloubka.R`, `fig_07_k2.R` |
-| tabulka 7.2, obrázek 7.3 | `kap7_polohy_ramcu_cisla.csv` (výpočet `37_polohy_ramcu.R`) | `fig_07_polohy.R` |
-| tabulky 8.1 a 8.2 | `kap8_kvalita_cisla.csv` | |
-| obrázek 8.1 | `kap8_matice_zamen.csv` | `fig_08_kvalita.R` |
-| tabulka 8.3 | `kap8_reseni_dopad.csv` | |
-| tabulka 8.4, obrázek 8.2 | `kap8_predikce_cisla.csv` | `fig_08_predikce.R` |
-| obrázek C.1 | `kap6_konfuzni_matice.csv` | `fig_06_shoda.R` |
-| tabulka C.2 | `kap7_k2_shoda_cisla.csv` | |
-| tabulka C.3 | `kap8_kvalita_cisla.csv`, `kap8_segmenty.csv` | |
-| tabulka C.4 | `kap8_predikce_vysledky.csv` | |
+| V knize | Přesná čísla | Co je počítá | Obrázek kreslí |
+|---|---|---|---|
+| obrázek 2.1 (výklad, ne měření) | [`kap2_polohy_ramcu.csv`](vystupy/tabulky/kap2_polohy_ramcu.csv) | přímo data | [`fig_02_prostor.py`](analyzy/scripts/fig_02_prostor.py) |
+| oddíl 3.3, hranice délky | [`kap3_delka_cisla.csv`](vystupy/tabulky/kap3_delka_cisla.csv) | z veřejných dat spočítat nejde |  |
+| tabulky 5.1 a 5.2 | [`kap5_korpus_cisla.csv`](vystupy/tabulky/kap5_korpus_cisla.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) |  |
+| obrázek 5.1 | [`kap5_vek_rozdeleni.csv`](vystupy/tabulky/kap5_vek_rozdeleni.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
+| obrázek 5.2 | [`kap5_k1_kategorie.csv`](vystupy/tabulky/kap5_k1_kategorie.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
+| obrázek 5.3 | [`kap5_k1_kategorie.csv`](vystupy/tabulky/kap5_k1_kategorie.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_korpus.R`](analyzy/scripts/fig_05_korpus.R) |
+| obrázek 5.4 | [`kap5_kovyskyt.csv`](vystupy/tabulky/kap5_kovyskyt.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
+| obrázek 5.5 | [`kap5_dopad_podle_reseni.csv`](vystupy/tabulky/kap5_dopad_podle_reseni.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
+| obrázek 5.6 | [`kap5_toky.csv`](vystupy/tabulky/kap5_toky.csv) | [`36_toky_k1.py`](analyzy/scripts/36_toky_k1.py) | [`fig_05_toky.R`](analyzy/scripts/fig_05_toky.R) |
+| tabulky 6.1 a 6.2 | [`kap6_kodovani_cisla.csv`](vystupy/tabulky/kap6_kodovani_cisla.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) |  |
+| obrázek 6.1 | [`kap6_shoda_kategorie.csv`](vystupy/tabulky/kap6_shoda_kategorie.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) | [`fig_06_shoda.R`](analyzy/scripts/fig_06_shoda.R) |
+| oddíl 7.2, výběr 324 kazuistik | [`kap7_vyber_cisla.csv`](vystupy/tabulky/kap7_vyber_cisla.csv) | z veřejných dat spočítat nejde |  |
+| oddíl 7.2, délka řešení | [`kap7_delky_cisla.csv`](vystupy/tabulky/kap7_delky_cisla.csv) | z veřejných dat spočítat nejde |  |
+| tabulka 7.1, obrázky 7.1 a 7.2 | [`kap7_k2_shoda_cisla.csv`](vystupy/tabulky/kap7_k2_shoda_cisla.csv) | [`30_ai_vs_ucitel.qmd`](analyzy/notebooks/30_ai_vs_ucitel.qmd) | [`fig_07_hloubka.R`](analyzy/scripts/fig_07_hloubka.R), [`fig_07_k2.R`](analyzy/scripts/fig_07_k2.R) |
+| oddíl 7.4, jak často byly rozpoznány rámce | [`kap7_ramce_podily_cisla.csv`](vystupy/tabulky/kap7_ramce_podily_cisla.csv) | [`32_ramce_podily.py`](analyzy/scripts/32_ramce_podily.py) |  |
+| tabulka 7.2, obrázek 7.3 | [`kap7_polohy_ramcu_cisla.csv`](vystupy/tabulky/kap7_polohy_ramcu_cisla.csv) | [`37_polohy_ramcu.R`](analyzy/scripts/37_polohy_ramcu.R) | [`fig_07_polohy.R`](analyzy/scripts/fig_07_polohy.R) |
+| tabulky 8.1 a 8.2 | [`kap8_kvalita_cisla.csv`](vystupy/tabulky/kap8_kvalita_cisla.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) |  |
+| obrázek 8.1 | [`kap8_matice_zamen.csv`](vystupy/tabulky/kap8_matice_zamen.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) | [`fig_08_kvalita.R`](analyzy/scripts/fig_08_kvalita.R) |
+| tabulka 8.3 | [`kap8_reseni_dopad.csv`](vystupy/tabulky/kap8_reseni_dopad.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) |  |
+| tabulka 8.4, obrázek 8.2 | [`kap8_predikce_cisla.csv`](vystupy/tabulky/kap8_predikce_cisla.csv) | [`29_predikce_offline.py`](analyzy/scripts/29_predikce_offline.py) | [`fig_08_predikce.R`](analyzy/scripts/fig_08_predikce.R) |
+| obrázek C.1 | [`kap6_konfuzni_matice.csv`](vystupy/tabulky/kap6_konfuzni_matice.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) | [`fig_06_shoda.R`](analyzy/scripts/fig_06_shoda.R) |
+| tabulka C.2 | [`kap7_k2_shoda_cisla.csv`](vystupy/tabulky/kap7_k2_shoda_cisla.csv) | [`30_ai_vs_ucitel.qmd`](analyzy/notebooks/30_ai_vs_ucitel.qmd) |  |
+| tabulka C.3 | [`kap8_kvalita_cisla.csv`](vystupy/tabulky/kap8_kvalita_cisla.csv), [`kap8_segmenty.csv`](vystupy/tabulky/kap8_segmenty.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) |  |
+| tabulka C.4 | [`kap8_predikce_vysledky.csv`](vystupy/tabulky/kap8_predikce_vysledky.csv) | [`29_predikce_offline.py`](analyzy/scripts/29_predikce_offline.py) |  |
 
-Kód obrázků je ve složce `analyzy/scripts/`. Obrázek 4.1 vychází z tabulky C.1.
+Obrázek 4.1 vychází z tabulky C.1. Hranici délky, výběr kazuistik a délku řešení z veřejných dat spočítat nejde, protože texty kazuistik v repozitáři nejsou.
