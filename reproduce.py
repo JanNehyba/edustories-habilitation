@@ -71,6 +71,7 @@ def main() -> None:
     run([sys.executable, "analyzy/scripts/32_ramce_podily.py"])
     run([sys.executable, "analyzy/scripts/36_toky_k1.py"])
     scripts = root / "analyzy/scripts"
+    run([rscript, "--encoding=UTF-8", "37_polohy_ramcu.R"], scripts)
     for script in sorted(scripts.glob("fig_*.R")):
         run([rscript, "--encoding=UTF-8", script.name], scripts)
     run([sys.executable, "analyzy/scripts/93_check_revision.py"])

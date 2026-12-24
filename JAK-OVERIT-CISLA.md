@@ -26,6 +26,7 @@ Tabulky s čísly leží ve `vystupy/tabulky/`, kód obrázků v `analyzy/script
 | tabulky 6.1 a 6.2 | `kap6_kodovani_cisla.csv` | |
 | obrázek 6.1 | `kap6_shoda_kategorie.csv` | `fig_06_shoda.R` |
 | tabulka 7.1, obrázky 7.1 a 7.2 | `kap7_k2_shoda_cisla.csv` | `fig_07_hloubka.R`, `fig_07_k2.R` |
+| tabulka 7.2, obrázek 7.3 | `kap7_polohy_ramcu_cisla.csv` (výpočet `37_polohy_ramcu.R`) | `fig_07_mapa.R` |
 | tabulky 8.1 a 8.2 | `kap8_kvalita_cisla.csv` | |
 | obrázek 8.1 | `kap8_matice_zamen.csv` | `fig_08_kvalita.R` |
 | tabulka 8.3 | `kap8_reseni_dopad.csv` | |
