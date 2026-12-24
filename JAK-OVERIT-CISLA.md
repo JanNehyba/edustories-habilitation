@@ -8,7 +8,7 @@
 |---|---|
 | `10_korpus.qmd` | 5 |
 | `20_kodovani_llm.qmd` | 6 |
-| `30_ai_vs_ucitel.qmd` | 7 |
+| `30_ai_vs_ucitel.qmd` | 7 (počítá asi čtvrt hodiny) |
 | `40_kvalita.qmd` | 8 |
 
 **Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
