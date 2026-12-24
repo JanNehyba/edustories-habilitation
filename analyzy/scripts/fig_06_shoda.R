@@ -31,7 +31,7 @@ kf$model <- factor(kf$model, levels = ord)
 p2 <- ggplot(kf, aes(model, clovek, fill = podil)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_text(aes(label = ifelse(podil < 0.005, "",
-                               sub(".", ",", sprintf("%.2f", podil), fixed = TRUE))),
+                               sub(".", ",", sprintf("%.2f", podil + 1e-9), fixed = TRUE))),
             size = BOD(8), family = "Helvetica",
             color = ifelse(kf$podil > 0.70, "white", "black")) +
   modra_stupnice(c(0, 1)) +

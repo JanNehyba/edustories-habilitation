@@ -10,7 +10,7 @@ TAB <- normalizePath(file.path(SCR, "..", "..", "vystupy", "tabulky"), mustWork 
 d <- read.csv(file.path(TAB, "kap5_toky.csv"), encoding = "UTF-8")
 
 DOPAD <- c("Dlouhodobý úspěch", "Částečný úspěch", "Krátkodobý úspěch", "Neúspěch")
-BARVY <- setNames(c(MUNI_BLUE, "#6E8FF2", "#B9C8FA", "#8A8A8A"), DOPAD)
+BARVY <- setNames(c(MUNI_BLUE, "#6E8FF2", "#A3B6F7", "#8A8A8A"), DOPAD)
 stopifnot(all(d$dopad %in% DOPAD))
 poradi <- function(x, posledni = character(0)) {
   s <- sort(tapply(d$n, d[[x]], sum), decreasing = TRUE)
@@ -52,7 +52,7 @@ pasy$dopad <- factor(pasy$dopad, levels = DOPAD)
 pasy$id <- factor(pasy$id, levels = unique(pasy$id[order(-as.integer(pasy$dopad))]))
 uzly$popis <- paste0(sub("^(.)", "\\U\\1", uzly$kat, perl = TRUE), " (", uzly$n, ")")
 zlom <- c("Porušování pravidel a absence" = "Porušování\npravidel\na absence", "Nepozornost a neplnění povinností" = "Nepozornost\na neplnění\npovinností",
-          "Emoční výbuchy a sebepoškozování" = "Emoční výbuchy a\nsebepoškozování", "Nerespektující komunikace" = "Nerespektující\nkomunikace")
+          "Emoční výbuchy a sebepoškozování" = "Emoční výbuchy a\nsebepoškozování", "Nerespektující komunikace" = "Nerespektující\nkomunikace", "Spolupráce s odborníky" = "Spolupráce\ns odborníky")
 for (z in names(zlom)) uzly$popis <- sub(z, zlom[[z]], uzly$popis, fixed = TRUE)
 
 p <- ggplot() +

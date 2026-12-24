@@ -43,26 +43,30 @@ HUMAN = [e for cols in KAMPANE.values() for e in cols]
 # z března 2024 „pět souborů“ (kdo kódoval, není doloženo), u zácviku a pilotů K3
 # jen rok, u zveřejnění datové sady „podzim 2024“.
 REGISTR = [
-    (None, "K1 zácvik (pokus)", "prosinec 2023 – únor 2024", "A1, A2, A5, A6",
+    "První etapa",
+    (None, "Zácvik (pokus)", "prosinec 2023 – únor 2024", "A1, A2, A5, A6",
      "otevřené kódování bez předem daných kategorií, vznik kódovacího stromu"),
-    ("k1_test_03_24", "K1 zkušební kódování 1", "březen 2024", "pět souborů", ""),
-    ("k1_test_04_24", "K1 zkušební kódování 2", "duben 2024", "A1–A4, A7", ""),
-    ("k1_naostro_05_24", "K1 finální kolo", "od května 2024", "A1–A4, A7",
+    ("k1_test_03_24", "Zkušební kódování 1", "březen 2024", "pět souborů", ""),
+    ("k1_test_04_24", "Zkušební kódování 2", "duben 2024", "A1–A4, A7", ""),
+    ("k1_naostro_05_24", "Finální kolo", "od května 2024", "A1–A4, A7",
      "dělba práce se záměrným překryvem"),
-    ("llm_anotace_matice_08_24", "K1 souhrnná tabulka kódů", "srpen 2024", "–",
+    ("llm_anotace_matice_08_24", "Souhrnná tabulka kódů", "srpen 2024", "–",
      "lidské kódy sloučené do jedné tabulky"),
-    ("k2_setkani10_04_25", "K2 zkušební kódování 1", "duben 2025", "A1, A2, A8–A11", ""),
-    ("k2_anotace40_04_25", "K2 zkušební kódování 2", "duben 2025", "A1, A2, A8–A12", ""),
-    (None, "K2 příprava", "červen 2025", "gpt-4o (strojově)",
+    "Druhá etapa",
+    ("k2_setkani10_04_25", "Zkušební kódování 1", "duben 2025", "A1, A2, A8–A11", ""),
+    ("k2_anotace40_04_25", "Zkušební kódování 2", "duben 2025", "A1, A2, A8–A12", ""),
+    (None, "Příprava", "červen 2025", "gpt-4o (strojově)",
      "generování srovnávacích řešení, ne anotace"),
-    ("k2_final351_06_25", "K2 finální kolo", "červen 2025", "A1, A2, A8, A9, A10, A12",
+    ("k2_final351_06_25", "Finální kolo", "červen 2025", "A1, A2, A8, A9, A10, A12",
      "zaslepené hodnocení dvojic řešení"),
-    ("k3_zacvik_26", "K3 zácvik", "2026", "A2, A12", ""),
-    ("k3_pilot1_26", "K3 zkušební kódování 1", "2026", "A2, A12", ""),
-    ("k3_pilot2_26", "K3 zkušební kódování 2", "2026", "A2, A12", ""),
-    ("k3_final_26", "K3 finální kolo", "březen až září 2026", "A2, A12",
+    "Třetí etapa",
+    ("k3_zacvik_26", "Zácvik", "2026", "A2, A12", ""),
+    ("k3_pilot1_26", "Zkušební kódování 1", "2026", "A2, A12", ""),
+    ("k3_pilot2_26", "Zkušební kódování 2", "2026", "A2, A12", ""),
+    ("k3_final_26", "Finální kolo", "březen až září 2026", "A2, A12",
      "dělba práce se záměrným překryvem; uzavřeno 8. září 2026"),
-    ("hf_publikovano_en", "zveřejnění datové sady (ne anotace)", "podzim 2024", "–",
+    "Mimo anotační etapy",
+    ("hf_publikovano_en", "Zveřejnění datové sady", "podzim 2024", "–",
      "veřejná datová sada, výběr z řezu ze srpna 2024"),
 ]
 
@@ -152,30 +156,7 @@ def main() -> None:
     md.append("")
     md.append("## C.1 Registr anotačních událostí")
     md.append("")
-    md.append("**Tabulka C.1.** Anotační události tří etap (anotátorky pod"
-              " projektovými pseudonymy A1–A12).")
-    md.append("")
-    md.append("```{=latex}")
-    md.append("\\footnotesize")
-    md.append("```")
-    md.append("")
-    md.append("| Událost | Období | Kódující | Kazuistik | Poznámka |")
-    md.append("|:------------------|:-------|:-----------|:-------|:----------------|")
-    for sloupec, nazev, obdobi, kdo, pozn in REGISTR:
-        n_cell = a_c("c1_" + sloupec, pocty[sloupec]) if sloupec else "–"
-        md.append(f"| {nazev} | {obdobi} | {kdo} | {n_cell} | {pozn} |")
-    md.append("")
-    md.append("```{=latex}")
-    md.append("\\normalsize")
-    md.append("```")
-    md.append("")
-    md.append("*Poznámka.* Číslo pseudonymu je projektové: táž osoba"
-              " vystupuje pod týmž pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3"
-              " označuje anotátorky vlastními kódy A1–A6, které projektovým pseudonymům neodpovídají."
-              " Údaj „pět souborů“ u prvního zkušebního kódování znamená pět"
-              " pracovních souborů zkušebního kola, které nejsou vedeny pod pseudonymy.")
-    md.append("")
-    md.append("Počty v registru udávají kazuistiky, které se podařilo spárovat s jednotným identifikátorem"
+    md.append("Tabulka C.1 uvádí všechny události. Počty udávají kazuistiky, které se podařilo spárovat s jednotným identifikátorem"
               " korpusu, a proto se místy liší od počtů v kapitolách. Ve finálním kole první etapy jde"
               f" o {a_c('c1_k1_naostro_05_24', pocty['k1_naostro_05_24'])}"
               " kazuistik z anotačních listů, v souhrnné tabulce lidských kódů"
@@ -189,6 +170,33 @@ def main() -> None:
               " Kapitola 7 počítá"
               f" {a('kap7_k2_shoda_cisla', 'n_kazuistik', tis(int(kap7['n_kazuistik'])), kap7['n_kazuistik'])}"
               " dvojic řešení, část z nich jednotný identifikátor nemá.")
+    md.append("")
+    md.append("**Tabulka C.1.** Anotační události tří etap.")
+    md.append("")
+    md.append("```{=latex}")
+    md.append("\\footnotesize")
+    md.append("```")
+    md.append("")
+    md.append("| Událost | Období | Kódující | Kazuistik | Poznámka |")
+    md.append("|:------------------|:-------|:-----------|:-------|:----------------|")
+    for radek in REGISTR:
+        if isinstance(radek, str):   # nadpis skupiny řádků
+            md.append(f"| *{radek}* | | | | |")
+            continue
+        sloupec, nazev, obdobi, kdo, pozn = radek
+        n_cell = a_c("c1_" + sloupec, pocty[sloupec]) if sloupec else "–"
+        md.append(f"| {nazev} | {obdobi} | {kdo} | {n_cell} | {pozn} |")
+    md.append("")
+    md.append("```{=latex}")
+    md.append("\\normalsize")
+    md.append("```")
+    md.append("")
+    md.append("*Poznámka.* A1 až A12 jsou projektové pseudonymy anotátorek, táž osoba"
+              " vystupuje pod týmž pseudonymem ve všech etapách a kapitolách. Veřejná tabulka hodnocení Studie 3"
+              " označuje anotátorky vlastními kódy A1–A6, které projektovým pseudonymům neodpovídají."
+              " Údaj „pět souborů“ u prvního zkušebního kódování znamená pět"
+              " pracovních souborů zkušebního kola, které nejsou vedeny pod pseudonymy."
+              " „–“ = údaj není k dispozici nebo se události netýká.")
     md.append("")
     if VLOZKA.exists():
         md.extend(VLOZKA.read_text(encoding="utf-8").replace("\r\n", "\n").rstrip("\n").split("\n"))
