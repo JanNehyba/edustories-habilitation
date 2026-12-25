@@ -89,5 +89,9 @@ meta = {
     "datum": date.today().isoformat(),
 }
 print("META:", meta)
+# Cesta od záznamů k výběru (oddíl 4.1): bez kódu chování, opakované záznamy, výběr
+cesta = {"n_zaznamu": len(mat), "n_bez_kodu_chovani": int((~ann).sum()), "n_opakovanych_s_kodem": int((ann & ~dedup).sum()), "n_vyber": n}
+pd.DataFrame({"metric": list(cesta), "value": list(cesta.values()), "skript": "analyzy/scripts/11_k1_rez.py"}).to_csv(ROOT / "vystupy/tabulky/kap4_vyber_cisla.csv", index=False)
+print("CESTA:", cesta)
 if n != 1359:
     sys.exit(1)

@@ -1,0 +1,115 @@
+metric,value,skript
+n_chovani,85,analyzy/scripts/50_shoda_chovani.R
+n_reseni,89,analyzy/scripts/50_shoda_chovani.R
+n_reseni_vsech_pet,36,analyzy/scripts/50_shoda_chovani.R
+alfa:problémy s docházkou,0.9298,analyzy/scripts/50_shoda_chovani.R
+lo:problémy s docházkou,0.8127,analyzy/scripts/50_shoda_chovani.R
+hi:problémy s docházkou,1,analyzy/scripts/50_shoda_chovani.R
+alfa:verbální narušování výuky,0.844,analyzy/scripts/50_shoda_chovani.R
+lo:verbální narušování výuky,0.7219,analyzy/scripts/50_shoda_chovani.R
+hi:verbální narušování výuky,0.9404,analyzy/scripts/50_shoda_chovani.R
+alfa:emoční výbuchy,0.7174,analyzy/scripts/50_shoda_chovani.R
+lo:emoční výbuchy,0.4885,analyzy/scripts/50_shoda_chovani.R
+hi:emoční výbuchy,0.8651,analyzy/scripts/50_shoda_chovani.R
+alfa:sebedestruktivní chování,0.6973,analyzy/scripts/50_shoda_chovani.R
+lo:sebedestruktivní chování,-0.0033,analyzy/scripts/50_shoda_chovani.R
+hi:sebedestruktivní chování,1,analyzy/scripts/50_shoda_chovani.R
+alfa:fyzická agrese,0.6335,analyzy/scripts/50_shoda_chovani.R
+lo:fyzická agrese,0.5113,analyzy/scripts/50_shoda_chovani.R
+hi:fyzická agrese,0.7555,analyzy/scripts/50_shoda_chovani.R
+alfa:neplnění školních povinností/nepřipravenost na výuku,0.6171,analyzy/scripts/50_shoda_chovani.R
+lo:neplnění školních povinností/nepřipravenost na výuku,0.4663,analyzy/scripts/50_shoda_chovani.R
+hi:neplnění školních povinností/nepřipravenost na výuku,0.7557,analyzy/scripts/50_shoda_chovani.R
+alfa:nezvládání výuky,0.6083,analyzy/scripts/50_shoda_chovani.R
+lo:nezvládání výuky,0.2423,analyzy/scripts/50_shoda_chovani.R
+hi:nezvládání výuky,0.8457,analyzy/scripts/50_shoda_chovani.R
+alfa:nevěnování se výuce/nepozornost při výuce,0.5469,analyzy/scripts/50_shoda_chovani.R
+lo:nevěnování se výuce/nepozornost při výuce,0.3939,analyzy/scripts/50_shoda_chovani.R
+hi:nevěnování se výuce/nepozornost při výuce,0.6878,analyzy/scripts/50_shoda_chovani.R
+alfa:šikana,0.4871,analyzy/scripts/50_shoda_chovani.R
+lo:šikana,0.1435,analyzy/scripts/50_shoda_chovani.R
+hi:šikana,0.7517,analyzy/scripts/50_shoda_chovani.R
+alfa:porušování třídních/školních pravidel,0.4768,analyzy/scripts/50_shoda_chovani.R
+lo:porušování třídních/školních pravidel,0.2822,analyzy/scripts/50_shoda_chovani.R
+hi:porušování třídních/školních pravidel,0.6295,analyzy/scripts/50_shoda_chovani.R
+alfa:verbální agrese,0.4425,analyzy/scripts/50_shoda_chovani.R
+lo:verbální agrese,0.2665,analyzy/scripts/50_shoda_chovani.R
+hi:verbální agrese,0.5915,analyzy/scripts/50_shoda_chovani.R
+alfa:neverbální narušování výuky,0.3727,analyzy/scripts/50_shoda_chovani.R
+lo:neverbální narušování výuky,0.0669,analyzy/scripts/50_shoda_chovani.R
+hi:neverbální narušování výuky,0.5982,analyzy/scripts/50_shoda_chovani.R
+alfa:lhaní a podvody,0.3379,analyzy/scripts/50_shoda_chovani.R
+lo:lhaní a podvody,0.0998,analyzy/scripts/50_shoda_chovani.R
+hi:lhaní a podvody,0.5617,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:(kázeňské) tresty + důsledky,13,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:podpora + spolupráce s odborníky,10,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:rozhovor + spolupráce s odborníky,10,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:rozhovor + upozornění,8,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:(kázeňské) tresty + rozhovor,7,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:důsledky + spolupráce s odborníky,7,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:důsledky + upozornění,7,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:podpora + rozhovor,7,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:fyzická agrese + neverbální narušování výuky,6,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:fyzická agrese + porušování třídních/školních pravidel,6,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:šikana + verbální agrese,6,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:emoční výbuchy + fyzická agrese,4,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:emoční výbuchy + verbální agrese,4,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:neplnění školních povinností/nepřipravenost na výuku + nevěnování se výuce/nepozornost při výuce,4,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:neverbální narušování výuky + porušování třídních/školních pravidel,4,analyzy/scripts/50_shoda_chovani.R
+zamena_chovani:lhaní a podvody + porušování třídních/školních pravidel,3,analyzy/scripts/50_shoda_chovani.R
+zamena_reseni:dohoda + rozhovor,1,analyzy/scripts/50_shoda_chovani.R
+oznaceni_n_uspech,664,analyzy/scripts/50_shoda_chovani.R
+oznaceni_uspech:částečný úspěch,71,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_uspech:částečný úspěch,0.1069,analyzy/scripts/50_shoda_chovani.R
+oznaceni_uspech:dlouhodobý úspěch,512,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_uspech:dlouhodobý úspěch,0.7711,analyzy/scripts/50_shoda_chovani.R
+oznaceni_uspech:krátkodobý úspěch,38,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_uspech:krátkodobý úspěch,0.0572,analyzy/scripts/50_shoda_chovani.R
+oznaceni_uspech:neúspěch,43,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_uspech:neúspěch,0.0648,analyzy/scripts/50_shoda_chovani.R
+oznaceni_n_neuspech,588,analyzy/scripts/50_shoda_chovani.R
+oznaceni_neuspech:částečný úspěch,66,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_neuspech:částečný úspěch,0.1122,analyzy/scripts/50_shoda_chovani.R
+oznaceni_neuspech:dlouhodobý úspěch,67,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_neuspech:dlouhodobý úspěch,0.1139,analyzy/scripts/50_shoda_chovani.R
+oznaceni_neuspech:krátkodobý úspěch,38,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_neuspech:krátkodobý úspěch,0.0646,analyzy/scripts/50_shoda_chovani.R
+oznaceni_neuspech:neúspěch,417,analyzy/scripts/50_shoda_chovani.R
+oznaceni_podil_neuspech:neúspěch,0.7092,analyzy/scripts/50_shoda_chovani.R
+neuspech_aspon_castecny_n,171,analyzy/scripts/50_shoda_chovani.R
+neuspech_aspon_castecny_podil,0.2908,analyzy/scripts/50_shoda_chovani.R
+vsechny:rozhovor,0.6784,analyzy/scripts/50_shoda_chovani.R
+vsechny:spolupráce s odborníky,0.3392,analyzy/scripts/50_shoda_chovani.R
+vsechny:podpora,0.2517,analyzy/scripts/50_shoda_chovani.R
+vsechny:důsledky,0.1803,analyzy/scripts/50_shoda_chovani.R
+vsechny:upozornění,0.1685,analyzy/scripts/50_shoda_chovani.R
+vsechny:přemístění žáka,0.1508,analyzy/scripts/50_shoda_chovani.R
+vsechny:práce s kolektivem,0.1354,analyzy/scripts/50_shoda_chovani.R
+vsechny:nerespektující komunikace,0.1133,analyzy/scripts/50_shoda_chovani.R
+vsechny:dohoda,0.0964,analyzy/scripts/50_shoda_chovani.R
+vsechny:(kázeňské) tresty,0.0765,analyzy/scripts/50_shoda_chovani.R
+vsechny:fyzické zakročení,0.0346,analyzy/scripts/50_shoda_chovani.R
+velky:emoční výbuchy / podpora,0.4126,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:emoční výbuchy / podpora,5,analyzy/scripts/50_shoda_chovani.R
+velky_n:emoční výbuchy,143,analyzy/scripts/50_shoda_chovani.R
+velky:nezvládání výuky / podpora,0.6379,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:nezvládání výuky / podpora,5,analyzy/scripts/50_shoda_chovani.R
+velky_n:nezvládání výuky,58,analyzy/scripts/50_shoda_chovani.R
+velky:porušování třídních/školních pravidel / důsledky,0.349,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:porušování třídních/školních pravidel / důsledky,5,analyzy/scripts/50_shoda_chovani.R
+velky_n:porušování třídních/školních pravidel,255,analyzy/scripts/50_shoda_chovani.R
+velky:problémy s docházkou / spolupráce s odborníky,0.5493,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:problémy s docházkou / spolupráce s odborníky,5,analyzy/scripts/50_shoda_chovani.R
+velky_n:problémy s docházkou,142,analyzy/scripts/50_shoda_chovani.R
+velky:šikana / podpora,0.0756,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:šikana / podpora,5,analyzy/scripts/50_shoda_chovani.R
+velky_n:šikana,119,analyzy/scripts/50_shoda_chovani.R
+velky:šikana / práce s kolektivem,0.3697,analyzy/scripts/50_shoda_chovani.R
+velky_stejny_smer:šikana / práce s kolektivem,5,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:verbální agrese,0.0648,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:fyzická agrese,0.0922,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:lhaní a podvody,0.0998,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:nevěnování se výuce/nepozornost při výuce,0.1238,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:neverbální narušování výuky,0.1303,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:verbální narušování výuky,0.1394,analyzy/scripts/50_shoda_chovani.R
+nejvetsi_rozdil:neplnění školních povinností/nepřipravenost na výuku,0.1414,analyzy/scripts/50_shoda_chovani.R

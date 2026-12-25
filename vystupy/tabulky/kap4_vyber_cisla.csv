@@ -1,0 +1,5 @@
+metric,value,skript
+n_zaznamu,1695,analyzy/scripts/11_k1_rez.py
+n_bez_kodu_chovani,77,analyzy/scripts/11_k1_rez.py
+n_opakovanych_s_kodem,259,analyzy/scripts/11_k1_rez.py
+n_vyber,1359,analyzy/scripts/11_k1_rez.py
