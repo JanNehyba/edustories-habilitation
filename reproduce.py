@@ -17,6 +17,20 @@ import subprocess
 import sys
 
 
+def hodnota(text: str):
+    """Číslo, nebo text (některé tabulky uvádějí například název nejčastějšího řešení)."""
+    try:
+        return float(text)
+    except ValueError:
+        return text.strip()
+
+
+def shodne(a, b) -> bool:
+    if isinstance(a, float) and isinstance(b, float):
+        return math.isclose(a, b, abs_tol=0.0002, rel_tol=0)
+    return a == b
+
+
 def manifests(root: Path) -> dict:
     result = {}
     for path in (root / "vystupy/tabulky").glob("*_cisla.csv"):
@@ -25,7 +39,7 @@ def manifests(root: Path) -> dict:
             if not {"metric", "value"}.issubset(reader.fieldnames or []):
                 continue
             rows = list(reader)
-        result[path.name] = {row["metric"]: float(row["value"]) for row in rows if row["value"] not in ("", "NA")}
+        result[path.name] = {row["metric"]: hodnota(row["value"]) for row in rows if row["value"] not in ("", "NA")}
     return result
 
 
@@ -85,7 +99,7 @@ def main() -> None:
     for table, metrics in baseline.items():
         for metric, value in metrics.items():
             actual = current.get(table, {}).get(metric)
-            if actual is None or not math.isclose(value, actual, abs_tol=0.0002, rel_tol=0):
+            if actual is None or not shodne(value, actual):
                 differences.append(f"{table}:{metric}: {value} -> {actual}")
     if differences:
         raise SystemExit("Přepočtená čísla se liší od přibalených manifestů:\n" + "\n".join(differences))
