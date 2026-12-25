@@ -25,10 +25,12 @@ Nejdéle počítá `30_ai_vs_ucitel.qmd`, asi čtvrt hodiny.
 | obrázek 5.4 | [`kap5_kovyskyt.csv`](vystupy/tabulky/kap5_kovyskyt.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
 | obrázek 5.5 | [`kap5_dopad_podle_reseni.csv`](vystupy/tabulky/kap5_dopad_podle_reseni.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd) | [`fig_05_hloubka.R`](analyzy/scripts/fig_05_hloubka.R) |
 | obrázek 5.6 | [`kap5_toky.csv`](vystupy/tabulky/kap5_toky.csv) | [`36_toky_k1.py`](analyzy/scripts/36_toky_k1.py) | [`fig_05_toky.R`](analyzy/scripts/fig_05_toky.R) |
+| oddíly 5.3, 5.4, 6.4 a 9.2, doplňující počty řešení (rozhovor, napomenutí a postihy) | [`kap57_doplnky_cisla.csv`](vystupy/tabulky/kap57_doplnky_cisla.csv) | [`35_doplnky_cisla.py`](analyzy/scripts/35_doplnky_cisla.py) |  |
 | tabulky 6.1 a 6.2 | [`kap6_kodovani_cisla.csv`](vystupy/tabulky/kap6_kodovani_cisla.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) |  |
 | obrázek 6.1 | [`kap6_shoda_kategorie.csv`](vystupy/tabulky/kap6_shoda_kategorie.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) | [`fig_06_shoda.R`](analyzy/scripts/fig_06_shoda.R) |
 | oddíl 7.2, výběr 324 kazuistik | [`kap7_vyber_cisla.csv`](vystupy/tabulky/kap7_vyber_cisla.csv) | z veřejných dat spočítat nejde |  |
 | oddíl 7.2, délka řešení | [`kap7_delky_cisla.csv`](vystupy/tabulky/kap7_delky_cisla.csv) | z veřejných dat spočítat nejde |  |
+| oddíl 7.2, hodnocení ukázkové kazuistiky | [`kap57_doplnky_cisla.csv`](vystupy/tabulky/kap57_doplnky_cisla.csv) | [`35_doplnky_cisla.py`](analyzy/scripts/35_doplnky_cisla.py) |  |
 | tabulka 7.1, obrázky 7.1 a 7.2 | [`kap7_k2_shoda_cisla.csv`](vystupy/tabulky/kap7_k2_shoda_cisla.csv) | [`30_ai_vs_ucitel.qmd`](analyzy/notebooks/30_ai_vs_ucitel.qmd) | [`fig_07_hloubka.R`](analyzy/scripts/fig_07_hloubka.R), [`fig_07_k2.R`](analyzy/scripts/fig_07_k2.R) |
 | oddíl 7.4, jak často byly rozpoznány rámce | [`kap7_ramce_podily_cisla.csv`](vystupy/tabulky/kap7_ramce_podily_cisla.csv) | [`32_ramce_podily.py`](analyzy/scripts/32_ramce_podily.py) |  |
 | tabulka 7.2, obrázek 7.3 | [`kap7_polohy_ramcu_cisla.csv`](vystupy/tabulky/kap7_polohy_ramcu_cisla.csv) | [`37_polohy_ramcu.R`](analyzy/scripts/37_polohy_ramcu.R) | [`fig_07_polohy.R`](analyzy/scripts/fig_07_polohy.R) |

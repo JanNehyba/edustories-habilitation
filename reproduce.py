@@ -69,6 +69,7 @@ def main() -> None:
             raise SystemExit(f"Chybí očekávaný vytvořený report: {report}")
         shutil.copy2(report, reports / report.name)
     run([sys.executable, "analyzy/scripts/32_ramce_podily.py"])
+    run([sys.executable, "analyzy/scripts/35_doplnky_cisla.py"])
     run([sys.executable, "analyzy/scripts/36_toky_k1.py"])
     scripts = root / "analyzy/scripts"
     run([rscript, "--encoding=UTF-8", "37_polohy_ramcu.R"], scripts)
