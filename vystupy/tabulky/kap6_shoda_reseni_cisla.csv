@@ -1,0 +1,86 @@
+metric,value,skript
+n_kazuistik,89,analyzy/scripts/44_shoda_reseni.R
+n_anotatorek,5,analyzy/scripts/44_shoda_reseni.R
+rozhovor_podil_A1,0.7573,analyzy/scripts/44_shoda_reseni.R
+nejcastejsi_A1,rozhovor,analyzy/scripts/44_shoda_reseni.R
+rozhovor_podil_A2,0.7413,analyzy/scripts/44_shoda_reseni.R
+nejcastejsi_A2,rozhovor,analyzy/scripts/44_shoda_reseni.R
+rozhovor_podil_A3,0.7406,analyzy/scripts/44_shoda_reseni.R
+nejcastejsi_A3,rozhovor,analyzy/scripts/44_shoda_reseni.R
+rozhovor_podil_A4,0.7405,analyzy/scripts/44_shoda_reseni.R
+nejcastejsi_A4,rozhovor,analyzy/scripts/44_shoda_reseni.R
+rozhovor_podil_A7,0.5031,analyzy/scripts/44_shoda_reseni.R
+nejcastejsi_A7,rozhovor,analyzy/scripts/44_shoda_reseni.R
+jedine_prumer_kategorii_druhe,1.8134,analyzy/scripts/44_shoda_reseni.R
+jedine_n_kazuistik,46,analyzy/scripts/44_shoda_reseni.R
+jedine_mezi_ostatnimi,0.8252,analyzy/scripts/44_shoda_reseni.R
+jedine_mezi_ostatnimi_lo,0.7264,analyzy/scripts/44_shoda_reseni.R
+jedine_mezi_ostatnimi_hi,0.9094,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:rozhovor,155,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:rozhovor,134,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:spolupráce s odborníky,22,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:spolupráce s odborníky,24,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:podpora,43,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:podpora,32,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:důsledky,16,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:důsledky,19,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:upozornění,17,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:upozornění,28,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:přemístění žáka,10,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:přemístění žáka,21,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:práce s kolektivem,16,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:práce s kolektivem,17,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:nerespektující komunikace,28,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:nerespektující komunikace,21,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:dohoda,9,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:dohoda,7,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:(kázeňské) tresty,8,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:(kázeňské) tresty,8,analyzy/scripts/44_shoda_reseni.R
+hlavni_clovek:fyzické zakročení,7,analyzy/scripts/44_shoda_reseni.R
+hlavni_model:fyzické zakročení,5,analyzy/scripts/44_shoda_reseni.R
+model_prumer_kategorii,2.6456,analyzy/scripts/44_shoda_reseni.R
+model_n_kazuistik,333,analyzy/scripts/44_shoda_reseni.R
+model_mezi_vsemi,0.9339,analyzy/scripts/44_shoda_reseni.R
+model_mezi_vsemi_lo,0.9069,analyzy/scripts/44_shoda_reseni.R
+model_mezi_vsemi_hi,0.958,analyzy/scripts/44_shoda_reseni.R
+obe_jedine_n_kazuistik,17,analyzy/scripts/44_shoda_reseni.R
+obe_jedine_shoda,0.7255,analyzy/scripts/44_shoda_reseni.R
+alfa:práce s kolektivem,0.7143,analyzy/scripts/44_shoda_reseni.R
+lo:práce s kolektivem,0.526,analyzy/scripts/44_shoda_reseni.R
+hi:práce s kolektivem,0.851,analyzy/scripts/44_shoda_reseni.R
+alfa:spolupráce s odborníky,0.5642,analyzy/scripts/44_shoda_reseni.R
+lo:spolupráce s odborníky,0.4295,analyzy/scripts/44_shoda_reseni.R
+hi:spolupráce s odborníky,0.6764,analyzy/scripts/44_shoda_reseni.R
+alfa:nerespektující komunikace,0.517,analyzy/scripts/44_shoda_reseni.R
+lo:nerespektující komunikace,0.2504,analyzy/scripts/44_shoda_reseni.R
+hi:nerespektující komunikace,0.7008,analyzy/scripts/44_shoda_reseni.R
+alfa:důsledky,0.5033,analyzy/scripts/44_shoda_reseni.R
+lo:důsledky,0.3507,analyzy/scripts/44_shoda_reseni.R
+hi:důsledky,0.6264,analyzy/scripts/44_shoda_reseni.R
+alfa:kterékoli donucovací,0.4699,analyzy/scripts/44_shoda_reseni.R
+lo:kterékoli donucovací,0.3261,analyzy/scripts/44_shoda_reseni.R
+hi:kterékoli donucovací,0.6058,analyzy/scripts/44_shoda_reseni.R
+alfa:upozornění,0.4551,analyzy/scripts/44_shoda_reseni.R
+lo:upozornění,0.2742,analyzy/scripts/44_shoda_reseni.R
+hi:upozornění,0.6194,analyzy/scripts/44_shoda_reseni.R
+alfa:fyzické zakročení,0.4247,analyzy/scripts/44_shoda_reseni.R
+lo:fyzické zakročení,-0.0067,analyzy/scripts/44_shoda_reseni.R
+hi:fyzické zakročení,0.7475,analyzy/scripts/44_shoda_reseni.R
+alfa:rozhovor,0.4039,analyzy/scripts/44_shoda_reseni.R
+lo:rozhovor,0.2604,analyzy/scripts/44_shoda_reseni.R
+hi:rozhovor,0.5338,analyzy/scripts/44_shoda_reseni.R
+alfa:podpora,0.4035,analyzy/scripts/44_shoda_reseni.R
+lo:podpora,0.2687,analyzy/scripts/44_shoda_reseni.R
+hi:podpora,0.533,analyzy/scripts/44_shoda_reseni.R
+alfa:přemístění žáka,0.3934,analyzy/scripts/44_shoda_reseni.R
+lo:přemístění žáka,0.1951,analyzy/scripts/44_shoda_reseni.R
+hi:přemístění žáka,0.5662,analyzy/scripts/44_shoda_reseni.R
+alfa:kterékoli vztahové,0.3605,analyzy/scripts/44_shoda_reseni.R
+lo:kterékoli vztahové,0.1416,analyzy/scripts/44_shoda_reseni.R
+hi:kterékoli vztahové,0.5581,analyzy/scripts/44_shoda_reseni.R
+alfa:dohoda,0.2674,analyzy/scripts/44_shoda_reseni.R
+lo:dohoda,-0.0274,analyzy/scripts/44_shoda_reseni.R
+hi:dohoda,0.5586,analyzy/scripts/44_shoda_reseni.R
+alfa:(kázeňské) tresty,0.2383,analyzy/scripts/44_shoda_reseni.R
+lo:(kázeňské) tresty,0.0346,analyzy/scripts/44_shoda_reseni.R
+hi:(kázeňské) tresty,0.4101,analyzy/scripts/44_shoda_reseni.R

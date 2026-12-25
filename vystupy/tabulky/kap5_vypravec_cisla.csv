@@ -1,0 +1,13 @@
+metric,value,skript
+n_rez,1359,analyzy/scripts/40_vypravec_data.py
+n_praxe,1303,analyzy/scripts/40_vypravec_data.py
+praxe_median,18.0,analyzy/scripts/40_vypravec_data.py
+praxe_q1,10.0,analyzy/scripts/40_vypravec_data.py
+praxe_q3,26.0,analyzy/scripts/40_vypravec_data.py
+praxe_podil_pod_3,0.0276,analyzy/scripts/40_vypravec_data.py
+praxe_podil_nad_20,0.3837,analyzy/scripts/40_vypravec_data.py
+n_dvojic,566,analyzy/scripts/40_vypravec_data.py
+n_dvojic_s_praxi_u_obou,549,analyzy/scripts/40_vypravec_data.py
+n_dvojic_praxe_se_lisi,7,analyzy/scripts/40_vypravec_data.py
+n_vek,1318,analyzy/scripts/40_vypravec_data.py
+vek_median,12.0,analyzy/scripts/40_vypravec_data.py

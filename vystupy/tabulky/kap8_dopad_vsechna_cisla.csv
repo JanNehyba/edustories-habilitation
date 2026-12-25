@@ -1,0 +1,119 @@
+metric,value,skript
+n,881,analyzy/scripts/42_dopad_vsechna_reseni.R
+n_jen_vztahova,542,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby_jen_vztahova,0.4428,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech_jen_vztahova,0.2232,analyzy/scripts/42_dopad_vsechna_reseni.R
+n_oboji,221,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby_oboji,0.3122,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech_oboji,0.3167,analyzy/scripts/42_dopad_vsechna_reseni.R
+n_jen_donucovaci,76,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby_jen_donucovaci,0.2368,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech_jen_donucovaci,0.4342,analyzy/scripts/42_dopad_vsechna_reseni.R
+n_ani_jedno,42,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby_ani_jedno,0.3571,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech_ani_jedno,0.3095,analyzy/scripts/42_dopad_vsechna_reseni.R
+n_jen_donucovaci_bez_nepripustnych,37,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby_jen_donucovaci_bez_nepripustnych,0.3243,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech_jen_donucovaci_bez_nepripustnych,0.3514,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_vztahova_donucovaci,0.206,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_lo,0.0957,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_hi,0.3089,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_bez_nepripustnych,0.1185,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_bez_nepripustnych_lo,-0.0494,analyzy/scripts/42_dopad_vsechna_reseni.R
+rozdil_bez_nepripustnych_hi,0.2776,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:práce s kolektivem,133,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:práce s kolektivem,0.609,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:práce s kolektivem,0.5252,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:práce s kolektivem,0.6891,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:práce s kolektivem,0.1128,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:práce s kolektivem,3.4812,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:dohoda,100,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:dohoda,0.49,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:dohoda,0.3905,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:dohoda,0.59,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:dohoda,0.22,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:dohoda,3.42,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:rozhovor,638,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:rozhovor,0.4185,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:rozhovor,0.3788,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:rozhovor,0.4559,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:rozhovor,0.2602,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:rozhovor,3.2367,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:podpora,254,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:podpora,0.3858,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:podpora,0.3261,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:podpora,0.4491,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:podpora,0.2008,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:podpora,3.4961,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:(kázeňské) tresty,70,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:(kázeňské) tresty,0.3857,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:(kázeňské) tresty,0.2714,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:(kázeňské) tresty,0.5072,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:(kázeňské) tresty,0.3714,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:(kázeňské) tresty,2.7857,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:spolupráce s odborníky,333,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:spolupráce s odborníky,0.3664,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:spolupráce s odborníky,0.3135,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:spolupráce s odborníky,0.4193,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:spolupráce s odborníky,0.3213,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:spolupráce s odborníky,3.3634,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:důsledky,173,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:důsledky,0.3237,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:důsledky,0.2541,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:důsledky,0.3954,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:důsledky,0.3006,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:důsledky,2.8208,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:fyzické zakročení,20,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:fyzické zakročení,0.3,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:fyzické zakročení,0.1154,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:fyzické zakročení,0.5005,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:fyzické zakročení,0.25,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:fyzické zakročení,3.15,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:upozornění,148,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:upozornění,0.2973,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:upozornění,0.2229,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:upozornění,0.3688,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:upozornění,0.2432,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:upozornění,2.7838,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:přemístění žáka,156,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:přemístění žáka,0.2564,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:přemístění žáka,0.1875,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:přemístění žáka,0.3292,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:přemístění žáka,0.359,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:přemístění žáka,3.0769,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:nerespektující komunikace,105,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:nerespektující komunikace,0.219,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:nerespektující komunikace,0.1442,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:nerespektující komunikace,0.301,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:nerespektující komunikace,0.3619,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:nerespektující komunikace,2.2952,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:jen_vztahova,542,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:jen_vztahova,0.4428,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:jen_vztahova,0.4008,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:jen_vztahova,0.4843,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:jen_vztahova,0.2232,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:jen_vztahova,3.3487,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:oboji,221,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:oboji,0.3122,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:oboji,0.2521,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:oboji,0.3756,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:oboji,0.3167,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:oboji,3.009,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:jen_donucovaci,76,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:jen_donucovaci,0.2368,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:jen_donucovaci,0.1429,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:jen_donucovaci,0.3369,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:jen_donucovaci,0.4342,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:jen_donucovaci,2.3026,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:ani_jedno,42,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:ani_jedno,0.3571,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:ani_jedno,0.2121,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:ani_jedno,0.5,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:ani_jedno,0.3095,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:ani_jedno,2.7619,analyzy/scripts/42_dopad_vsechna_reseni.R
+n:jen_donucovaci_bez_nepripustnych,37,analyzy/scripts/42_dopad_vsechna_reseni.R
+dlouhodoby:jen_donucovaci_bez_nepripustnych,0.3243,analyzy/scripts/42_dopad_vsechna_reseni.R
+lo:jen_donucovaci_bez_nepripustnych,0.1739,analyzy/scripts/42_dopad_vsechna_reseni.R
+hi:jen_donucovaci_bez_nepripustnych,0.4839,analyzy/scripts/42_dopad_vsechna_reseni.R
+neuspech:jen_donucovaci_bez_nepripustnych,0.3514,analyzy/scripts/42_dopad_vsechna_reseni.R
+vhodnost:jen_donucovaci_bez_nepripustnych,2.8378,analyzy/scripts/42_dopad_vsechna_reseni.R

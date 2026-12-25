@@ -1,0 +1,12 @@
+metric,value,skript
+n_zkusebnich_celkem,47,analyzy/scripts/49_bez_zkusebnich.R
+n_zkusebnich_ve_vzorku,30,analyzy/scripts/49_bez_zkusebnich.R
+n_bez_zkusebnich,294,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_vhodnost_vse,-0.8644,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_vhodnost_bez,-0.8646,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_rp_vse,-1.0202,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_rp_bez,-1.0196,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_hb_vse,0.772,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_hb_bez,0.7536,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_ss_vse,-0.1698,analyzy/scripts/49_bez_zkusebnich.R
+rozdil_ss_bez,-0.1704,analyzy/scripts/49_bez_zkusebnich.R

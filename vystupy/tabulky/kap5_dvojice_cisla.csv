@@ -1,0 +1,149 @@
+metric,value,skript
+n_dvojic,539,analyzy/scripts/41_dvojice.R
+reseni_po_holmovi_pod_005,8,analyzy/scripts/41_dvojice.R
+vztahova_uspech,0.8998,analyzy/scripts/41_dvojice.R
+vztahova_neuspech,0.7551,analyzy/scripts/41_dvojice.R
+vztahova_p,6.42e-11,analyzy/scripts/41_dvojice.R
+vztahova_bez_rozhovoru_uspech,0.5399,analyzy/scripts/41_dvojice.R
+vztahova_bez_rozhovoru_neuspech,0.3228,analyzy/scripts/41_dvojice.R
+vztahova_bez_rozhovoru_p,1.1e-13,analyzy/scripts/41_dvojice.R
+donucovaci_uspech,0.2282,analyzy/scripts/41_dvojice.R
+donucovaci_neuspech,0.4156,analyzy/scripts/41_dvojice.R
+donucovaci_p,2.83e-12,analyzy/scripts/41_dvojice.R
+donucovaci_bez_nepripustnych_uspech,0.1763,analyzy/scripts/41_dvojice.R
+donucovaci_bez_nepripustnych_neuspech,0.2579,analyzy/scripts/41_dvojice.R
+donucovaci_bez_nepripustnych_p,0.00121,analyzy/scripts/41_dvojice.R
+n_bez_nepripustnych,400,analyzy/scripts/41_dvojice.R
+vztahova_bez_nepripustnych_dvojic_uspech,0.91,analyzy/scripts/41_dvojice.R
+vztahova_bez_nepripustnych_dvojic_neuspech,0.8275,analyzy/scripts/41_dvojice.R
+vztahova_bez_nepripustnych_dvojic_p,0.000524,analyzy/scripts/41_dvojice.R
+tresty_premisteni_bez_nepripustnych_dvojic_uspech,0.1575,analyzy/scripts/41_dvojice.R
+tresty_premisteni_bez_nepripustnych_dvojic_neuspech,0.235,analyzy/scripts/41_dvojice.R
+tresty_premisteni_bez_nepripustnych_dvojic_p,0.00705,analyzy/scripts/41_dvojice.R
+n_uspech_s_rozhovor,402,analyzy/scripts/41_dvojice.R
+n_neuspech_s_rozhovor,345,analyzy/scripts/41_dvojice.R
+n_dvojic_obe_s_rozhovor,264,analyzy/scripts/41_dvojice.R
+rozhovor_a_dohoda_uspech,0.1542,analyzy/scripts/41_dvojice.R
+rozhovor_a_dohoda_neuspech,0.0754,analyzy/scripts/41_dvojice.R
+rozhovor_a_dohoda_dvojice_rozdil,0.0871,analyzy/scripts/41_dvojice.R
+rozhovor_a_dohoda_dvojice_p,0.0014,analyzy/scripts/41_dvojice.R
+rozhovor_a_kolektiv_uspech,0.194,analyzy/scripts/41_dvojice.R
+rozhovor_a_kolektiv_neuspech,0.087,analyzy/scripts/41_dvojice.R
+rozhovor_a_kolektiv_dvojice_rozdil,0.1326,analyzy/scripts/41_dvojice.R
+rozhovor_a_kolektiv_dvojice_p,2.93e-05,analyzy/scripts/41_dvojice.R
+rozhovor_a_podpora_uspech,0.2537,analyzy/scripts/41_dvojice.R
+rozhovor_a_podpora_neuspech,0.1971,analyzy/scripts/41_dvojice.R
+rozhovor_a_podpora_dvojice_rozdil,0.0606,analyzy/scripts/41_dvojice.R
+rozhovor_a_podpora_dvojice_p,0.113,analyzy/scripts/41_dvojice.R
+rozhovor_a_odbornici_uspech,0.3358,analyzy/scripts/41_dvojice.R
+rozhovor_a_odbornici_neuspech,0.3768,analyzy/scripts/41_dvojice.R
+rozhovor_a_odbornici_dvojice_rozdil,-0.0492,analyzy/scripts/41_dvojice.R
+rozhovor_a_odbornici_dvojice_p,0.213,analyzy/scripts/41_dvojice.R
+rozhovor_a_nerespektujici_uspech,0.0423,analyzy/scripts/41_dvojice.R
+rozhovor_a_nerespektujici_neuspech,0.1304,analyzy/scripts/41_dvojice.R
+rozhovor_a_nerespektujici_dvojice_rozdil,-0.0871,analyzy/scripts/41_dvojice.R
+rozhovor_a_nerespektujici_dvojice_p,0.000294,analyzy/scripts/41_dvojice.R
+rozhovor_a_donucovaci_uspech,0.1965,analyzy/scripts/41_dvojice.R
+rozhovor_a_donucovaci_neuspech,0.3449,analyzy/scripts/41_dvojice.R
+rozhovor_a_donucovaci_dvojice_rozdil,-0.1477,analyzy/scripts/41_dvojice.R
+rozhovor_a_donucovaci_dvojice_p,5.31e-05,analyzy/scripts/41_dvojice.R
+n_uspech_s_vztahova,485,analyzy/scripts/41_dvojice.R
+n_neuspech_s_vztahova,407,analyzy/scripts/41_dvojice.R
+n_dvojic_obe_s_vztahova,373,analyzy/scripts/41_dvojice.R
+vztahova_a_dohoda_uspech,0.1526,analyzy/scripts/41_dvojice.R
+vztahova_a_dohoda_neuspech,0.0934,analyzy/scripts/41_dvojice.R
+vztahova_a_dohoda_dvojice_rozdil,0.059,analyzy/scripts/41_dvojice.R
+vztahova_a_dohoda_dvojice_p,0.0115,analyzy/scripts/41_dvojice.R
+vztahova_a_kolektiv_uspech,0.2144,analyzy/scripts/41_dvojice.R
+vztahova_a_kolektiv_neuspech,0.1155,analyzy/scripts/41_dvojice.R
+vztahova_a_kolektiv_dvojice_rozdil,0.1072,analyzy/scripts/41_dvojice.R
+vztahova_a_kolektiv_dvojice_p,7.85e-05,analyzy/scripts/41_dvojice.R
+vztahova_a_podpora_uspech,0.3258,analyzy/scripts/41_dvojice.R
+vztahova_a_podpora_neuspech,0.2801,analyzy/scripts/41_dvojice.R
+vztahova_a_podpora_dvojice_rozdil,0.0563,analyzy/scripts/41_dvojice.R
+vztahova_a_podpora_dvojice_p,0.0964,analyzy/scripts/41_dvojice.R
+vztahova_a_odbornici_uspech,0.3237,analyzy/scripts/41_dvojice.R
+vztahova_a_odbornici_neuspech,0.3808,analyzy/scripts/41_dvojice.R
+vztahova_a_odbornici_dvojice_rozdil,-0.0456,analyzy/scripts/41_dvojice.R
+vztahova_a_odbornici_dvojice_p,0.181,analyzy/scripts/41_dvojice.R
+vztahova_a_nerespektujici_uspech,0.0371,analyzy/scripts/41_dvojice.R
+vztahova_a_nerespektujici_neuspech,0.1253,analyzy/scripts/41_dvojice.R
+vztahova_a_nerespektujici_dvojice_rozdil,-0.0912,analyzy/scripts/41_dvojice.R
+vztahova_a_nerespektujici_dvojice_p,3.39e-06,analyzy/scripts/41_dvojice.R
+vztahova_a_donucovaci_uspech,0.1918,analyzy/scripts/41_dvojice.R
+vztahova_a_donucovaci_neuspech,0.3366,analyzy/scripts/41_dvojice.R
+vztahova_a_donucovaci_dvojice_rozdil,-0.1448,analyzy/scripts/41_dvojice.R
+vztahova_a_donucovaci_dvojice_p,2.01e-06,analyzy/scripts/41_dvojice.R
+clogit_or_vztahova,3.45,analyzy/scripts/41_dvojice.R
+clogit_lo_vztahova,2.21,analyzy/scripts/41_dvojice.R
+clogit_hi_vztahova,5.4,analyzy/scripts/41_dvojice.R
+clogit_or_donucovaci,0.45,analyzy/scripts/41_dvojice.R
+clogit_lo_donucovaci,0.32,analyzy/scripts/41_dvojice.R
+clogit_hi_donucovaci,0.65,analyzy/scripts/41_dvojice.R
+clogit_n_typu_chovani,11,analyzy/scripts/41_dvojice.R
+uspech:rozhovor,0.7458,analyzy/scripts/41_dvojice.R
+neuspech:rozhovor,0.6401,analyzy/scripts/41_dvojice.R
+rozdil:rozhovor,0.1058,analyzy/scripts/41_dvojice.R
+lo:rozhovor,0.0527,analyzy/scripts/41_dvojice.R
+hi:rozhovor,0.1588,analyzy/scripts/41_dvojice.R
+uspech:práce s kolektivem,0.1929,analyzy/scripts/41_dvojice.R
+neuspech:práce s kolektivem,0.0872,analyzy/scripts/41_dvojice.R
+rozdil:práce s kolektivem,0.1058,analyzy/scripts/41_dvojice.R
+lo:práce s kolektivem,0.0668,analyzy/scripts/41_dvojice.R
+hi:práce s kolektivem,0.1447,analyzy/scripts/41_dvojice.R
+uspech:podpora,0.2931,analyzy/scripts/41_dvojice.R
+neuspech:podpora,0.2115,analyzy/scripts/41_dvojice.R
+rozdil:podpora,0.0816,analyzy/scripts/41_dvojice.R
+lo:podpora,0.0317,analyzy/scripts/41_dvojice.R
+hi:podpora,0.1315,analyzy/scripts/41_dvojice.R
+uspech:dohoda,0.1373,analyzy/scripts/41_dvojice.R
+neuspech:dohoda,0.0705,analyzy/scripts/41_dvojice.R
+rozdil:dohoda,0.0668,analyzy/scripts/41_dvojice.R
+lo:dohoda,0.0328,analyzy/scripts/41_dvojice.R
+hi:dohoda,0.1008,analyzy/scripts/41_dvojice.R
+uspech:spolupráce s odborníky,0.3228,analyzy/scripts/41_dvojice.R
+neuspech:spolupráce s odborníky,0.3581,analyzy/scripts/41_dvojice.R
+rozdil:spolupráce s odborníky,-0.0353,analyzy/scripts/41_dvojice.R
+lo:spolupráce s odborníky,-0.0857,analyzy/scripts/41_dvojice.R
+hi:spolupráce s odborníky,0.0152,analyzy/scripts/41_dvojice.R
+uspech:(kázeňské) tresty,0.0612,analyzy/scripts/41_dvojice.R
+neuspech:(kázeňské) tresty,0.0965,analyzy/scripts/41_dvojice.R
+rozdil:(kázeňské) tresty,-0.0353,analyzy/scripts/41_dvojice.R
+lo:(kázeňské) tresty,-0.067,analyzy/scripts/41_dvojice.R
+hi:(kázeňské) tresty,-0.0035,analyzy/scripts/41_dvojice.R
+uspech:fyzické zakročení,0.013,analyzy/scripts/41_dvojice.R
+neuspech:fyzické zakročení,0.0501,analyzy/scripts/41_dvojice.R
+rozdil:fyzické zakročení,-0.0371,analyzy/scripts/41_dvojice.R
+lo:fyzické zakročení,-0.0581,analyzy/scripts/41_dvojice.R
+hi:fyzické zakročení,-0.0161,analyzy/scripts/41_dvojice.R
+uspech:přemístění žáka,0.1262,analyzy/scripts/41_dvojice.R
+neuspech:přemístění žáka,0.1744,analyzy/scripts/41_dvojice.R
+rozdil:přemístění žáka,-0.0482,analyzy/scripts/41_dvojice.R
+lo:přemístění žáka,-0.0901,analyzy/scripts/41_dvojice.R
+hi:přemístění žáka,-0.0063,analyzy/scripts/41_dvojice.R
+uspech:upozornění,0.1466,analyzy/scripts/41_dvojice.R
+neuspech:upozornění,0.2059,analyzy/scripts/41_dvojice.R
+rozdil:upozornění,-0.0594,analyzy/scripts/41_dvojice.R
+lo:upozornění,-0.1027,analyzy/scripts/41_dvojice.R
+hi:upozornění,-0.016,analyzy/scripts/41_dvojice.R
+uspech:důsledky,0.1466,analyzy/scripts/41_dvojice.R
+neuspech:důsledky,0.2263,analyzy/scripts/41_dvojice.R
+rozdil:důsledky,-0.0798,analyzy/scripts/41_dvojice.R
+lo:důsledky,-0.123,analyzy/scripts/41_dvojice.R
+hi:důsledky,-0.0365,analyzy/scripts/41_dvojice.R
+uspech:nerespektující komunikace,0.0519,analyzy/scripts/41_dvojice.R
+neuspech:nerespektující komunikace,0.1837,analyzy/scripts/41_dvojice.R
+rozdil:nerespektující komunikace,-0.1317,analyzy/scripts/41_dvojice.R
+lo:nerespektující komunikace,-0.168,analyzy/scripts/41_dvojice.R
+hi:nerespektující komunikace,-0.0954,analyzy/scripts/41_dvojice.R
+p_holm:rozhovor,0.00128,analyzy/scripts/41_dvojice.R
+p_holm:práce s kolektivem,2.15e-06,analyzy/scripts/41_dvojice.R
+p_holm:podpora,0.00919,analyzy/scripts/41_dvojice.R
+p_holm:dohoda,0.0015,analyzy/scripts/41_dvojice.R
+p_holm:spolupráce s odborníky,0.195,analyzy/scripts/41_dvojice.R
+p_holm:(kázeňské) tresty,0.0912,analyzy/scripts/41_dvojice.R
+p_holm:fyzické zakročení,0.00493,analyzy/scripts/41_dvojice.R
+p_holm:přemístění žáka,0.0912,analyzy/scripts/41_dvojice.R
+p_holm:upozornění,0.0382,analyzy/scripts/41_dvojice.R
+p_holm:důsledky,0.00313,analyzy/scripts/41_dvojice.R
+p_holm:nerespektující komunikace,3.41e-11,analyzy/scripts/41_dvojice.R

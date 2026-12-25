@@ -1,0 +1,76 @@
+metric,value,skript
+n,1269,analyzy/scripts/43_praxe.R
+n_do5,188,analyzy/scripts/43_praxe.R
+n_6az20,595,analyzy/scripts/43_praxe.R
+n_nad20,486,analyzy/scripts/43_praxe.R
+median,18,analyzy/scripts/43_praxe.R
+podil_pod_3,0.0268,analyzy/scripts/43_praxe.R
+n_reseni_holm,3,analyzy/scripts/43_praxe.R
+n_reseni_holm_s_vekem,1,analyzy/scripts/43_praxe.R
+vek_rozhovor_do10,0.7197,analyzy/scripts/43_praxe.R
+vek_rozhovor_11az15,0.687,analyzy/scripts/43_praxe.R
+vek_rozhovor_od16,0.6761,analyzy/scripts/43_praxe.R
+vek_praceskolektivem_do10,0.172,analyzy/scripts/43_praxe.R
+vek_praceskolektivem_11az15,0.1299,analyzy/scripts/43_praxe.R
+vek_praceskolektivem_od16,0.0795,analyzy/scripts/43_praxe.R
+vek_spolupracesodborniky_do10,0.3036,analyzy/scripts/43_praxe.R
+vek_spolupracesodborniky_11az15,0.3646,analyzy/scripts/43_praxe.R
+vek_spolupracesodborniky_od16,0.3864,analyzy/scripts/43_praxe.R
+vek_n_do10,471,analyzy/scripts/43_praxe.R
+vek_n_11az15,639,analyzy/scripts/43_praxe.R
+vek_n_od16,176,analyzy/scripts/43_praxe.R
+do5:rozhovor,0.71277,analyzy/scripts/43_praxe.R
+6az20:rozhovor,0.66891,analyzy/scripts/43_praxe.R
+nad20:rozhovor,0.72428,analyzy/scripts/43_praxe.R
+or_10let:rozhovor,1.0964,analyzy/scripts/43_praxe.R
+p2_holm:rozhovor,1,analyzy/scripts/43_praxe.R
+do5:spolupráce s odborníky,0.26596,analyzy/scripts/43_praxe.R
+6az20:spolupráce s odborníky,0.31597,analyzy/scripts/43_praxe.R
+nad20:spolupráce s odborníky,0.42593,analyzy/scripts/43_praxe.R
+or_10let:spolupráce s odborníky,1.34972,analyzy/scripts/43_praxe.R
+p2_holm:spolupráce s odborníky,0.00037,analyzy/scripts/43_praxe.R
+do5:podpora,0.29255,analyzy/scripts/43_praxe.R
+6az20:podpora,0.25546,analyzy/scripts/43_praxe.R
+nad20:podpora,0.2428,analyzy/scripts/43_praxe.R
+or_10let:podpora,0.9526,analyzy/scripts/43_praxe.R
+p2_holm:podpora,1,analyzy/scripts/43_praxe.R
+do5:důsledky,0.18085,analyzy/scripts/43_praxe.R
+6az20:důsledky,0.18319,analyzy/scripts/43_praxe.R
+nad20:důsledky,0.19342,analyzy/scripts/43_praxe.R
+or_10let:důsledky,1.03764,analyzy/scripts/43_praxe.R
+p2_holm:důsledky,1,analyzy/scripts/43_praxe.R
+do5:přemístění žáka,0.12234,analyzy/scripts/43_praxe.R
+6az20:přemístění žáka,0.15966,analyzy/scripts/43_praxe.R
+nad20:přemístění žáka,0.17078,analyzy/scripts/43_praxe.R
+or_10let:přemístění žáka,1.09713,analyzy/scripts/43_praxe.R
+p2_holm:přemístění žáka,0.25295,analyzy/scripts/43_praxe.R
+do5:práce s kolektivem,0.1383,analyzy/scripts/43_praxe.R
+6az20:práce s kolektivem,0.12101,analyzy/scripts/43_praxe.R
+nad20:práce s kolektivem,0.16255,analyzy/scripts/43_praxe.R
+or_10let:práce s kolektivem,1.11873,analyzy/scripts/43_praxe.R
+p2_holm:práce s kolektivem,1,analyzy/scripts/43_praxe.R
+do5:upozornění,0.23404,analyzy/scripts/43_praxe.R
+6az20:upozornění,0.19496,analyzy/scripts/43_praxe.R
+nad20:upozornění,0.13374,analyzy/scripts/43_praxe.R
+or_10let:upozornění,0.74444,analyzy/scripts/43_praxe.R
+p2_holm:upozornění,0.08693,analyzy/scripts/43_praxe.R
+do5:dohoda,0.10638,analyzy/scripts/43_praxe.R
+6az20:dohoda,0.09244,analyzy/scripts/43_praxe.R
+nad20:dohoda,0.11111,analyzy/scripts/43_praxe.R
+or_10let:dohoda,1.07655,analyzy/scripts/43_praxe.R
+p2_holm:dohoda,1,analyzy/scripts/43_praxe.R
+do5:nerespektující komunikace,0.17553,analyzy/scripts/43_praxe.R
+6az20:nerespektující komunikace,0.13277,analyzy/scripts/43_praxe.R
+nad20:nerespektující komunikace,0.07819,analyzy/scripts/43_praxe.R
+or_10let:nerespektující komunikace,0.71723,analyzy/scripts/43_praxe.R
+p2_holm:nerespektující komunikace,0.08805,analyzy/scripts/43_praxe.R
+do5:(kázeňské) tresty,0.09574,analyzy/scripts/43_praxe.R
+6az20:(kázeňské) tresty,0.09076,analyzy/scripts/43_praxe.R
+nad20:(kázeňské) tresty,0.06379,analyzy/scripts/43_praxe.R
+or_10let:(kázeňské) tresty,0.85923,analyzy/scripts/43_praxe.R
+p2_holm:(kázeňské) tresty,1,analyzy/scripts/43_praxe.R
+do5:fyzické zakročení,0.03723,analyzy/scripts/43_praxe.R
+6az20:fyzické zakročení,0.03866,analyzy/scripts/43_praxe.R
+nad20:fyzické zakročení,0.03292,analyzy/scripts/43_praxe.R
+or_10let:fyzické zakročení,0.86925,analyzy/scripts/43_praxe.R
+p2_holm:fyzické zakročení,1,analyzy/scripts/43_praxe.R

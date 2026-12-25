@@ -71,8 +71,11 @@ def main() -> None:
     run([sys.executable, "analyzy/scripts/32_ramce_podily.py"])
     run([sys.executable, "analyzy/scripts/35_doplnky_cisla.py"])
     run([sys.executable, "analyzy/scripts/36_toky_k1.py"])
+    run([sys.executable, "analyzy/scripts/48_uspech_neuspech.py"])
     scripts = root / "analyzy/scripts"
-    run([rscript, "--encoding=UTF-8", "37_polohy_ramcu.R"], scripts)
+    for name in ("37_polohy_ramcu.R", "41_dvojice.R", "42_dopad_vsechna_reseni.R", "43_praxe.R", "44_shoda_reseni.R",
+                 "47_model_bez_oznaceni.R", "49_bez_zkusebnich.R"):
+        run([rscript, "--encoding=UTF-8", name], scripts)
     run([sys.executable, "analyzy/scripts/fig_02_prostor.py"])
     for script in sorted(scripts.glob("fig_*.R")):
         run([rscript, "--encoding=UTF-8", script.name], scripts)
