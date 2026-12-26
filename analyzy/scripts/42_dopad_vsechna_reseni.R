@@ -26,5 +26,8 @@ for (s in names(S)) { m[[paste0("n_", s)]] <- sum(S[[s]]); m[[paste0("dlouhodoby
 rd <- function(a, b, y) { q <- quantile(apply(I, 2, function(i) mean(y[i][a[i]]) - mean(y[i][b[i]])), c(.025, .975)); c(mean(y[a]) - mean(y[b]), q) }
 q <- rd(S$jen_vztahova, S$jen_donucovaci, D); m$rozdil_vztahova_donucovaci <- round(q[[1]], 4); m$rozdil_lo <- round(q[[2]], 4); m$rozdil_hi <- round(q[[3]], 4)
 q <- rd(S$jen_vztahova, S$jen_donucovaci_bez_nepripustnych, D); m$rozdil_bez_nepripustnych <- round(q[[1]], 4); m$rozdil_bez_nepripustnych_lo <- round(q[[2]], 4); m$rozdil_bez_nepripustnych_hi <- round(q[[3]], 4)
+# celková síla souvislosti: Cramérovo V pro tři skupiny z dolní části tabulky 8.3 a tři stupně dopadu
+sk <- ifelse(S$jen_vztahova, "vztahova", ifelse(S$oboji, "oboji", ifelse(S$jen_donucovaci, "donucovaci", NA))); ct <- table(sk, k$k3_dopad_A12)
+m$cramer_v_skupiny <- round(sqrt(unname(chisq.test(ct)$statistic) / (sum(ct) * (min(dim(ct)) - 1))), 4); m$cramer_v_n <- sum(ct)
 for (i in seq_len(nrow(A))) for (k in c("n", "dlouhodoby", "lo", "hi", "neuspech", "vhodnost")) m[[paste0(k, ":", A$reseni[i])]] <- A[i, k]
 zapis(m, "kap8_dopad_vsechna_cisla.csv", "42_dopad_vsechna_reseni.R")

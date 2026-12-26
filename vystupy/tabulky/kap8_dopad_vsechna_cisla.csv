@@ -21,6 +21,8 @@ rozdil_hi,0.3089,analyzy/scripts/42_dopad_vsechna_reseni.R
 rozdil_bez_nepripustnych,0.1185,analyzy/scripts/42_dopad_vsechna_reseni.R
 rozdil_bez_nepripustnych_lo,-0.0494,analyzy/scripts/42_dopad_vsechna_reseni.R
 rozdil_bez_nepripustnych_hi,0.2776,analyzy/scripts/42_dopad_vsechna_reseni.R
+cramer_v_skupiny,0.1256,analyzy/scripts/42_dopad_vsechna_reseni.R
+cramer_v_n,839,analyzy/scripts/42_dopad_vsechna_reseni.R
 n:práce s kolektivem,133,analyzy/scripts/42_dopad_vsechna_reseni.R
 dlouhodoby:práce s kolektivem,0.609,analyzy/scripts/42_dopad_vsechna_reseni.R
 lo:práce s kolektivem,0.5252,analyzy/scripts/42_dopad_vsechna_reseni.R
