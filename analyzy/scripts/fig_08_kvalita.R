@@ -15,7 +15,7 @@ val <- function(k) { v <- man$value[man$metric == k]; stopifnot(length(v) == 1);
 cz <- function(x) format(x, decimal.mark = ",")
 PAL_ANOT <- c(A12 = "#003366", A2 = "#99BBEE")   # dvě lidské posuzovatelky, odstíny modré
 
-# ── Obrázek 8.1: rozdělení tří dimenzí podle anotátorky ──────────────────────
+# ── Rozdělení tří dimenzí podle anotátorky (v knize není) ──────────────────────
 roz <- rbind(
   data.frame(dim = "Kvalita kazuistiky", kat = c("plná", "plochá"),
              A12 = c(1 - val("kvalita_plocha_podil_A12"), val("kvalita_plocha_podil_A12")),
@@ -40,7 +40,7 @@ p1 <- ggplot(roz, aes(kat, 100 * podil, fill = anotatorka)) +
   theme_book() + theme(legend.position = "top", strip.text = element_text(color = "black"))
 save_book_fig(file.path(FIG, "kap8_rozdeleni.png"), p1, width = 8.5, height = 3.6)
 
-# ── Obrázek 8.2: matice záměn (dopad, vhodnost) na plném překryvu ───────────
+# ── Obrázek 8.1: matice záměn (dopad, vhodnost) na plném překryvu ───────────
 mz <- read.csv(file.path(TAB, "kap8_matice_zamen.csv"), encoding = "UTF-8")
 mz <- mz[mz$dimenze %in% c("dopad", "vhodnost"), ]
 lev <- list(dopad = c("Neúspěch", "Krátkodobý úspěch", "Dlouhodobý úspěch"), vhodnost = c("1", "2", "3", "4"))
@@ -64,7 +64,7 @@ p2 <- ggplot(mz, aes(A2, A12, fill = n)) +
                        strip.text = element_text(color = "black"))
 save_book_fig(file.path(FIG, "kap8_matice_zamen.png"), p2, height = 2.9)
 
-# ── Obrázek 8.3: shoda napříč etapami (forest) ──────────────────────────────
+# ── Shoda napříč etapami (v knize není) ──────────────────────────────
 k6 <- read.csv(file.path(TAB, "kap6_kodovani_cisla.csv"), encoding = "UTF-8")
 k7 <- read.csv(file.path(TAB, "kap7_k2_shoda_cisla.csv"), encoding = "UTF-8")
 v6 <- function(k) k6$value[k6$metric == k]; v7 <- function(k) k7$value[k7$metric == k]
@@ -98,7 +98,7 @@ p3 <- ggplot(et, aes(est, label, color = etapa)) +
   theme_book_h() + theme(legend.position = "top")
 save_book_fig(file.path(FIG, "kap8_shoda_etapy.png"), p3, width = 8, height = 4.2)
 
-# ── Obrázek 8.4: typ řešení (K1) × podíl dlouhodobého úspěchu (K3) ─────────
+# ── Typ řešení (K1) × podíl dlouhodobého úspěchu (K3) (v knize není) ─────────
 rd <- read.csv(file.path(TAB, "kap8_reseni_dopad.csv"), encoding = "UTF-8")
 rd <- rd[rd$n_kazuistik >= 20, ]
 rd$lab <- paste0(rd$res, " (n dvojic = ", rd$n_k1, ")")

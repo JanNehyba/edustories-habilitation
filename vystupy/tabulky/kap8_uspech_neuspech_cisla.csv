@@ -4,9 +4,13 @@ poznane_neuspechy_kimi_k3,0.7922,analyzy/scripts/48_uspech_neuspech.py
 poznane_uspechy_kimi_k3,0.8537,analyzy/scripts/48_uspech_neuspech.py
 presnost_kimi_k3,0.8439,analyzy/scripts/48_uspech_neuspech.py
 dlouhodoby_urceny_jako_kratkodoby_kimi_k3,0.5526,analyzy/scripts/48_uspech_neuspech.py
+predpovezene_neuspechy_kimi_k3,113,analyzy/scripts/48_uspech_neuspech.py
+potvrzene_neuspechy_kimi_k3,61,analyzy/scripts/48_uspech_neuspech.py
 tipovani_uspechu,0.8419,analyzy/scripts/48_uspech_neuspech.py
 n_glm_5_3,487,analyzy/scripts/48_uspech_neuspech.py
 poznane_neuspechy_glm_5_3,0.7532,analyzy/scripts/48_uspech_neuspech.py
 poznane_uspechy_glm_5_3,0.8878,analyzy/scripts/48_uspech_neuspech.py
 presnost_glm_5_3,0.8665,analyzy/scripts/48_uspech_neuspech.py
 dlouhodoby_urceny_jako_kratkodoby_glm_5_3,0.5865,analyzy/scripts/48_uspech_neuspech.py
+predpovezene_neuspechy_glm_5_3,98,analyzy/scripts/48_uspech_neuspech.py
+potvrzene_neuspechy_glm_5_3,58,analyzy/scripts/48_uspech_neuspech.py

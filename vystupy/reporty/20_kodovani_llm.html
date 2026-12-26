@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="EduStories / habilitace-2">
-<meta name="dcterms.date" content="2026-12-18">
+<meta name="dcterms.date" content="2026-12-26">
 
 <title>E2 — LLM as Annotator + K1 Inter-annotator Agreement (Study 2)</title>
 <style>
@@ -2242,7 +2242,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 18, 2026</p>
+      <p class="date">December 26, 2026</p>
     </div>
   </div>
   
@@ -2323,7 +2323,7 @@ vertical-align: -.125em;
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># - main_category ≡ class_7 (100 % po korektním parsování verbózního výstupu)</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="co">#   → modelový sloupec = archivovaný běh gpt-4o vysledky_class_7. ❓ VYŘEŠENO.</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="co"># - solutions_annotated ≈ sloupec S4 matice (0.97 first-label) → ČLOVĚK</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="co">#   (matice S4 nese sloučené lidské K1 kódy, viz skript 16 a DATA_README §2)</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="co">#   (matice S4 nese sloučené lidské K1 kódy, viz skript 16)</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="co"># - shoda main×solutions (0.71) odpovídá publikovaným 72,16 % (ČAPV kód:</span></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">#   match = main_category == solutions_annotated)</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(agree_main_class7 <span class="sc">==</span> <span class="dv">1</span>,        <span class="co"># main = doložený LLM běh class_7</span></span>

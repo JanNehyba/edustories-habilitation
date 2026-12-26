@@ -13,7 +13,7 @@ připojují stejně jako v 11_k1_rez.py, tedy otiskem prvních 120 znaků popisu
 z polí do 100 znaků, u rozmezí platí střed, u dvou údajů (zvládnutá a nezvládnutá situace) ten, který ke kazuistice patří, a hodnoty
 nad 50 let se vynechávají. Text pole se nikam nevypisuje.
 
-Spuštění z kořene: .venv/Scripts/python.exe habilitace-2/analyzy/scripts/40_vypravec_data.py
+Spuštění: python analyzy/scripts/40_vypravec_data.py
 """
 from __future__ import annotations
 

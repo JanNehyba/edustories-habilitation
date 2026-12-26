@@ -7,7 +7,10 @@
 # Podíly jako v obrázku 5.4: ze všech kazuistik s daným chováním, i když u nich řešení chybí.
 # Velký rozdíl = podíl řešení u daného chování se od podílu u všech kazuistik liší aspoň o 15 procentních bodů (chování s aspoň 50 kazuistikami).
 suppressPackageStartupMessages(library(irr))
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "k1_kody.R"), encoding = "UTF-8")
+# složka skriptu: z příkazové řádky (Rscript) i z tlačítka Source v RStudiu
+ZDE <- c(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "analyzy/scripts", ".")
+ZDE <- ZDE[file.exists(file.path(ZDE, "k1_kody.R"))][1]
+source(file.path(ZDE, "k1_kody.R"), encoding = "UTF-8")
 a <- read.csv(PROC("anotace_long_k1.csv"), encoding = "UTF-8", colClasses = "character"); a <- a[!is.na(a$case_uid) & a$case_uid != "", ]
 a$h <- tolower(trimws(a$hodnota)); a$h[a$h == "spolupráce s odbonríky"] <- "spolupráce s odborníky"; a <- a[!(a$h %in% VYRAZENO), ]
 sada <- function(dim) { b <- a[a$dimenze == dim, ]; S <- lapply(split(b$h, list(b$case_uid, b$anotator), drop = TRUE), unique); id <- do.call(rbind, strsplit(names(S), "\\."))

@@ -25,8 +25,9 @@ suppressPackageStartupMessages({
 })
 SEED <- 20260714; set.seed(SEED)
 H2 <- normalizePath(file.path(getwd(), "../.."))
-S6  <- file.path(H2, "data/raw/korpus/export-2026-05/Edustories_export_may26_svabik_v2.csv")
-S6B <- file.path(H2, "data/raw/korpus/export-2026-05/Edustories_export_may26_svabik.xlsx")
+RAW <- file.path(H2, "data/raw/korpus/export-2026-05")   # neveřejné exporty databáze; veřejný běh je nepotřebuje
+S6  <- c(Sys.glob(file.path(RAW, "*_v2.csv")), "neni")[1]
+S6B <- c(Sys.glob(file.path(RAW, "*.xlsx")), "neni")[1]
 REZ <- file.path(H2, "data/processed/k1_rez_ids.csv")
 TRUNC <- file.path(H2, "data/processed/truncated_uids.csv")
 sha256 <- function(p) {
@@ -99,7 +100,7 @@ put("n_ai_reseni_kompletni", sum(per$ai_complete, na.rm = TRUE))
 
 ## Corpus growth and publication drift
 
-Named snapshots (documented in DATA_README §1); S6b is the older export cut —
+Named snapshots; S6b is the older export cut —
 its cases missing from S6 were unpublished in the meantime.
 
 ```{r growth}

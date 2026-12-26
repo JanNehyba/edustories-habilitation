@@ -7,7 +7,7 @@ v kapitoly/cs/99-references.md. Adaptace hab-1 check_references.py s CZ podporou
 - „a kol." jako et al.,
 - česká kapitalizovaná ne-příjmení ve stopwords.
 
-Užití: ./.venv/bin/python habilitace-2/analyzy/scripts/96_check_references.py [--chapters DIR] [--refs FILE] [--warn]
+Užití: python analyzy/scripts/96_check_references.py [--chapters DIR] [--refs FILE] [--warn]
 Exit 1 = citace bez záznamu (HARD; --warn jen varuje — pouze pro zaváděcí fázi).
 """
 from __future__ import annotations

@@ -6,7 +6,7 @@ po deduplikaci textovým otiskem popisu (description_cs, NFC, lowercase,
 jen alfanumerika, prvních 120 znaků) ∧ s lidskou anotací (problems_annotated
 neprázdné). Očekávaný počet: 1 359.
 
-Historické N=1 319 z rukopisů je NEREKONSTRUOVATELNÉ (DATA_README §5) —
+Historické N=1 319 z rukopisů je NEREKONSTRUOVATELNÉ —
 kniha používá výhradně tento řez.
 
 Sloupec `ma_diagnozu` (0/1, doplněn 27. 7. 2026): má kazuistika vyplněné
@@ -16,7 +16,7 @@ stav žáka, ne chování — viz 10_korpus.qmd, EXCLUDE_LABELS). Ukládá se je
 příznak, nikoli text diagnózy (anonymizace + veřejný companion repozitář).
 
 Výstup: data/processed/k1_rez_ids.csv (case_uid, mat_id, fp, problems_annotated…)
-Spuštění: cd /Users/jannehyba/habilitace && ./.venv/bin/python habilitace-2/analyzy/scripts/11_k1_rez.py
+Spuštění: python analyzy/scripts/11_k1_rez.py
 """
 
 from __future__ import annotations

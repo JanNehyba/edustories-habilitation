@@ -1,7 +1,7 @@
 # Hloubková figura kapitoly 7 (Studie 3): forest reliability α (K2, 4 dimenze).
 # Hodnoty VÝHRADNĚ z manifestu kap7_k2_shoda_cisla.csv (notebook 30).
 # Graf poměrů šancí z ordinálního modelu kniha od 18. 12. 2026 neuvádí
-# (hodnoty jsou v tabulce C.2).
+# (hodnoty jsou v příloze C.3).
 
 SCR <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) getwd())
 source(file.path(SCR, "theme_book.R"))
@@ -16,7 +16,7 @@ DIMY <- c(vhodnost = "Vhodnost",
           humanisticke = "Humanistická–behaviorální",
           systemove = "Systémová–situační")
 
-# ── Obrázek: reliabilita hodnocení — ordinální α podle dimenzí (95% CI) ──
+# ── Obrázek 7.1: reliabilita hodnocení — ordinální α podle dimenzí (95% CI) ──
 al <- do.call(rbind, lapply(names(DIMY), function(d) {
   data.frame(dim = DIMY[[d]],
              a = val(paste0("alpha_ord_final_", d)),

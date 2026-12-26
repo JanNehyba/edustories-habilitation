@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Provenience anotačních sloupců matice S4 (K1_rez): člověk, nebo stroj?
 
-Adversariální nález (15. 7. 2026): DATA_README událost 5 vedla sloupce
-`*_annotated` v S4 jako strojové (gpt-4o). Tento skript to empiricky testuje
+Popis dat původně vedl sloupce `*_annotated` v S4 jako strojové (gpt-4o). Tento skript to empiricky testuje
 srovnáním obsahu sloupců v k1_rez_ids.csv s lidskými anotačními listy
 K1-naostro (data/processed/anotace_long_k1.csv, event k1_naostro_05_24).
 

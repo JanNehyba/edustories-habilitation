@@ -87,7 +87,7 @@ if (HAVE_PROV) {
   # - main_category ≡ class_7 (100 % po korektním parsování verbózního výstupu)
   #   → modelový sloupec = archivovaný běh gpt-4o vysledky_class_7. ❓ VYŘEŠENO.
   # - solutions_annotated ≈ sloupec S4 matice (0.97 first-label) → ČLOVĚK
-  #   (matice S4 nese sloučené lidské K1 kódy, viz skript 16 a DATA_README §2)
+  #   (matice S4 nese sloučené lidské K1 kódy, viz skript 16)
   # - shoda main×solutions (0.71) odpovídá publikovaným 72,16 % (ČAPV kód:
   #   match = main_category == solutions_annotated)
   stopifnot(agree_main_class7 == 1,        # main = doložený LLM běh class_7

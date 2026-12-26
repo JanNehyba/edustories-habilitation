@@ -12,7 +12,7 @@ dir.create(FIG, showWarnings = FALSE, recursive = TRUE)
 CASTI <- c(description = "popis situace", anamnesis = "anamnéza",
            solution = "řešení", outcome = "výsledek")
 
-# ── Obrázek: rozdělení délek čtyř částí (housle + medián) ──
+# ── Rozdělení délek čtyř částí (v knize není, hodnoty jsou v tabulce 5.2) ──
 d <- read.csv(file.path(TAB, "kap5_delky_rozdeleni.csv"), encoding = "UTF-8")
 d$cast <- factor(CASTI[d$cast], levels = unname(CASTI))
 d <- d[d$slova <= quantile(d$slova, .99), ]        # ořez extrémů jen pro čitelnost
@@ -24,10 +24,10 @@ p1 <- ggplot(d, aes(cast, slova)) +
   labs(x = NULL, y = "počet slov") + theme_book()
 save_book_fig(file.path(FIG, "kap5_delky.png"), p1, width = 7.5, height = 3.6)
 
-# ── Obrázek: rozložení věku žáků ──
+# ── Obrázek 5.1: rozložení věku žáků ──
 v <- read.csv(file.path(TAB, "kap5_vek_rozdeleni.csv"), encoding = "UTF-8")
 # Osa jen pro věk 4 až 20 let (čitelnost). Kazuistiky mimo toto rozpětí graf neukazuje;
-# popisek Obrázku 5.3 to musí uvádět (revize G8-025, znění v revize/kod-poznamky.md).
+# popisek obrázku 5.1 to uvádí.
 mimo_osu <- sum(v$n[v$n > 0 & (v$vek < 4 | v$vek > 20)])
 cat("kap5_vek: mimo osu (věk < 4 nebo > 20)", mimo_osu, "kazuistik\n")
 v <- v[v$n > 0 & v$vek >= 4 & v$vek <= 20, ]
@@ -37,9 +37,14 @@ p2 <- ggplot(v, aes(vek, n)) +
   labs(x = "Věk žáka (roky)", y = "Počet kazuistik") + theme_book()
 save_book_fig(file.path(FIG, "kap5_vek.png"), p2, height = 2.7)
 
-# ── Obrázky: všechny kategorie chování a dopadů (řešení už má vlastní graf) ──
+# ── Obrázek 5.2: typy chování; graf dopadů v knize není ──
 k <- read.csv(file.path(TAB, "kap5_k1_kategorie.csv"), encoding = "UTF-8")
+# krátké názvy jako v textu oddílu 5.3, doslovné znění kódů je v tabulce A.1
+ZKRAT <- c("Nevěnování se výuce/Nepozornost při výuce" = "Nepozornost při výuce",
+           "Neplnění školních povinností/nepřipravenost na výuku" = "Neplnění povinností",
+           "Porušování třídních/školních pravidel" = "Porušování pravidel")
 beh <- k |> filter(dimenze == "chovani") |> arrange(pripadu)
+beh$kategorie <- ifelse(beh$kategorie %in% names(ZKRAT), ZKRAT[beh$kategorie], beh$kategorie)
 beh$kategorie <- factor(beh$kategorie, levels = beh$kategorie)
 p3 <- ggplot(beh, aes(pripadu, kategorie)) +
   geom_col(fill = MUNI_BLUE, width = 0.7) +
@@ -57,19 +62,17 @@ p4 <- ggplot(dop, aes(pripadu, kategorie)) +
   labs(x = "Počet kazuistik", y = NULL) + theme_book_h()
 save_book_fig(file.path(FIG, "kap5_k1_dopady.png"), p4, width = 7, height = 2.4)
 
-# ── Obrázek: ko-výskyt, řádkové podíly řešení podle chování — heatmapa ──
+# ── Obrázek 5.4: podíly řešení podle typu chování ──
 kv <- read.csv(file.path(TAB, "kap5_kovyskyt.csv"), encoding = "UTF-8")
-ZKRAT <- c("Nevěnování se výuce/Nepozornost při výuce" = "Nepozornost při výuce",
-           "Neplnění školních povinností/nepřipravenost na výuku" = "Neplnění povinností",
-           "Porušování třídních/školních pravidel" = "Porušování pravidel")
 kv$chovani <- ifelse(kv$chovani %in% names(ZKRAT), ZKRAT[kv$chovani], kv$chovani)
+kv$reseni <- nazev_reseni(kv$reseni)
 ord_b <- kv |> group_by(chovani) |> summarise(n = first(n_chovani)) |> arrange(n)
 ord_r <- kv |> group_by(reseni) |> summarise(s = sum(n_spolu)) |> arrange(desc(s))
 kv$chovani <- factor(kv$chovani, levels = ord_b$chovani)
 kv$reseni <- factor(kv$reseni, levels = ord_r$reseni)
 p5 <- ggplot(kv, aes(reseni, chovani, fill = podil)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = sub(".", ",", sprintf("%.2f", podil), fixed = TRUE)),
+  geom_text(aes(label = ifelse(podil < 0.005, "< 1", sprintf("%.0f", 100 * podil + 1e-6))),   # v procentech
             size = BOD(8), family = "Helvetica",
             color = ifelse(kv$podil > 0.57, "white", "black")) +
   modra_stupnice() +
@@ -78,9 +81,10 @@ p5 <- ggplot(kv, aes(reseni, chovani, fill = podil)) +
         panel.grid = element_blank(), panel.grid.major.y = element_blank())
 save_book_fig(file.path(FIG, "kap5_kovyskyt.png"), p5, height = 4)
 
-# ── Obrázek: podíl dlouhodobého úspěchu podle typu řešení ──
+# ── Obrázek 5.5: podíl dlouhodobého úspěchu podle typu řešení ──
 du <- read.csv(file.path(TAB, "kap5_dopad_podle_reseni.csv"), encoding = "UTF-8") |>
   arrange(podil_DU)
+du$reseni <- nazev_reseni(du$reseni)
 du$reseni <- factor(du$reseni, levels = du$reseni)
 p6 <- ggplot(du, aes(podil_DU, reseni)) +
   geom_col(fill = MUNI_BLUE, width = 0.68) +

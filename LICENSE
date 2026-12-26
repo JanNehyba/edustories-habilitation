@@ -12,6 +12,6 @@ Dílo smíte sdílet a upravovat pro NEKOMERČNÍ účely za podmínky, že uved
 autora (citujte monografii a tento repozitář), uvedete odkaz na licenci
 a vyznačíte případné změny. Komerční užití není touto licencí povoleno.
 
-Plný korpus kazuistik (texty ~3 200 případů) není součástí tohoto repozitáře
-a není licencován k volnému šíření. Data třetích stran (výběr na Hugging Face
-MU-NLPC/Edustories-en) se řídí licencemi uvedenými u těchto zdrojů.
+Texty kazuistik, zveřejněných ani nezveřejněných, nejsou součástí tohoto repozitáře
+a tato licence se na ně nevztahuje. Data třetích stran (datová sada
+MU-NLPC/Edustories-en na Hugging Face) se řídí licencemi uvedenými u těchto zdrojů.

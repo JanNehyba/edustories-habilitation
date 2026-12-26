@@ -4,8 +4,8 @@
 # které pořídil běh 26_k3_predikce_llm.py). Výstup (vystupy/obrazky/): kap8_predikce {png,pdf}.
 # Barvy: model = PdF oranžová (GRAFICKY-MANUAL: AI = oranžová), tipování = šedá.
 #
-# Obrázek ukazuje, jaký podíl skutečných výsledků (konsenzus obou anotátorek) poznal hlavní
-# model a jaký by poznalo tipování nejčastějšího výsledku (dlouhodobý úspěch: 0, 0, 100 %).
+# Obrázek ukazuje, jaký podíl skutečných výsledků (konsenzus obou anotátorek) určil správně
+# hlavní model a jaký by určilo tipování nejčastějšího výsledku (dlouhodobý úspěch: 0, 0, 100 %).
 
 # Hlavní model; plyne z výběru na validační množině (příloha C.5).
 PRIMARNI_MODEL <- "kimi_k3"
@@ -43,8 +43,8 @@ pA <- ggplot(d, aes(hodnota, kat, fill = kdo)) +
                     breaks = c("model", "tipování"), name = NULL) +
   scale_x_continuous(limits = c(0, 114), breaks = seq(0, 100, 25),
                      labels = function(x) paste0(cz(x), " %"), expand = expansion(mult = c(0, 0))) +
-  labs(x = "Podíl správně poznaných výsledků", y = NULL) +
+  labs(x = "Podíl správně určených výsledků", y = NULL) +
   theme_book_h() +
-  theme(legend.position = "top")
+  theme(legend.position = "top", legend.key.spacing.x = unit(18, "pt"))
 save_book_fig(file.path(FIG, "kap8_predikce.png"), pA, height = 2.7)
 cat("OK: kap8_predikce →", FIG, "\n")

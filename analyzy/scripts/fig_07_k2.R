@@ -15,7 +15,7 @@ DIMY <- c(vhodnost = "Vhodnost",
           humanisticke = "Humanistická–behaviorální",
           systemove = "Systémová–situační")
 
-# ── Obrázek 7.1: průměrná hodnocení podle zdroje (dumbbell, učitel vs AI) ──
+# ── Obrázek 7.2: průměrná hodnocení podle zdroje (dumbbell, učitel vs AI) ──
 prum <- do.call(rbind, lapply(names(DIMY), function(d) {
   data.frame(dim = DIMY[[d]],
              zdroj = c("AI", "Učitel"),
@@ -35,7 +35,7 @@ p1 <- ggplot(prum, aes(m, dim)) +
   theme_book_h() + theme(legend.position = "top")
 save_book_fig(file.path(FIG, "kap7_prumery.png"), p1, height = 2.5)
 
-# ── Obrázek 7.2: efekty LMM (rozdíl učitel − AI, 95% CI) ──
+# ── Efekty LMM (rozdíl učitel − AI, 95% IS); kniha je uvádí v tabulce, ne v obrázku ──
 ef <- do.call(rbind, lapply(names(DIMY), function(d) {
   data.frame(dim = DIMY[[d]],
              b = val(paste0("lmm_b1_ucitel_", d)),

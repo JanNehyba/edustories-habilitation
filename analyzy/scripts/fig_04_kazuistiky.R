@@ -1,5 +1,5 @@
 # Obrázek 4.2: z kterých kazuistik vychází která studie. Počty z manifestů kap5_korpus_cisla, kap6_kodovani_cisla,
-# kap7_k2_shoda_cisla a kap8_kvalita_cisla, nic se tu nepočítá. Spuštění: Rscript habilitace-2/analyzy/scripts/fig_04_kazuistiky.R
+# kap7_k2_shoda_cisla a kap8_kvalita_cisla, nic se tu nepočítá. Spuštění: Rscript analyzy/scripts/fig_04_kazuistiky.R
 SCR <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])))
 source(file.path(SCR, "theme_book.R"), encoding = "UTF-8")
 ROOT <- normalizePath(file.path(SCR, "..", "..")); FIG <- file.path(ROOT, "vystupy", "obrazky")
@@ -18,7 +18,7 @@ S <- data.frame(x = c(3.6, 3.6, 3.6, 8.9), xe = c(1.25, 3.6, 5.95, 8.9), y = 3 -
 p <- ggplot() +
   geom_segment(data = S, aes(x, y, xend = xe, yend = ye), color = "grey35", linewidth = 0.5, arrow = grid::arrow(length = grid::unit(6, "pt"), type = "closed")) +
   annotate("segment", x = c(1.25, 1.25, 8.9), xend = c(1.25, 8.9, 8.9), y = c(1.35 - h, 0.42, 0.42), yend = c(0.42, 0.42, 1.35 - h), linetype = "42", color = "grey35", linewidth = 0.5) +
-  annotate("label", x = 5.08, y = 0.42, label = sprintf("%s kazuistik posouzených v obou studiích", f(N$par)), size = 3.6, fill = "white", linewidth = 0, label.padding = grid::unit(4, "pt")) +
+  annotate("label", x = 5.08, y = 0.42, label = sprintf("%s kazuistik posouzených v první i ve třetí etapě", f(N$par)), size = 3.6, fill = "white", linewidth = 0, label.padding = grid::unit(4, "pt")) +
   geom_rect(data = B, aes(xmin = x - w, xmax = x + w, ymin = y - h, ymax = y + h, fill = typ), color = MUNI_BLUE, linewidth = 0.5) +
   geom_text(data = B, aes(x, y, label = t, color = typ), size = 3.5, lineheight = 0.95) +
   scale_fill_manual(values = c(rez = MUNI_BLUE, st = "#E6E6FC"), guide = "none") + scale_color_manual(values = c(rez = "white", st = "black"), guide = "none") +

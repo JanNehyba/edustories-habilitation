@@ -2,7 +2,7 @@
 """Proč má veřejná datová sada Edustories-en víc záznamů než kazuistik (oddíl 3.3).
 
 Vstup (jen čtení): data/externi/hf-edustories-en/data/train-00000-of-00001.parquet (stažená kopie sady z Hugging Face).
-Výstup: vystupy/tabulky/kap3_sada_cisla.csv, jen počty. Spuštění z kořene: .venv/Scripts/python.exe habilitace-2/analyzy/scripts/46_verejna_sada.py
+Výstup: vystupy/tabulky/kap3_sada_cisla.csv, jen počty. Spuštění: python analyzy/scripts/46_verejna_sada.py
 """
 import re
 import unicodedata

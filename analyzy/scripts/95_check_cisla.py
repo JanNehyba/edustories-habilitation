@@ -25,7 +25,7 @@ Mimo záběr: roky 1900–2099, rozsahy škál (1–4, −2..+2), čísla u odka
 obrázek, kapitolu, oddíl, přílohu, studii, etapu (K1–K3), řez (S1–S7), pseudonym (A1–A12),
 HTML komentáře, inline kód, odkazy, nadpisy, blockquoty, kód a kontrolní seznamy.
 
-Užití: python habilitace-2/analyzy/scripts/95_check_cisla.py [--kotvy] [--warn] [--verbose] [soubor.md …]
+Užití: python analyzy/scripts/95_check_cisla.py [--kotvy] [--warn] [--verbose] [soubor.md …]
 Exit 1 = neshoda kotvy, číslo nenalezené ve výstupech, nebo (s --kotvy) číslo bez kotvy.
 """
 from __future__ import annotations

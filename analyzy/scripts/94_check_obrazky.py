@@ -18,7 +18,7 @@ Tolerance 2 s pokrývá zápis souborů během jednoho běhu render_figures.sh.
 Omezení: čas změny po čerstvém `git clone` nebo `git checkout` odráží okamžik zápisu
 souboru, ne vznik obrázku; při falešném poplachu stačí obrázky překreslit.
 
-Užití: python habilitace-2/analyzy/scripts/94_check_obrazky.py [--verbose] [--koren DIR]
+Užití: python analyzy/scripts/94_check_obrazky.py [--verbose] [--koren DIR]
 Exit 1 = zastaralý nebo chybějící obrázek, chybějící vstup skriptu.
 """
 from __future__ import annotations
@@ -184,7 +184,7 @@ def main() -> int:
             print(f"CHYBA: {line}")
         for line in stale:
             print(f"ZASTARALÝ: {line}")
-        print("Obrázky překresli: bash habilitace-2/analyzy/scripts/render_figures.sh"
+        print("Obrázky překresli: bash analyzy/scripts/render_figures.sh"
               " (vyžaduje R, knihovna renv v analyzy/renv) a build spusť znovu.")
         return 1
     print(f"94_check_obrazky: {checked} obrázků z kapitol je novějších než jejich skripty a vstupy.")

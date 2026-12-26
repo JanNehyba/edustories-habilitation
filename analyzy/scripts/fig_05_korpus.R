@@ -11,12 +11,13 @@ man <- read.csv(file.path(SCR, "..", "..", "vystupy", "tabulky", "kap5_korpus_ci
                 encoding = "UTF-8")
 val <- function(k) man$value[man$metric == k]
 
-# ── Obrázek 5.4: typy řešení K1 (počet kazuistik s kategorií) ──
+# ── Obrázek 5.3: typy řešení K1 (počet kazuistik s kategorií) ──
 res <- read.csv(file.path(SCR, "..", "..", "vystupy", "tabulky", "kap5_k1_kategorie.csv"),
                 encoding = "UTF-8")
 res <- res[res$dimenze == "reseni", ]
 res$value <- res$pripadu
 res <- res[order(res$value), ]
+res$kategorie <- nazev_reseni(res$kategorie)
 res$kategorie <- factor(res$kategorie, levels = res$kategorie)
 p2 <- ggplot(res, aes(value, kategorie)) +
   geom_col(fill = MUNI_BLUE, width = 0.68) +

@@ -3,7 +3,7 @@
 
 Každá kazuistika se počítá jednou, podle první uvedené kategorie v každé ze tří dimenzí.
 U chování se přeskakuje „Diagnóza“, kterou kniha z popisu typů chování vyřazuje.
-Typy chování jsou sloučené do pěti skupin, u řešení zůstává šest nejčastějších typů
+Typy chování jsou sloučené do pěti okruhů z oddílu 5.3, u řešení zůstává šest nejčastějších typů
 a zbytek tvoří „jiná řešení“. Kazuistiky, kterým některá ze tří dimenzí chybí, se vynechávají.
 
 Vstup:  data/processed/k1_rez_ids.csv (jen čtení; bez textů kazuistik)
@@ -32,14 +32,14 @@ CHOVANI = {
     "Šikana": "agrese a šikana",
     "Verbální narušování výuky": "narušování výuky",
     "Neverbální narušování výuky": "narušování výuky",
-    "Nevěnování se výuce/Nepozornost při výuce": "nepozornost a neplnění povinností",
-    "Neplnění školních povinností/nepřipravenost na výuku": "nepozornost a neplnění povinností",
-    "Nezvládání výuky": "nepozornost a neplnění povinností",
+    "Nevěnování se výuce/Nepozornost při výuce": "potíže s prací v hodině",
+    "Neplnění školních povinností/nepřipravenost na výuku": "potíže s prací v hodině",
+    "Nezvládání výuky": "potíže s prací v hodině",
     "Porušování třídních/školních pravidel": "porušování pravidel a absence",
     "Problémy s docházkou": "porušování pravidel a absence",
     "Lhaní a podvody": "porušování pravidel a absence",
-    "Emoční výbuchy": "emoční výbuchy a sebepoškozování",
-    "Sebedestruktivní chování": "emoční výbuchy a sebepoškozování",
+    "Emoční výbuchy": "emoční výbuchy a sebedestruktivní chování",
+    "Sebedestruktivní chování": "emoční výbuchy a sebedestruktivní chování",
 }
 # sjednocení překlepů ve zdrojové tabulce; ostatní názvy zůstávají
 OPRAVY = {"rozhovor": "Rozhovor", "Spolupráce s odbonríky": "Spolupráce s odborníky", "Částěčný úspěch": "Částečný úspěch"}

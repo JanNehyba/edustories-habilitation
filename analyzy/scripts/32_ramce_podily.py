@@ -14,7 +14,7 @@ Kontrola: skript musí reprodukovat počet označení rámců a podíl označen�
 řešení z manifestu kap7_k2_shoda_cisla (ramce_n_labelu_celkem, ramce_podil_labelu_AI).
 Když nesedí, skončí chybou a nic nezapíše.
 
-Spuštění: ./.venv/bin/python habilitace-2/analyzy/scripts/32_ramce_podily.py
+Spuštění: python analyzy/scripts/32_ramce_podily.py
 """
 from __future__ import annotations
 

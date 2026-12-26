@@ -3,7 +3,10 @@
 # Vstup: data/processed/k1_k3_pary.csv (25_k1_k3_parovani.py). Výstup: vystupy/tabulky/kap8_dopad_vsechna.csv, kap8_dopad_vsechna_cisla.csv.
 # Řešení určila první etapa (všechna uvedená, stejně jako ve Studii 1), dopad posoudila ve třetí etapě A12, která kódy první etapy neznala.
 # Vhodnost (1 až 4) posoudila rovněž A12. Intervaly: převzorkování kazuistik (2 000 opakování, seed 20261225). Skupiny: jen vztahová, obojí, jen donucovací řešení.
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "k1_kody.R"), encoding = "UTF-8")
+# složka skriptu: z příkazové řádky (Rscript) i z tlačítka Source v RStudiu
+ZDE <- c(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "analyzy/scripts", ".")
+ZDE <- ZDE[file.exists(file.path(ZDE, "k1_kody.R"))][1]
+source(file.path(ZDE, "k1_kody.R"), encoding = "UTF-8")
 k <- read.csv(PROC("k1_k3_pary.csv"), encoding = "UTF-8", colClasses = "character", na.strings = c("NA", ""))
 k$R <- kody(k$k1_reseni_vse); k <- k[lengths(k$R) > 0 & !is.na(k$k3_dopad_A12), ]
 D <- k$k3_dopad_A12 == "Dlouhodobý úspěch"; Z <- k$k3_dopad_A12 == "Neúspěch"; D1 <- k$k1_dopad3 == "Dlouhodobý úspěch"

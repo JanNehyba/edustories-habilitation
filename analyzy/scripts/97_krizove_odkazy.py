@@ -17,7 +17,7 @@ Zachovává konce řádků souboru (CRLF/LF).
 Úpravy proti habilitaci 1: přílohy mají v nadpisu tečku („Příloha A. …"), bloky kódu
 a kontrolní seznamy se přeskakují, přísný režim pro textové odkazy bez hypertextu.
 
-Užití: python habilitace-2/analyzy/scripts/97_krizove_odkazy.py [--apply] [--prisne] [--chapters kapitoly/cs]
+Užití: python analyzy/scripts/97_krizove_odkazy.py [--apply] [--prisne] [--chapters kapitoly/cs]
 """
 import argparse
 import pathlib

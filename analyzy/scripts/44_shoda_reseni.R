@@ -4,7 +4,10 @@
 # Krippendorffovo alfa (nominální, je řešení v kazuistice / není) na kazuistikách kódovaných aspoň dvěma anotátorkami,
 # všechna uvedená řešení. Interval: převzorkování kazuistik (2 000 opakování, seed 20261225).
 suppressPackageStartupMessages(library(irr))
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "k1_kody.R"), encoding = "UTF-8")
+# složka skriptu: z příkazové řádky (Rscript) i z tlačítka Source v RStudiu
+ZDE <- c(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "analyzy/scripts", ".")
+ZDE <- ZDE[file.exists(file.path(ZDE, "k1_kody.R"))][1]
+source(file.path(ZDE, "k1_kody.R"), encoding = "UTF-8")
 a <- read.csv(PROC("anotace_long_k1.csv"), encoding = "UTF-8", colClasses = "character"); a <- a[a$dimenze == "reseni" & !is.na(a$case_uid) & a$case_uid != "", ]
 a$h <- tolower(trimws(a$hodnota)); a$h[a$h == "spolupráce s odbonríky"] <- "spolupráce s odborníky"; a <- a[!(a$h %in% VYRAZENO), ]
 S <- split(a$h, list(a$case_uid, a$anotator), drop = TRUE); id <- do.call(rbind, strsplit(names(S), "\\.")); S <- lapply(S, unique)

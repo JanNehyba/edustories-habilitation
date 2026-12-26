@@ -24,6 +24,8 @@ SIRKA <- 5.79   # šířka sazby knihy v palcích (14,7 cm)
 BOD <- function(b) b / ggplot2::.pt   # velikost geom_text zadaná v bodech
 cz_cislo <- function(x, ...) gsub("-", "\u2212", format(x, decimal.mark = ",", trim = TRUE, ...), fixed = TRUE)
 podil_n <- function(podil, n) sprintf("'%.0f %% ('*italic(n)*' = %d)'", 100 * podil, n)   # pro parse = TRUE
+# názvy řešení v obrázcích se shodují s textem a tabulkami knihy; doslovné znění kódů je v příloze A.2
+nazev_reseni <- function(x) { x <- as.character(x); x[x == "(Kázeňské) Tresty"] <- "Kázeňské tresty"; x[x == "Podpora"] <- "Podpora žáka"; x }
 # jednotná stupnice pro grafy s barevnými poli (podíly i počty od lidí)
 modra_stupnice <- function(limits = c(0, NA)) scale_fill_gradientn(colours = c("#F3F4FB", "#BFC2F6", "#7277EE", MUNI_BLUE), limits = limits, guide = "none")
 

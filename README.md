@@ -53,7 +53,7 @@ Nejsou převodníkem na projektové pseudonymy knihy A1–A12.
 Úplná textová databáze ani dokumenty habilitačního řízení nejsou součástí
 tohoto balíčku. To nepředjímá rozhodnutí o budoucím vydání databáze.
 [Veřejná platforma](https://edustories.cz/) a
-[anglický výběr](https://huggingface.co/datasets/MU-NLPC/Edustories-en)
+[datová sada Edustories-en](https://huggingface.co/datasets/MU-NLPC/Edustories-en) (česky s anglickým překladem)
 jsou samostatné výstupy.
 
 ## Licence

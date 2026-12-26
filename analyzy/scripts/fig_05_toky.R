@@ -10,8 +10,9 @@ TAB <- normalizePath(file.path(SCR, "..", "..", "vystupy", "tabulky"), mustWork 
 d <- read.csv(file.path(TAB, "kap5_toky.csv"), encoding = "UTF-8")
 
 DOPAD <- c("Dlouhodobý úspěch", "Částečný úspěch", "Krátkodobý úspěch", "Neúspěch")
-BARVY <- setNames(c(MUNI_BLUE, "#6E8FF2", "#A3B6F7", "#8A8A8A"), DOPAD)
+BARVY <- setNames(c(MUNI_BLUE, "#A3B6F7", "#CFD9FB", "#707070"), DOPAD)
 stopifnot(all(d$dopad %in% DOPAD))
+d$reseni <- nazev_reseni(d$reseni)
 poradi <- function(x, posledni = character(0)) {
   s <- sort(tapply(d$n, d[[x]], sum), decreasing = TRUE)
   c(setdiff(names(s), posledni), intersect(posledni, names(s)))
@@ -51,8 +52,7 @@ pasy$dopad <- factor(pasy$dopad, levels = DOPAD)
 # barev střídalo, měla by křížení pásů pokaždé jiný odstín a vypadala by jako skvrny.
 pasy$id <- factor(pasy$id, levels = unique(pasy$id[order(-as.integer(pasy$dopad))]))
 uzly$popis <- paste0(sub("^(.)", "\\U\\1", uzly$kat, perl = TRUE), " (", uzly$n, ")")
-zlom <- c("Porušování pravidel a absence" = "Porušování\npravidel\na absence", "Nepozornost a neplnění povinností" = "Nepozornost\na neplnění\npovinností",
-          "Emoční výbuchy a sebepoškozování" = "Emoční výbuchy a\nsebepoškozování", "Nerespektující komunikace" = "Nerespektující\nkomunikace", "Spolupráce s odborníky" = "Spolupráce\ns odborníky")
+zlom <- c("Porušování pravidel a absence" = "Porušování\npravidel\na absence", "Potíže s prací v hodině" = "Potíže s prací\nv hodině", "Emoční výbuchy a sebedestruktivní chování" = "Emoční výbuchy\na sebedestruktivní\nchování", "Nerespektující komunikace" = "Nerespektující\nkomunikace", "Spolupráce s odborníky" = "Spolupráce\ns odborníky")
 for (z in names(zlom)) uzly$popis <- sub(z, zlom[[z]], uzly$popis, fixed = TRUE)
 
 p <- ggplot() +

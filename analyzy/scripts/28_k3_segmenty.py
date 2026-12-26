@@ -28,7 +28,7 @@ skutečně stavem před rekalibrací a segmenty jsou platné.
 Míry shody po segmentech počítá notebook 40_kvalita.qmd (bootstrapové intervaly);
 tento skript čísla do knihy nedodává.
 
-Spuštění: python habilitace-2/analyzy/scripts/28_k3_segmenty.py
+Spuštění: python analyzy/scripts/28_k3_segmenty.py
 """
 from __future__ import annotations
 

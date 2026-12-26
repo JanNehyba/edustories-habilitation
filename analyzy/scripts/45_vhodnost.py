@@ -12,7 +12,7 @@ Výstup: data/processed/kap7_stastny_konec.csv (Id, prisne, volne: popisuje gene
    (popisují záměr nebo podmínku), stejně tak věty s když. Přísná podoba hledá zlepšení situace nebo žáka, volná i mírnější ohlas (souhlasil, spolupracoval, začal se zapojovat).
 3. Závisí rozdíl ve vhodnosti na délce praxe učitele? Prostá regrese rozdílu dvojice na délce praxe.
 
-Spuštění z kořene: .venv/Scripts/python.exe habilitace-2/analyzy/scripts/45_vhodnost.py
+Spuštění: python analyzy/scripts/45_vhodnost.py
 """
 from __future__ import annotations
 
@@ -97,13 +97,13 @@ def main() -> None:
     fp = lambda x: re.sub(r"[^0-9a-zá-ž]", "", unicodedata.normalize("NFC", str(x)).lower())[:120]
     p["fp"] = pd.Series({i: fp(M.loc[r, "description_cs"]) for i, r in radek.items()})
     rez = pd.read_csv(PROC / "k1_rez_ids.csv", dtype=str)
-    p = p.reset_index().merge(rez[["fp", "mat_id", "case_uid"]], on="fp", how="left").merge(
+    p = p.reset_index().merge(rez[["fp", "mat_id", "case_uid", "implications_annotated"]], on="fp", how="left").merge(
         pd.read_csv(PROC / "k1_vypravec.csv", dtype={"mat_id": str})[["mat_id", "praxe_roky"]], on="mat_id", how="left")
     k3 = pd.read_csv(PROC / "k3_wide.csv"); a12 = k3[k3["anotator"] == "A12"].set_index("case_uid")
     por = {"Neúspěch": 0, "Krátkodobý úspěch": 1, "Dlouhodobý úspěch": 2}
-    k1 = pd.read_csv(PROC / "k1_k3_pary.csv").set_index("case_uid")
     p["v3"] = p["case_uid"].map(pd.to_numeric(a12["vhodnost"], errors="coerce")); p["d3"] = p["case_uid"].map(a12["dopad"]).map(por)
-    p["d1"] = p["case_uid"].map(k1["k1_dopad3"]).map(por); m["n_sparovano_s_rezem"] = int(p["mat_id"].notna().sum())
+    # dopad první etapy: první uvedený kód, stejně jako v kap8 (25_k1_k3_parovani.py); „Částěčný“ je překlep zdrojové tabulky
+    p["d1"] = p["implications_annotated"].fillna("").str.split(",").str[0].str.strip().str.replace("Částěčný", "Částečný").map(por | {"Částečný úspěch": 1}); m["n_sparovano_s_rezem"] = int(p["mat_id"].notna().sum())
     for a, b in (("ucitel", "v3"), ("ucitel", "d3"), ("ucitel", "d1"), ("ai", "d3"), ("ai", "d1")):
         r = spearman(p[f"{a}_b{b[1]}"], p[b], rng); m.update({f"rho_{a}_{b}": r[0], f"rho_{a}_{b}_lo": r[1], f"rho_{a}_{b}_hi": r[2], f"rho_{a}_{b}_n": r[3]})
     q = p[["ucitel", "ai", "praxe_roky"]].dropna(); y, x = q["ucitel"] - q["ai"], q["praxe_roky"] / 10

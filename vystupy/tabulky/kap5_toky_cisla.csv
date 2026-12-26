@@ -1,19 +1,19 @@
 metric,value,skript,data_sha,seed,datum
-toky_n,1274,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_vynechano,85,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_chovani:agrese a šikana,420,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_chovani:nepozornost a neplnění povinností,261,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_chovani:narušování výuky,212,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_chovani:porušování pravidel a absence,275,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_chovani:emoční výbuchy a sebepoškozování,106,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Rozhovor,626,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Upozornění,144,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Podpora,99,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Jiná řešení,164,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Práce s kolektivem,53,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Nerespektující komunikace,63,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_reseni:Spolupráce s odborníky,125,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_dopad:Částečný úspěch,149,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_dopad:Neúspěch,461,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_dopad:Dlouhodobý úspěch,584,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
-toky_dopad:Krátkodobý úspěch,80,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-23
+toky_n,1274,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_vynechano,85,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_chovani:agrese a šikana,420,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_chovani:potíže s prací v hodině,261,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_chovani:narušování výuky,212,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_chovani:porušování pravidel a absence,275,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_chovani:emoční výbuchy a sebedestruktivní chování,106,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Rozhovor,626,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Upozornění,144,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Podpora,99,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Jiná řešení,164,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Práce s kolektivem,53,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Nerespektující komunikace,63,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_reseni:Spolupráce s odborníky,125,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_dopad:Částečný úspěch,149,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_dopad:Neúspěch,461,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_dopad:Dlouhodobý úspěch,584,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26
+toky_dopad:Krátkodobý úspěch,80,analyzy/scripts/36_toky_k1.py,c146a516bf26ec0f65bb403c2a409e419d08b2c0f7bd076224707c5566eda54f,,2026-12-26

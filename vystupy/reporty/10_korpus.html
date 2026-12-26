@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="EduStories / habilitace-2">
-<meta name="dcterms.date" content="2026-12-18">
+<meta name="dcterms.date" content="2026-12-26">
 
 <title>E1 — Corpus Descriptives (Study 1)</title>
 <style>
@@ -2243,7 +2243,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 18, 2026</p>
+      <p class="date">December 26, 2026</p>
     </div>
   </div>
   
@@ -2262,18 +2262,19 @@ vertical-align: -.125em;
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>})</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>SEED <span class="ot">&lt;-</span> <span class="dv">20260714</span>; <span class="fu">set.seed</span>(SEED)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>H2 <span class="ot">&lt;-</span> <span class="fu">normalizePath</span>(<span class="fu">file.path</span>(<span class="fu">getwd</span>(), <span class="st">&quot;../..&quot;</span>))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>S6  <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/raw/korpus/export-2026-05/Edustories_export_may26_svabik_v2.csv&quot;</span>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>S6B <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/raw/korpus/export-2026-05/Edustories_export_may26_svabik.xlsx&quot;</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>REZ <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/processed/k1_rez_ids.csv&quot;</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>TRUNC <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/processed/truncated_uids.csv&quot;</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sha256 <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(p)) <span class="fu">return</span>(<span class="st">&quot;public-derived&quot;</span>)   <span class="co"># veřejný běh: raw není, otisk se neuvádí</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> p, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>S6_SHA <span class="ot">&lt;-</span> <span class="fu">sha256</span>(S6); REZ_SHA <span class="ot">&lt;-</span> <span class="fu">sha256</span>(REZ)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>manifest <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>put <span class="ot">&lt;-</span> <span class="cf">function</span>(metric, value, <span class="at">sha =</span> S6_SHA) manifest[[<span class="fu">length</span>(manifest) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;&lt;-</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">metric =</span> metric, <span class="at">value =</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(value), <span class="dv">4</span>), <span class="at">data_sha =</span> sha)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>RAW <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/raw/korpus/export-2026-05&quot;</span>)   <span class="co"># neveřejné exporty databáze; veřejný běh je nepotřebuje</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>S6  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">Sys.glob</span>(<span class="fu">file.path</span>(RAW, <span class="st">&quot;*_v2.csv&quot;</span>)), <span class="st">&quot;neni&quot;</span>)[<span class="dv">1</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>S6B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">Sys.glob</span>(<span class="fu">file.path</span>(RAW, <span class="st">&quot;*.xlsx&quot;</span>)), <span class="st">&quot;neni&quot;</span>)[<span class="dv">1</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>REZ <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/processed/k1_rez_ids.csv&quot;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>TRUNC <span class="ot">&lt;-</span> <span class="fu">file.path</span>(H2, <span class="st">&quot;data/processed/truncated_uids.csv&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sha256 <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(p)) <span class="fu">return</span>(<span class="st">&quot;public-derived&quot;</span>)   <span class="co"># veřejný běh: raw není, otisk se neuvádí</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> p, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>S6_SHA <span class="ot">&lt;-</span> <span class="fu">sha256</span>(S6); REZ_SHA <span class="ot">&lt;-</span> <span class="fu">sha256</span>(REZ)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>manifest <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>put <span class="ot">&lt;-</span> <span class="cf">function</span>(metric, value, <span class="at">sha =</span> S6_SHA) manifest[[<span class="fu">length</span>(manifest) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;&lt;-</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">metric =</span> metric, <span class="at">value =</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(value), <span class="dv">4</span>), <span class="at">data_sha =</span> sha)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="full-corpus-s6-may-2026" class="level2">
 <h2 class="anchored" data-anchor-id="full-corpus-s6-may-2026">Full corpus S6 (May 2026)</h2>
@@ -2374,7 +2375,7 @@ vertical-align: -.125em;
 </section>
 <section id="corpus-growth-and-publication-drift" class="level2">
 <h2 class="anchored" data-anchor-id="corpus-growth-and-publication-drift">Corpus growth and publication drift</h2>
-<p>Named snapshots (documented in DATA_README §1); S6b is the older export cut — its cases missing from S6 were unpublished in the meantime.</p>
+<p>Named snapshots; S6b is the older export cut — its cases missing from S6 were unpublished in the meantime.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>snap <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">rez =</span> <span class="fu">c</span>(<span class="st">&quot;S1 (2023)&quot;</span>, <span class="st">&quot;S3 (04/2024)&quot;</span>, <span class="st">&quot;S4 (08/2024)&quot;</span>, <span class="st">&quot;S5 HF (release)&quot;</span>, <span class="st">&quot;S6 (05/2026)&quot;</span>),</span>

@@ -3,7 +3,7 @@
 
 Zdroj: data/processed/anotace_pokryti.csv (matice pokrytí, skript 05).
 Výstup: vystupy/tabulky/kap4_metodologie_cisla.csv
-Spuštění: cd /Users/jannehyba/habilitace && ./.venv/bin/python habilitace-2/analyzy/scripts/15_kap4_cisla.py
+Spuštění: python analyzy/scripts/15_kap4_cisla.py
 """
 from __future__ import annotations
 

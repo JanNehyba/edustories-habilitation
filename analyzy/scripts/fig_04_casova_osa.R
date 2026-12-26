@@ -1,5 +1,5 @@
 # Obrázek 4.1: kdy vznikala data knihy. Data jsou z registru anotačních událostí
-# (tabulka C.1, data/processed/DATA_README.md) a z projektové dokumentace.
+# (tabulka C.1) a z projektové dokumentace.
 
 SCR <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) getwd())
 source(file.path(SCR, "theme_book.R"))
@@ -24,6 +24,6 @@ p <- ggplot() +
   scale_y_continuous(breaks = rady$r, labels = rady$t, limits = c(0.38, 5.42), expand = c(0, 0)) +
   scale_x_date(breaks = D(paste0(2021:2027, "-01-01")), labels = 2021:2027, limits = D(c("2021-01-01", "2027-01-01")), expand = expansion(add = c(20, 60))) +
   labs(x = NULL, y = NULL) + theme_book_h() +
-  theme(legend.position = "bottom", legend.text = element_text(size = 10.5), axis.text.x = element_text(size = 10.5), axis.text.y = element_text(size = 11, hjust = 1))
+  theme(legend.position = "bottom", legend.text = element_text(size = 10.5), legend.key.spacing.x = unit(18, "pt"), axis.text.x = element_text(size = 10.5), axis.text.y = element_text(size = 11, hjust = 1))
 save_book_fig(file.path(FIG, "kap4_casova_osa.png"), p, width = 7.2, height = 3.9, tisk = FALSE)
 cat("OK: kap4_casova_osa →", FIG, "\n")

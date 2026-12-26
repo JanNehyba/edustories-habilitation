@@ -3,7 +3,10 @@
 # Vstup: data/processed/k1_rez_ids.csv, k1_vypravec.csv. Výstup: vystupy/tabulky/kap5_praxe.csv, kap5_praxe_cisla.csv.
 # Pásma praxe: do 5, 6 až 20 a nad 20 let. Test u každého řešení: logistická regrese na délce praxe (po deseti letech) s chybami
 # opravenými na kazuistiky z téhož souboru (dvojice), Holmova oprava na počet řešení; podruhé i s věkem žáka a typem chování.
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "k1_kody.R"), encoding = "UTF-8")
+# složka skriptu: z příkazové řádky (Rscript) i z tlačítka Source v RStudiu
+ZDE <- c(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "analyzy/scripts", ".")
+ZDE <- ZDE[file.exists(file.path(ZDE, "k1_kody.R"))][1]
+source(file.path(ZDE, "k1_kody.R"), encoding = "UTF-8")
 a <- nacti_k1(); d <- a[!is.na(a$praxe_roky), ]; d$pasmo <- cut(d$praxe_roky, c(-1, 5, 20, 60), c("do5", "6az20", "nad20"))
 d$kl <- ifelse(is.na(d$dvojice), paste0("s", seq_len(nrow(d))), paste0("d", d$dvojice))
 CHV <- names(which(table(unlist(d$CH)) >= 50)); X <- sapply(CHV, function(k) as.integer(ano(d$CH, k)))

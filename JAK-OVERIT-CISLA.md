@@ -17,7 +17,7 @@ Nejdéle počítá `30_ai_vs_ucitel.qmd`, asi čtvrt hodiny.
 | V knize | Přesná čísla | Co je počítá | Obrázek kreslí |
 |---|---|---|---|
 | obrázek 2.1 (výklad, ne měření) | [`kap2_polohy_ramcu.csv`](vystupy/tabulky/kap2_polohy_ramcu.csv) | přímo data | [`fig_02_prostor.py`](analyzy/scripts/fig_02_prostor.py) |
-| oddíl 3.2, délka praxe vypravěčů | [`kap5_vypravec_cisla.csv`](vystupy/tabulky/kap5_vypravec_cisla.csv) | z veřejných dat spočítat nejde |  |
+| oddíl 3.2, délka praxe vypravěčů | [`kap5_vypravec_cisla.csv`](vystupy/tabulky/kap5_vypravec_cisla.csv) | přímo data, sloupec `praxe_roky` v [`k1_vypravec.csv`](data/processed/k1_vypravec.csv) |  |
 | oddíl 3.3, hranice délky | [`kap3_delka_cisla.csv`](vystupy/tabulky/kap3_delka_cisla.csv) | z veřejných dat spočítat nejde |  |
 | oddíl 3.3, počet záznamů veřejné sady | [`kap3_sada_cisla.csv`](vystupy/tabulky/kap3_sada_cisla.csv) | [`46_verejna_sada.py`](analyzy/scripts/46_verejna_sada.py) (sadu je třeba stáhnout z Hugging Face) |  |
 | obrázek 4.2 | [`kap5_korpus_cisla.csv`](vystupy/tabulky/kap5_korpus_cisla.csv), [`kap6_kodovani_cisla.csv`](vystupy/tabulky/kap6_kodovani_cisla.csv), [`kap7_k2_shoda_cisla.csv`](vystupy/tabulky/kap7_k2_shoda_cisla.csv), [`kap8_kvalita_cisla.csv`](vystupy/tabulky/kap8_kvalita_cisla.csv) | [`10_korpus.qmd`](analyzy/notebooks/10_korpus.qmd), [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd), [`30_ai_vs_ucitel.qmd`](analyzy/notebooks/30_ai_vs_ucitel.qmd), [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) | [`fig_04_kazuistiky.R`](analyzy/scripts/fig_04_kazuistiky.R) |
@@ -51,9 +51,10 @@ Nejdéle počítá `30_ai_vs_ucitel.qmd`, asi čtvrt hodiny.
 | tabulka 8.4, obrázek 8.2 | [`kap8_predikce_cisla.csv`](vystupy/tabulky/kap8_predikce_cisla.csv) | [`29_predikce_offline.py`](analyzy/scripts/29_predikce_offline.py) | [`fig_08_predikce.R`](analyzy/scripts/fig_08_predikce.R) |
 | oddíl 8.6, úspěch a neúspěch bez rozlišení trvání | [`kap8_uspech_neuspech_cisla.csv`](vystupy/tabulky/kap8_uspech_neuspech_cisla.csv) | [`48_uspech_neuspech.py`](analyzy/scripts/48_uspech_neuspech.py) |  |
 | obrázek C.1 | [`kap6_konfuzni_matice.csv`](vystupy/tabulky/kap6_konfuzni_matice.csv) | [`20_kodovani_llm.qmd`](analyzy/notebooks/20_kodovani_llm.qmd) | [`fig_06_shoda.R`](analyzy/scripts/fig_06_shoda.R) |
+| tabulka C.1, obrázek 4.1 | [`priloha_c_cisla.csv`](vystupy/tabulky/priloha_c_cisla.csv) | [`17_priloha_c.py`](analyzy/scripts/17_priloha_c.py) | [`fig_04_casova_osa.R`](analyzy/scripts/fig_04_casova_osa.R) |
 | tabulka C.3 | [`kap7_k2_shoda_cisla.csv`](vystupy/tabulky/kap7_k2_shoda_cisla.csv) | [`30_ai_vs_ucitel.qmd`](analyzy/notebooks/30_ai_vs_ucitel.qmd) |  |
 | tabulka C.4 | [`kap8_kvalita_cisla.csv`](vystupy/tabulky/kap8_kvalita_cisla.csv), [`kap8_segmenty.csv`](vystupy/tabulky/kap8_segmenty.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) |  |
 | tabulka C.5 | [`kap8_reseni_dopad.csv`](vystupy/tabulky/kap8_reseni_dopad.csv) | [`40_kvalita.qmd`](analyzy/notebooks/40_kvalita.qmd) |  |
 | tabulka C.6 | [`kap8_predikce_vysledky.csv`](vystupy/tabulky/kap8_predikce_vysledky.csv) | [`29_predikce_offline.py`](analyzy/scripts/29_predikce_offline.py) |  |
 
-Obrázek 4.1 vychází z tabulky C.1. Délku praxe vypravěčů, hranici délky, výběr kazuistik, délku řešení a domyšlené konce z veřejných dat spočítat nejde, protože texty kazuistik v repozitáři nejsou.
+Hranici délky, výběr kazuistik, délku řešení a domyšlené konce z veřejných dat spočítat nejde, protože texty kazuistik v repozitáři nejsou.

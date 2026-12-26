@@ -82,6 +82,7 @@ def main() -> None:
         if not report.is_file():
             raise SystemExit(f"Chybí očekávaný vytvořený report: {report}")
         shutil.copy2(report, reports / report.name)
+    run([sys.executable, "analyzy/scripts/17_priloha_c.py"])
     run([sys.executable, "analyzy/scripts/32_ramce_podily.py"])
     run([sys.executable, "analyzy/scripts/35_doplnky_cisla.py"])
     run([sys.executable, "analyzy/scripts/36_toky_k1.py"])

@@ -21,6 +21,7 @@ for model in ("kimi-k3", "glm-5.3"):
     m[f"poznane_uspechy_{j}"] = round((~h & platna & ~ne).sum() / (~ne).sum(), 4)
     m[f"presnost_{j}"] = round((h.eq(ne) & platna).mean(), 4)
     m[f"dlouhodoby_urceny_jako_kratkodoby_{j}"] = round(d[d.dopad_A12.eq("DU")].predikce.eq("KU").mean(), 4)
+    m[f"predpovezene_neuspechy_{j}"] = int(h.sum()); m[f"potvrzene_neuspechy_{j}"] = int((h & ne).sum())
     m["tipovani_uspechu"] = round((~ne).mean(), 4)
 (R / "vystupy/tabulky/kap8_uspech_neuspech_cisla.csv").write_text("metric,value,skript\n" + "".join(f"{a},{b},{SKRIPT}\n" for a, b in m.items()), encoding="utf-8")
 print("\n".join(f"{a} = {b}" for a, b in m.items()))

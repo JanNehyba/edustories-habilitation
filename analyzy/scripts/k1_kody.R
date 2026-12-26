@@ -1,6 +1,6 @@
 # Společné načtení kódů první etapy pro skripty 41 až 44: řešení a chování jako matice ano/ne, bez textů.
 # Štítky se čistí stejně jako v 35_doplnky_cisla.py a v notebooku 10_korpus.qmd (malá písmena, překlep, vyřazené kategorie).
-BASE <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1]))
+BASE <- if (exists("ZDE")) ZDE else dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1]))
 ROOT <- normalizePath(file.path(BASE, "../.."))
 PROC <- function(f) file.path(ROOT, "data/processed", f)
 TAB  <- function(f) file.path(ROOT, "vystupy/tabulky", f)

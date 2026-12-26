@@ -1,11 +1,14 @@
 #!/usr/bin/env Rscript
 # Čím se liší zvládnutá a nezvládnutá situace zapsaná v témže souboru (oddíl 5.6, tabulka 5.4).
 # Vstup: data/processed/k1_rez_ids.csv, k1_vypravec.csv (40_vypravec_data.py), anotace_long_k1.csv (kdo kódoval).
-# Výstup: vystupy/tabulky/kap5_dvojice.csv, kap5_dvojice_cisla.csv. Spuštění: Rscript habilitace-2/analyzy/scripts/41_dvojice.R
+# Výstup: vystupy/tabulky/kap5_dvojice.csv, kap5_dvojice_cisla.csv. Spuštění: Rscript analyzy/scripts/41_dvojice.R
 # Zvládnutá / nezvládnutá = označení pisatele podle části šablony, ne kód dopadu. Rozdíl u každého řešení: přesný McNemarův test
 # (binomický na neshodných dvojicích), opravený na počet řešení Holmem. Interval rozdílu: Waldův pro párové podíly.
 suppressPackageStartupMessages(library(survival))
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "k1_kody.R"), encoding = "UTF-8")
+# složka skriptu: z příkazové řádky (Rscript) i z tlačítka Source v RStudiu
+ZDE <- c(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "analyzy/scripts", ".")
+ZDE <- ZDE[file.exists(file.path(ZDE, "k1_kody.R"))][1]
+source(file.path(ZDE, "k1_kody.R"), encoding = "UTF-8")
 d <- nacti_k1(); d <- d[!is.na(d$dvojice), ]
 d <- d[d$dvojice %in% names(which(table(d$dvojice) == 2)), ]; d <- d[order(d$dvojice, d$oznaceni != "uspech"), ]
 U <- d[d$oznaceni == "uspech", ]; N <- d[d$oznaceni == "neuspech", ]; stopifnot(all(U$dvojice == N$dvojice)); n <- nrow(U)

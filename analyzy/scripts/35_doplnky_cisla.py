@@ -9,7 +9,7 @@ Výstup: vystupy/tabulky/kap57_doplnky_cisla.csv
 vyřazení zástupných hodnot a kategorií mimo finální schéma). Ukázková kazuistika = Id 230 Studie 3
 (exp229, zveřejněná na platformě Edustories i v datové sadě Edustories-en).
 
-Spuštění: ./.venv/bin/python habilitace-2/analyzy/scripts/35_doplnky_cisla.py
+Spuštění: python analyzy/scripts/35_doplnky_cisla.py
 """
 from __future__ import annotations
 
