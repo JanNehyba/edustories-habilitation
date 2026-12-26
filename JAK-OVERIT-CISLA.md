@@ -8,7 +8,7 @@
 - soubor `.R` (složka `analyzy/scripts/`): klikněte na **Source**
 - soubor `.py` (složka `analyzy/scripts/`): v záložce Terminal napište `python3 analyzy/scripts/` a jméno souboru
 
-Nejdéle počítá `30_ai_vs_ucitel.qmd`, asi čtvrt hodiny.
+Všechny výpočty dohromady trvají v Binderu asi čtvrt hodiny.
 
 **3. Přepočítat na vlastním počítači.** Spusťte `python reproduce.py`, požadavky uvádí [README](README.md).
 
