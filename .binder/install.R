@@ -5,7 +5,8 @@ balicky <- c(
   "ggplot2",                                        # obrázky
   "lme4", "lmerTest", "ordinal",                    # smíšené modely
   "irr", "irrCAC", "digest",                        # míry shody a kontrolní součty
-  "knitr", "rmarkdown"                              # sestavení notebooků
+  "knitr", "rmarkdown",                             # sestavení notebooků
+  "RhpcBLASctl"                                     # počet vláken (viz .binder/start)
 )
 install.packages(balicky)
 chybi <- setdiff(balicky, rownames(installed.packages()))
